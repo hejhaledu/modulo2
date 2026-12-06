@@ -209,6 +209,17 @@ body.nopanel #panelBtn{display:grid!important}
 @media(max-width:1023px){.pclose{display:none;left:calc(min(370px,90vw) - 15px);z-index:31}.panel.show~.pclose,.pclose.show{display:grid}.panel{position:absolute;left:0;top:0;bottom:0;z-index:30;box-shadow:var(--sh2);transform:translateX(-102%);transition:transform .2s;width:min(370px,90vw)}.panel.show{transform:none}.rsz{display:none}#panelBtn{display:grid!important}.sub{display:none}}
 @media(max-width:640px){.hdr .hide-m{display:none}.ttl b{font-size:16px}.ftr{justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 2.0 – tlačítka nikdy nepřetékají: řádky s tlačítky se zalamují, dlouhý popisek se zkrátí */
+.cb .row:has(>.btn){flex-wrap:wrap}
+.cb .btn{max-width:100%;min-width:0}
+.cb .btn>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chips{max-width:100%}
+
+/* 2.0 – nic nepřetéká ani v úzkém panelu */
+.cb .row{flex-wrap:wrap}
+.ch .sum{min-width:0;display:block}
+.ch h3{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb>*{max-width:100%}
 </style>
 </head>
 <body>
@@ -216,7 +227,7 @@ body.nopanel #panelBtn{display:grid!important}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Vector <span class="badge" id="verBadge">1.5</span></b>
+    <b>Modulo <span class="sl">/</span> Vector <span class="badge" id="verBadge">2.0</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -341,7 +352,7 @@ body.nopanel #panelBtn{display:grid!important}
     </div>
   </section>
 </div>
-<footer class="ftr"><span><b>Vector</b> · 2026 · verze 1.5 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span><b>Vector</b> · 2026 · verze 2.0 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -411,7 +422,7 @@ $$('[data-ord]').forEach(b=>b.innerHTML=ic(b.dataset.ord));
 $('#exGo').innerHTML=ic('download')+'<span>Stáhnout</span>';$('#exCopy').innerHTML=ic('clip')+'<span>Kopírovat PNG</span>';
 
 /* ================= stav ================= */
-const APP={id:'vector',name:'Vector',ver:'1.5',year:2026};
+const APP={id:'vector',name:'Vector',ver:'2.0',year:2026};
 const PALETTE=['#0C2143','#9AA3B2','#FFFFFF','#E5333B','#F28C28','#FECE1A','#1D7A4D','#2B8FD6','#8E5BD0','#E86BA8'];
 const SIZES=[[1080,1080,'Čtverec 1080'],[1080,1350,'Příspěvek 4:5'],[1080,1920,'9:16'],[1920,1080,'16:9'],[559,794,'A5',1],[794,1123,'A4',1],[1123,1587,'A3',1]];
 const TNAME={rect:'Obdélník',ellipse:'Elipsa',line:'Čára',poly:'Lomená čára',region:'Výplň'};
@@ -1100,7 +1111,7 @@ function shortcuts(){const C=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit
  const hp=`<table class="kt">${HELP.map(x=>`<tr><td style="width:34%;vertical-align:top;font-weight:600;color:var(--text)">${x[0]}</td><td style="text-align:left">${x[1]}</td></tr>`).join('')}</table>`;
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Nástroje</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(C)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(A)}`,[{l:'Zavřít',pri:1}]);
  const d=document.querySelector('.dlg');if(d)d.style.width='min(640px,calc(100vw - 32px))';}
-function whatsNew(){dialog('Co je nového',`<p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se kreslí. Ukázky a zkušební režim jsou pryč.</li><li>Nové plátno má bílé pozadí a zapnutou mřížku po 5 px; mřížka zůstává vidět i při oddálení.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Skupiny: vyberte víc objektů a v liště klikněte na Seskupit (Ctrl+G). Skupina se chová jako jeden objekt, Zrušit skupinu ji rozdělí.</li><li>Rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Vector je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Kbelík je u velkých ploch a hustých kreseb až desetkrát rychlejší, aplikace se už nezasekává.</li><li>Rohy výplně se chytají jen na skutečné rohy dané plochy, ne na body za sousední čárou.</li><li>Úchyty výběru jsou šedé; roh výběru už nepřekrývá koncový bod čáry.</li><li>Nápověda a zkratky jsou v Nastavení, lišta je čistší.</li><li>Barvy: výplň, obrys a nejčastěji používané barvy v jednom řádku, paleta v jedné řadě.</li></ul><p><b>1.7 · 27. 11. 2026</b></p><ul><li>Levý panel jde schovat tlačítkem na jeho okraji a zase otevřít z lišty.</li><li>Barvy: nahoře řádek naposledy použitých, pod ním výplň a obrys, menší ovládání tloušťky a krytí.</li><li>Mřížka i po 2 a 5 px.</li><li>Formáty A5, A4 a A3 a přepínač na výšku / na šířku.</li><li>Nabídka magnetu má víc místa.</li></ul><p><b>1.6 · 27. 11. 2026</b></p><ul><li>Obrázek jako podklad: vložte ho ze složky, přes Ctrl+V nebo přetažením a obkreslujte ho vektory.</li><li>Podklad je poloprůhledný a zamčený, krytí, velikost a polohu změníte v kartě Plátno a podklad.</li><li>Do exportu se podklad přidá jen na přání.</li></ul><p><b>1.5 · 27. 11. 2026</b></p><ul><li>Nový nástroj Ohyb (B): táhněte za čáru a ohnete ji do oblouku, dvojklik ji narovná.</li><li>U vybrané čáry jdou oblouky tvarovat i za kosočtverečky uprostřed úseků.</li><li>Kopie, zrcadlení vodorovně i svisle, zrcadlová kopie a otočení o 90° přímo v liště.</li><li>Oprava: výplň z kbelíku má ostré rohy i po smazání obvodových čar.</li></ul><p><b>1.0 beta · 27. 11. 2026</b></p><ul><li>Kreslení obdélníků, elips, čar a lomených čar, úpravy bodů.</li><li>Magnet na mřížku, body, průsečíky a čáry.</li><li>Kbelík vylije barvu do plochy uzavřené čarami.</li><li>Ořez čar v průsečících.</li><li>Export do PNG, SVG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se kreslí. Ukázky a zkušební režim jsou pryč.</li><li>Nové plátno má bílé pozadí a zapnutou mřížku po 5 px; mřížka zůstává vidět i při oddálení.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Skupiny: vyberte víc objektů a v liště klikněte na Seskupit (Ctrl+G). Skupina se chová jako jeden objekt, Zrušit skupinu ji rozdělí.</li><li>Rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Vector je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Kbelík je u velkých ploch a hustých kreseb až desetkrát rychlejší, aplikace se už nezasekává.</li><li>Rohy výplně se chytají jen na skutečné rohy dané plochy, ne na body za sousední čárou.</li><li>Úchyty výběru jsou šedé; roh výběru už nepřekrývá koncový bod čáry.</li><li>Nápověda a zkratky jsou v Nastavení, lišta je čistší.</li><li>Barvy: výplň, obrys a nejčastěji používané barvy v jednom řádku, paleta v jedné řadě.</li></ul><p><b>1.7 · 27. 11. 2026</b></p><ul><li>Levý panel jde schovat tlačítkem na jeho okraji a zase otevřít z lišty.</li><li>Barvy: nahoře řádek naposledy použitých, pod ním výplň a obrys, menší ovládání tloušťky a krytí.</li><li>Mřížka i po 2 a 5 px.</li><li>Formáty A5, A4 a A3 a přepínač na výšku / na šířku.</li><li>Nabídka magnetu má víc místa.</li></ul><p><b>1.6 · 27. 11. 2026</b></p><ul><li>Obrázek jako podklad: vložte ho ze složky, přes Ctrl+V nebo přetažením a obkreslujte ho vektory.</li><li>Podklad je poloprůhledný a zamčený, krytí, velikost a polohu změníte v kartě Plátno a podklad.</li><li>Do exportu se podklad přidá jen na přání.</li></ul><p><b>1.5 · 27. 11. 2026</b></p><ul><li>Nový nástroj Ohyb (B): táhněte za čáru a ohnete ji do oblouku, dvojklik ji narovná.</li><li>U vybrané čáry jdou oblouky tvarovat i za kosočtverečky uprostřed úseků.</li><li>Kopie, zrcadlení vodorovně i svisle, zrcadlová kopie a otočení o 90° přímo v liště.</li><li>Oprava: výplň z kbelíku má ostré rohy i po smazání obvodových čar.</li></ul><p><b>1.0 beta · 27. 11. 2026</b></p><ul><li>Kreslení obdélníků, elips, čar a lomených čar, úpravy bodů.</li><li>Magnet na mřížku, body, průsečíky a čáry.</li><li>Kbelík vylije barvu do plochy uzavřené čarami.</li><li>Ořez čar v průsečících.</li><li>Export do PNG, SVG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 $('#logo').addEventListener('click',e=>{e.preventDefault();try{stash();}catch(x){}window.__mNav=1;location.href='../';});$('#verBadge').style.cursor='pointer';$('#verBadge').onclick=whatsNew;
 
 /* ================= tlačítka ================= */

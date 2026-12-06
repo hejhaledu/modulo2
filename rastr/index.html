@@ -134,7 +134,9 @@ input[type=range]{flex:1;accent-color:#0B2A53;height:24px}
 .tbtn[disabled]{opacity:.4;pointer-events:none}
 .tb>*{flex:none}
 .tb>.topt{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;white-space:nowrap;flex:0 1 auto;overflow:hidden}.tb>.grow{flex:1}
-.topt select{flex:none;height:36px;border:1px solid var(--border);border-radius:10px;background:var(--bg-app);padding:0 8px;font-size:13px}
+.topt select{flex:none;height:36px;border:1px solid var(--border);border-radius:10px;background:var(--bg-app) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7587' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;padding:0 30px 0 12px;font-size:13px;font-weight:500;color:var(--text);-webkit-appearance:none;appearance:none;box-shadow:var(--sh1);cursor:pointer}
+.topt select:hover{background-color:var(--bg-subtle)}
+.topt select:focus,.topt select:focus-visible{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px var(--ring)}
 .selacts{display:none;align-items:center;gap:2px;padding:0 4px;border-left:1px solid var(--border);border-right:1px solid var(--border)}
 .selacts.on{display:flex}
 .selacts .ib{width:34px;height:36px}
@@ -194,6 +196,17 @@ body.nopanel #panelBtn{display:grid!important}
 @media(max-width:1023px){.pclose{display:none;left:calc(min(370px,90vw) - 15px);z-index:31}.panel.show~.pclose,.pclose.show{display:grid}.panel{position:absolute;left:0;top:0;bottom:0;z-index:30;box-shadow:var(--sh2);transform:translateX(-102%);transition:transform .2s;width:min(370px,90vw)}.panel.show{transform:none}.rsz{display:none}#panelBtn{display:grid!important}.sub{display:none}}
 @media(max-width:640px){.trial{padding:0 8px}.trial span:nth-child(2){font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trial .btn{padding:0 8px;font-size:12.5px}.hdr .hide-m{display:none}.ttl b{font-size:16px}.ftr{justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 2.0 – tlačítka nikdy nepřetékají: řádky s tlačítky se zalamují, dlouhý popisek se zkrátí */
+.cb .row:has(>.btn){flex-wrap:wrap}
+.cb .btn{max-width:100%;min-width:0}
+.cb .btn>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chips{max-width:100%}
+
+/* 2.0 – nic nepřetéká ani v úzkém panelu */
+.cb .row{flex-wrap:wrap}
+.ch .sum{min-width:0;display:block}
+.ch h3{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb>*{max-width:100%}
 </style>
 </head>
 <body>
@@ -201,7 +214,7 @@ body.nopanel #panelBtn{display:grid!important}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Rastr <span class="badge" id="verBadge">1.5</span></b>
+    <b>Modulo <span class="sl">/</span> Rastr <span class="badge" id="verBadge">2.0</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -309,7 +322,7 @@ body.nopanel #panelBtn{display:grid!important}
     </div>
   </section>
 </div>
-<footer class="ftr"><span><b>Rastr</b> · 2026 · verze 1.5 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span><b>Rastr</b> · 2026 · verze 2.0 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -378,7 +391,7 @@ setIc('#logo','palette');setIc('#bNew','filePlus');setIc('#bOpen','folder');setI
 $('#exGo').innerHTML=ic('download')+'<span>Stáhnout</span>';$('#exCopy').innerHTML=ic('clip')+'<span>Kopírovat PNG</span>';
 
 /* ================= stav ================= */
-const APP={id:'paint',name:'Rastr',ver:'1.5',year:2026}; // id zůstává kvůli dříve uloženým souborům
+const APP={id:'paint',name:'Rastr',ver:'2.0',year:2026}; // id zůstává kvůli dříve uloženým souborům
 const PALETTE=['#000000','#0C2143','#9AA3B2','#FFFFFF','#E5333B','#F28C28','#FECE1A','#1D7A4D','#2B8FD6','#8E5BD0','#E86BA8'];
 const SIZES=[[1080,1080,'Čtverec 1080'],[1080,1350,'Příspěvek 4:5'],[1080,1920,'9:16'],[1920,1080,'16:9'],[559,794,'A5',1],[794,1123,'A4',1],[1123,1587,'A3',1]];
 const TOOLS=[['select','marquee','Výběr','V'],['hand','hand','Posun plochy','H'],['brush','brush','Štětec','B'],['pencil','pencil','Tužka – ostré pixely','N'],['eraser','eraser','Guma','E'],['bucket','bucket','Kbelík – vylít barvu','F'],['picker','pipette','Kapátko – vzít barvu','I']];
@@ -959,7 +972,7 @@ function shortcuts(){const C=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit
  const hp=`<table class="kt">${HELP.map(x=>`<tr><td style="width:34%;vertical-align:top;font-weight:600;color:var(--text)">${x[0]}</td><td style="text-align:left">${x[1]}</td></tr>`).join('')}</table>`;
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Nástroje</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(C)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(A)}`,[{l:'Zavřít',pri:1}]);
  const d=document.querySelector('.dlg');if(d)d.style.width='min(640px,calc(100vw - 32px))';}
-function whatsNew(){dialog('Co je nového',`<p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se maluje. Ukázky a zkušební režim jsou pryč.</li><li>Barvy se jmenují Levé tlačítko a Pravé tlačítko a jsou širší, s kódem barvy.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Lišta nástrojů má stejnou výšku jako ostatní volby.</li><li>Magnet je odebraný, rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Rastr je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Nový název: Rastr (dříve Paint).</li><li>Nový dokument má bílé pozadí; průhledné zapnete v kartě Plátno a podklad.</li><li>Mřížka je pryč, magnet přichytává výběr jen k rohům a středu plátna.</li><li>Nástroje Čára, Obdélník a Elipsa jsou odebrané – na tvary je Vector.</li></ul><p><b>1.0 · 27. 11. 2026</b></p><ul><li>První verze jako Paint – štětec, tužka, guma, kbelík, kapátko, čára, obdélník a elipsa.</li><li>Vrstvy s krytím, skrýváním, duplikováním a slučováním.</li><li>Výběr s přesunem, změnou velikosti, zrcadlením, otočením a ořezem plátna.</li><li>Vkládání obrázků přes Ctrl+V nebo přetažením, podklad k obkreslení.</li><li>Export do PNG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li></ul><p><b>1.5.1 · 3. 12. 2026</b></p><ul><li>Oprava vzhledu nabídky velikosti v liště (tmavé rohy).</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se maluje. Ukázky a zkušební režim jsou pryč.</li><li>Barvy se jmenují Levé tlačítko a Pravé tlačítko a jsou širší, s kódem barvy.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Lišta nástrojů má stejnou výšku jako ostatní volby.</li><li>Magnet je odebraný, rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Rastr je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Nový název: Rastr (dříve Paint).</li><li>Nový dokument má bílé pozadí; průhledné zapnete v kartě Plátno a podklad.</li><li>Mřížka je pryč, magnet přichytává výběr jen k rohům a středu plátna.</li><li>Nástroje Čára, Obdélník a Elipsa jsou odebrané – na tvary je Vector.</li></ul><p><b>1.0 · 27. 11. 2026</b></p><ul><li>První verze jako Paint – štětec, tužka, guma, kbelík, kapátko, čára, obdélník a elipsa.</li><li>Vrstvy s krytím, skrýváním, duplikováním a slučováním.</li><li>Výběr s přesunem, změnou velikosti, zrcadlením, otočením a ořezem plátna.</li><li>Vkládání obrázků přes Ctrl+V nebo přetažením, podklad k obkreslení.</li><li>Export do PNG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 $('#logo').addEventListener('click',e=>{e.preventDefault();try{stash();}catch(x){}window.__mNav=1;location.href='../';});$('#verBadge').style.cursor='pointer';$('#verBadge').onclick=whatsNew;
 
 /* ================= tlačítka ================= */
@@ -973,7 +986,7 @@ $('#aDup').onclick=dupSel;$('#aFlipH').onclick=()=>floatXform('flipH');$('#aFlip
 $('#aMir').onclick=e=>showMenu(e.currentTarget,[{l:'Zrcadlová kopie vpravo',ic:'mirrorCopy',k:'Alt+Shift+H',fn:()=>mirrorCopy('h')},{l:'Zrcadlová kopie dole',ic:'mirrorCopy',k:'Alt+Shift+V',fn:()=>mirrorCopy('v')},'-',{l:'Otočit o 90° doprava',ic:'rotate',k:'Shift+R',fn:()=>floatXform('rot')},{l:'Otočit o 90° doleva',ic:'rotL',k:'Alt+Shift+R',fn:()=>floatXform('rotL')},'-',{l:'Ořezat plátno na výběr',ic:'crop',fn:cropToSel},{l:'Zrušit výběr',ic:'x',k:'Esc',fn:deselect}]);
 $('#bUndo').onclick=undo;$('#bRedo').onclick=redo;$('#bDel').onclick=delSel;
 $('#tools').onclick=e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool);};
-$('#topt').onchange=e=>{const t=e.target;if(t.id==='gapSel')S.gap=+t.value;if(t.id==='tolSel')S.tol=+t.value;if(t.id==='smpSel')S.sample=t.value;if(t.id==='szSel'){S.size=+t.value;renderPanel();reqOv();}};
+$('#topt').onchange=e=>{const t=e.target;if(t.blur)setTimeout(()=>t.blur(),0);if(t.id==='gapSel')S.gap=+t.value;if(t.id==='tolSel')S.tol=+t.value;if(t.id==='smpSel')S.sample=t.value;if(t.id==='szSel'){S.size=+t.value;renderPanel();reqOv();}};
 function setTool(t){if(t!=='select'&&F)dropFloat();S.tool=t;snapMark=null;renderToolbar();reqOv();}
 function panelVis(v){const narrow=innerWidth<1024;if(narrow){$('#panel').classList.toggle('show',v);$('#pClose').classList.toggle('show',v);document.body.classList.remove('nopanel');}else{document.body.classList.toggle('nopanel',!v);try{localStorage.setItem('sesta:paint:panel',v?'1':'0');}catch(e){}}requestAnimationFrame(()=>{sizeCanvases();if(!narrow)fit();else reqScene();});}
 $('#panelBtn').onclick=()=>panelVis(innerWidth<1024?!$('#panel').classList.contains('show'):document.body.classList.contains('nopanel'));

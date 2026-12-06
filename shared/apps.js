@@ -10,7 +10,7 @@ window.SESTA = window.SESTA || {};
 SESTA.brand = {
   name: 'Modulo',
   tag: 'Školní aplikace',
-  version: '1.5',
+  version: '2.0',
   year: 2026,
   school: 'Základní škola Šestajovice, okres Praha-východ',
   author: 'Martin Hejhal'
@@ -31,8 +31,14 @@ SESTA.apps = [
     id: 'paint', name: 'Rastr', path: 'rastr/', icon: 'brush', section: 'grafika',
     desc: 'Malování a úpravy obrázků',
     long: 'Štětec, tužka, guma, kbelík a vrstvy. Export do PNG, PDF, JPG a WebP pro Canvu.',
-    version: '1.5', year: 2026,
+    version: '2.0', year: 2026,
     changes: [
+      { version: '2.0', date: '2026-12-07', items: [
+        'Tlačítka v panelu už nepřetékají.'
+      ]},
+      { version: '1.5.1', date: '2026-12-03', items: [
+        'Oprava vzhledu nabídky velikosti v liště.'
+      ]},
       { version: '1.5', date: '2026-12-03', items: [
         'Bez úvodního okna a bez ukázek.',
         'Barvy Levé a Pravé tlačítko, otáčení výběru.',
@@ -48,8 +54,11 @@ SESTA.apps = [
     id: 'vector', name: 'Vector', path: 'vector/', icon: 'pen', section: 'grafika',
     desc: 'Vektorová grafika',
     long: 'Tvary, čáry, kbelík a ořez v průsečících. Export do SVG, PNG a PDF pro Canvu.',
-    version: '1.5', year: 2026,
+    version: '2.0', year: 2026,
     changes: [
+      { version: '2.0', date: '2026-12-07', items: [
+        'Tlačítka v panelu už nepřetékají.'
+      ]},
       { version: '1.5', date: '2026-12-03', items: [
         'Bez úvodního okna a bez ukázek.',
         'Bílé pozadí a mřížka 5 px jako výchozí.',
@@ -65,8 +74,17 @@ SESTA.apps = [
     id: 'text', name: 'Text', path: 'text/', icon: 'type', section: 'kancelar',
     desc: 'Textový editor',
     long: 'Psaní a úprava dokumentů na stránkách A4 a A3. Export do PDF, Wordu, HTML a TXT.',
-    version: '1.5', year: 2026,
+    version: '2.0', year: 2026,
     changes: [
+      { version: '2.0', date: '2026-12-07', items: [
+        'Tlačítka v panelu už nepřetékají, Režim IT.',
+        'Otevře osnovu exportovanou z Mindu.'
+      ]},
+      { version: '1.6', date: '2026-12-03', items: [
+        'Formáty A5 a A6 a rozložení na A4 (2 nebo 4 na list).',
+        'Rozbalovací nabídka velikosti písma, bez karty Písmo vlevo.',
+        'Nabídka Kód se otevře najetím myší.'
+      ]},
       { version: '1.5', date: '2026-12-03', items: [
         'Výchozí písmo 12 a tři nová písma.',
         'Tlačítko Kód, záhlaví a zápatí s číslováním stran.',
@@ -79,15 +97,27 @@ SESTA.apps = [
     ]
   },
   {
-    id: 'cells', name: 'Cells', path: 'cells/', icon: 'table', section: 'kancelar', soon: true,
+    id: 'cells', name: 'Cells', path: 'cells/', icon: 'table', section: 'kancelar',
     desc: 'Tabulky',
-    long: 'Tabulky se vzorci a grafy pro výuku práce s daty.',
-    version: '', year: 2026, changes: []
+    long: 'Tabulky se vzorci SUMA, PRŮMĚR, KDYŽ, vysvětlením vzorců, řazením a exportem do Excelu.',
+    version: '1.0', year: 2026,
+    changes: [
+      { version: '1.0', date: '2026-12-07', items: [
+        'Nová aplikace – jednoduché tabulky se vzorci a vysvětlením, co vzorec počítá.',
+        'Ohraničení, výplň, sloučení, vyplnění řady, řazení, Excel a CSV.'
+      ]}
+    ]
   },
   {
-    id: 'mind', name: 'Mind', path: 'mind/', icon: 'mind', section: 'kancelar', soon: true,
+    id: 'mind', name: 'Mind', path: 'mind/', icon: 'mind', section: 'kancelar',
     desc: 'Myšlenkové mapy',
-    long: 'Myšlenkové mapy a schémata pro výuku i projekty.',
-    version: '', year: 2026, changes: []
+    long: 'Myšlenkové mapy a diagramy s magnetickými spojnicemi, šablonami a prezentací.',
+    version: '1.0', year: 2026,
+    changes: [
+      { version: '1.0', date: '2026-12-07', items: [
+        'Nová aplikace – buňky podle textu, ikony, stín, spojnice se šipkami.',
+        'Rychlé psaní Tabem a Enterem, šablony, prezentace a náhled s hledáním.'
+      ]}
+    ]
   }
 ];
