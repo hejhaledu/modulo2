@@ -6,8 +6,13 @@
 <title>Modulo / Cells</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../shared/fonts/inter-400.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../shared/fonts/inter-500.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../shared/fonts/inter-600.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../shared/fonts/inter-700.woff) format('woff')}
+
 /* VOICE: nástroj Modula – věcný, klidný, pracovní
    IDEA: sešit s mřížkou – hlavička sloupců a řádků, bílé buňky, žlutý výběr
    COLOUR and TYPE: Modulo (styl CabiNetu) – žlutá = zvolené, tmavě modrá, Inter
@@ -215,6 +220,10 @@ body.nopanel #panelBtn{display:grid!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 
+/* 2.5 – lišta se vždy vejde */
+.tb.cmp .tbtn:not(#tFont)>span:not(.dot){display:none}.tb.cmp .tbtn{padding:0 9px;gap:2px}
+.tb.cmp2{gap:4px;overflow-x:auto;scrollbar-width:thin}.tb.cmp2 .sep{display:none}.tb.cmp2 #tFont{max-width:118px}
+
 /* 2.0 – nic nepřetéká ani v úzkém panelu */
 .cb .row{flex-wrap:wrap}
 .ch .sum{min-width:0;display:block}
@@ -232,6 +241,14 @@ body.nopanel #panelBtn{display:grid!important}
 .btn.on{background:var(--yellow-soft);border-color:var(--yellow);color:var(--text)}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.grid3 .btn{padding:0;justify-content:center}
 
+
+@media (max-width:1560px){#tSort>span,#tChart>span,#tMerge>span{display:none}}
+@media (max-width:1400px){#tFx>span{display:none}}
+
+#grid td.cbc{cursor:default}
+.cbx{display:inline-block;width:16px;height:16px;border:1.6px solid #6B7587;border-radius:4px;vertical-align:middle;background:#fff;cursor:pointer;position:relative}
+.cbx.on{background:#0B2A53;border-color:#0B2A53}
+.cbx.on::after{content:'';position:absolute;left:4.5px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 
 .work{background:var(--bg-app)}
 .tb .grp{display:flex;align-items:center;gap:2px}
@@ -282,7 +299,7 @@ body.nopanel #panelBtn{display:grid!important}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Cells <span class="badge" id="verBadge">1.0</span></b>
+    <b>Modulo <span class="sl">/</span> Cells <span class="badge" id="verBadge">1.5</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -330,6 +347,9 @@ body.nopanel #panelBtn{display:grid!important}
         <label class="chk"><input type="checkbox" id="tFxBox">Zobrazit vzorce místo výsledků</label>
         <label class="chk"><input type="checkbox" id="tExplain">Vysvětlovat vzorce</label>
         <div class="hint">Vzorec začíná rovnítkem, např. <b>=SUMA(B2:B6)</b> nebo <b>=B2*C2</b>. Argumenty oddělujte středníkem.</div>
+        <div class="lbl">Šablony</div>
+        <button class="btn" id="tplCalc"></button>
+        <div class="hint">Kalkulačka akce spočítá náklady, cenu na osobu, zisk a bod zvratu – kolik účastníků je potřeba, aby akce nebyla ve ztrátě.</div>
       </div>
     </section>
     <section class="card" data-card="3">
@@ -360,6 +380,8 @@ body.nopanel #panelBtn{display:grid!important}
       <div class="seg"><button class="tool" id="tDecM" data-tip="Méně desetinných míst" aria-label="Méně desetinných míst"></button><button class="tool" id="tDecP" data-tip="Více desetinných míst" aria-label="Více desetinných míst"></button></div>
       <button class="tbtn" id="tSum" data-tip="Rychlý vzorec · Alt+="></button>
       <button class="tbtn" id="tSort" data-tip="Seřadit"></button>
+      <button class="tool" id="tCb" data-tip="Zaškrtávátko v buňce · zaškrtnuté = 1, prázdné = 0" aria-label="Zaškrtávátko"></button>
+      <button class="tbtn" id="tChart" data-tip="Graf z vybraných buněk"></button>
       <button class="tbtn" id="tFx" data-tip="Zobrazit vzorce · Ctrl+`"></button>
       <span class="grow"></span>
       <button class="ib" id="bUndo" data-tip="Zpět · Ctrl+Z" aria-label="Zpět"></button>
@@ -372,7 +394,7 @@ body.nopanel #panelBtn{display:grid!important}
     <div class="status" id="status"></div>
   </section>
 </div>
-<footer class="ftr"><span><b>Cells</b> · 2026 · verze 1.0 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span><b>Cells</b> · 2026 · verze 1.5 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -382,11 +404,11 @@ body.nopanel #panelBtn{display:grid!important}
 <div id="print"></div>
 <script>
 {
-const APP={id:'cells',name:'Cells',ver:'1.0',year:2026};
+const APP={id:'cells',name:'Cells',ver:'1.5',year:2026};
 
 /* ================= společné: ikony ================= */
 const FILE='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>';
-const IC={
+const IC={check:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.5 3 3 5.5-6"/>',chart:'<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/>',
  filePlus:FILE+'<path d="M9 15h6M12 18v-6"/>', fileDown:FILE+'<path d="M12 18v-6M9 15l3 3 3-3"/>', fileText:FILE+'<path d="M8 13h8M8 17h6"/>',
  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
  save:'<path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/>',
@@ -552,6 +574,15 @@ function helpDialog(help,common,app){const t=r=>`<table class="kt">${r.map(x=>`<
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Funkce</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(common)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(app)}`,[{l:'Zavřít',pri:1}],660);}
 const COMMONKEYS=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit',MOD+'+S'],['Tisk',MOD+'+P'],['PDF',MOD+'+Shift+P'],['Zpět / Znovu',MOD+'+Z / '+MOD+'+Y'],['Smazat vybrané','Delete'],['Zavřít nabídku','Esc'],['Přehled zkratek','?']];
 
+/* 2.5 – pojistky stability */
+if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]||0:+r||0,Math.abs(w)/2,Math.abs(h)/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};
+{let eT=0;const onErr=()=>{const n=Date.now();if(n-eT<6000)return;eT=n;try{if(typeof drag!=='undefined')drag=null;}catch(_){}try{stash();}catch(_){}try{toast('Něco se nepovedlo – zkuste akci znovu. Rozpracovaná práce zůstává uložená v prohlížeči.',{err:1});}catch(_){}};
+ window.addEventListener('error',e=>{if(!e.error||(e.filename&&e.filename.split('#')[0]!==location.href.split('#')[0]))return;console.error(e.error);onErr();});
+ window.addEventListener('unhandledrejection',e=>{console.error(e.reason);onErr();});}
+
+/* 2.5 – lišta se vždy vejde */
+{const tb=document.querySelector('.work .tb');if(tb){const fit=()=>{tb.classList.remove('cmp','cmp2');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp2');};try{new ResizeObserver(fit).observe(tb);}catch(_){addEventListener('resize',fit);}document.addEventListener('click',()=>requestAnimationFrame(fit));setTimeout(fit,300);}}
+
 /* ================= Cells – stav ================= */
 const PALETTE=['#000000','#0C2143','#6B7587','#E5333B','#F28C28','#B07A00','#1D7A4D','#2B8FD6','#8E5BD0','#E86BA8'];
 const FILLS=['none','#FEF7DC','#FECE1A','#FDE2E1','#FBD3B0','#E3F4E8','#E4EFFB','#9FD3F5','#EFE7FA','#F1F3F6','#C9CFD8'];
@@ -572,9 +603,9 @@ const cw=c=>S.d.cw[c]||DW, rh=r=>S.d.rh[r]||DH;
 function parseNum(s){if(typeof s!=='string')return null;const t=s.trim().replace(/[   ]/g,'');if(!/^[-+]?\d+([.,]\d+)?$/.test(t))return null;return parseFloat(t.replace(',','.'));}
 
 /* ================= vzorce ================= */
-const FN={'SUMA':'SUM','SUM':'SUM','PRŮMĚR':'AVG','PRUMER':'AVG','AVERAGE':'AVG','MIN':'MIN','MAX':'MAX','POČET':'COUNT','POCET':'COUNT','COUNT':'COUNT','KDYŽ':'IF','KDYZ':'IF','IF':'IF','ZAOKROUHLIT':'ROUND','ROUND':'ROUND','ABS':'ABS'};
-const FN_EN={SUM:'SUM',AVG:'AVERAGE',MIN:'MIN',MAX:'MAX',COUNT:'COUNT',IF:'IF',ROUND:'ROUND',ABS:'ABS'};
-const FN_CZ={SUM:'SUMA',AVG:'PRŮMĚR',MIN:'MIN',MAX:'MAX',COUNT:'POČET',IF:'KDYŽ',ROUND:'ZAOKROUHLIT',ABS:'ABS'};
+const FN={'SUMA':'SUM','SUM':'SUM','PRŮMĚR':'AVG','PRUMER':'AVG','AVERAGE':'AVG','MIN':'MIN','MAX':'MAX','POČET':'COUNT','POCET':'COUNT','COUNT':'COUNT','KDYŽ':'IF','KDYZ':'IF','IF':'IF','ZAOKROUHLIT':'ROUND','ROUND':'ROUND','ABS':'ABS','ZAOKR.NAHORU':'RUP','ROUNDUP':'RUP'};
+const FN_EN={SUM:'SUM',AVG:'AVERAGE',MIN:'MIN',MAX:'MAX',COUNT:'COUNT',IF:'IF',ROUND:'ROUND',ABS:'ABS',RUP:'ROUNDUP'};
+const FN_CZ={SUM:'SUMA',AVG:'PRŮMĚR',MIN:'MIN',MAX:'MAX',COUNT:'POČET',IF:'KDYŽ',ROUND:'ZAOKROUHLIT',ABS:'ABS',RUP:'ZAOKR.NAHORU'};
 const ERR=e=>({e});
 function tokenize(s){const t=[];let i=0;
  while(i<s.length){const ch=s[i];if(/\s/.test(ch)){i++;continue;}const rest=s.slice(i);let m;
@@ -634,10 +665,12 @@ function ev(n){switch(n.k){
    case 'COUNT':{let k=0;for(const x of a){if(x.k==='rng'){for(const v of rangeVals(x.a,x.b))if(typeof v==='number')k++;}else{const v=ev(x);if(typeof v==='number'||parseNum(v)!=null)k++;}}return k;}
    case 'IF':{if(a.length<2||a.length>3)throw ERR('#HODNOTA!');const c=ev(a[0]);if(c&&c.e)throw c;const t=typeof c==='boolean'?c:typeof c==='number'?c!==0:!!c&&c!=='0';return t?ev(a[1]):(a[2]?ev(a[2]):false);}
    case 'ROUND':{if(!a.length||a.length>2)throw ERR('#HODNOTA!');const x=num(ev(a[0])),d=a[1]?Math.round(num(ev(a[1]))):0,m=Math.pow(10,d);return Math.sign(x)*Math.round(Math.abs(x)*m+1e-9)/m;}
-   case 'ABS':{if(a.length!==1)throw ERR('#HODNOTA!');return Math.abs(num(ev(a[0])));}}
+   case 'ABS':{if(a.length!==1)throw ERR('#HODNOTA!');return Math.abs(num(ev(a[0])));}
+   case 'RUP':{if(!a.length||a.length>2)throw ERR('#HODNOTA!');const x=num(ev(a[0])),d=a[1]?Math.round(num(ev(a[1]))):0,m=Math.pow(10,d);return Math.sign(x)*Math.ceil(Math.abs(x)*m-1e-9)/m;}}
   throw ERR('#NÁZEV?');}}
  throw ERR('#HODNOTA!');}
 function recalc(){memo=new Map();stack=new Set();}
+function num0(v){if(v==null||v==='')return 0;const n=typeof v==='number'?v:parseNum(String(v));return n&&n!==0?1:0;}
 function fmtNum(v,d){if(!isFinite(v))return'#ČÍSLO!';if(d==null||d==='a')return v.toLocaleString('cs-CZ',{maximumFractionDigits:1});return v.toLocaleString('cs-CZ',{minimumFractionDigits:+d,maximumFractionDigits:+d});}
 function disp(r,c){const v=value(r,c),s=sty(r,c);if(v&&v.e)return{t:v.e,err:1};if(typeof v==='boolean')return{t:v?'PRAVDA':'NEPRAVDA',n:1};if(typeof v==='number')return{t:fmtNum(v,s.d),n:1};return{t:v==null?'':String(v)};}
 /* posun vzorce (kopírování, vyplnění, řazení) */
@@ -664,7 +697,8 @@ function explain(src){const a=ast(src);if(a.k==='err')return null;const refs=col
   case 'COUNT':t=`Spočítá, kolik čísel je v ${L(g,'loc')}`;break;
   case 'IF':t=`Když platí ${E(g[0]||{k:'num',v:0})}, ukáže ${g[1]?E(g[1]):'—'}, jinak ${g[2]?E(g[2]):'NEPRAVDA'}`;break;
   case 'ROUND':{const d=g[1]&&g[1].k==='num'?g[1].v:0;t=`Zaokrouhlí ${E(g[0]||{k:'num',v:0})} na ${d} ${plural(d,'desetinné místo','desetinná místa','desetinných míst')}`;break;}
-  case 'ABS':t=`Vezme hodnotu ${E(g[0]||{k:'num',v:0})} bez znaménka`;break;default:t=`Neznámá funkce ${esc(n.n)}`;}}
+  case 'ABS':t=`Vezme hodnotu ${E(g[0]||{k:'num',v:0})} bez znaménka`;break;
+  case 'RUP':t=`Zaokrouhlí ${E(g[0]||{k:'num',v:0})} nahoru na celé číslo`;break;default:t=`Neznámá funkce ${esc(n.n)}`;}}
  else if(n.k==='bin'){const A=E(n.a),B=E(n.b);t={'+':`Sečte ${A} a ${B}`,'-':`Od ${A} odečte ${B}`,'*':`Vynásobí ${A} a ${B}`,'/':`Vydělí ${A} hodnotou ${B}`,'^':`Umocní ${A} na ${B}`,'&':`Spojí ${A} a ${B} do jednoho textu`}[n.op]||`Zjistí, jestli platí ${A} ${esc(n.op)} ${B}`;}
  else if(n.k==='ref')t=`Převezme hodnotu z buňky ${R(n)}`;else t=`Spočítá ${E(n)}`;
  return{html:t,refs:refs.map(r=>({r1:Math.min(r.a.r,r.b.r),c1:Math.min(r.a.c,r.b.c),r2:Math.max(r.a.r,r.b.r),c2:Math.max(r.a.c,r.b.c),col:colOf.get(r.a.s+(r.b!==r.a?':'+r.b.s:''))}))};}
@@ -680,14 +714,21 @@ function geom(){colX=[HW];for(let c=0;c<S.d.cols;c++)colX.push(colX[c]+cw(c));ro
 function edgeShadow(r,c,rs,cs){const sh=[];let t=0,l=0;for(let k=0;k<cs;k++)t=Math.max(t,S.d.hb[K(r,c+k)]||0);for(let k=0;k<rs;k++)l=Math.max(l,S.d.vb[K(r+k,c)]||0);
  if(t)sh.push(`inset 0 ${t}px 0 #000`);if(l)sh.push(`inset ${l}px 0 0 #000`);if(S.d.grid)sh.push('inset -1px -1px 0 #E3E7EC');return sh.join(',');}
 function cellHTML(r,c){const k=K(r,c);if(covered.has(k))return'';const m=mergeAt.get(k),rs=m?m.r2-m.r1+1:1,cs=m?m.c2-m.c1+1:1,s=sty(r,c),x=cell(r,c);
+ if(s.cb&&!S.d.showFx){const on=num0(x&&x.v);let st='';if(s.bg)st+=`background:${s.bg};`;const sh=edgeShadow(r,c,rs,cs);st+=sh?`box-shadow:${sh};`:'box-shadow:none;';st+=`text-align:${s.al||'center'};`;return`<td data-r="${r}" data-c="${c}"${rs>1?` rowspan="${rs}"`:''}${cs>1?` colspan="${cs}"`:''} class="cbc" style="${st}"><span class="cbx${on?' on':''}" data-cb="${r},${c}"></span></td>`;}
  let cls='',t='';if(x&&x.v!==''&&x.v!=null){if(S.d.showFx&&typeof x.v==='string'&&x.v[0]==='='){cls='fx';t=x.v;}else{const d=disp(r,c);t=d.t;cls=d.err?'err':d.n?'n':'';}}
  let st='';if(s.b)st+='font-weight:700;';if(s.i)st+='font-style:italic;';if(s.fs)st+=`font-size:${s.fs}px;`;if(s.fc)st+=`color:${s.fc};`;if(s.bg)st+=`background:${s.bg};`;if(s.al&&cls!=='fx')st+=`text-align:${s.al};`;
  const sh=edgeShadow(r,c,rs,cs);if(sh)st+=`box-shadow:${sh};`;else st+='box-shadow:none;';
  return`<td data-r="${r}" data-c="${c}"${rs>1?` rowspan="${rs}"`:''}${cs>1?` colspan="${cs}"`:''}${cls?` class="${cls}"`:''} style="${st}">${esc(t)}</td>`;}
-function renderGrid(){recalc();indexMerges();geom();const D=S.d;let h='<colgroup><col style="width:'+HW+'px">';for(let c=0;c<D.cols;c++)h+=`<col style="width:${cw(c)}px">`;h+='</colgroup><thead><tr><th class="corner" data-all="1"></th>';
+let gSig='',gCache=null,gNon=new Set();
+const liveKeys=D=>{const s=new Set([...Object.keys(D.cells),...Object.keys(D.hb),...Object.keys(D.vb)]);for(const m of D.merges)s.add(K(m.r1,m.c1));return s;};const gTpl=document.createElement('template');
+function renderGrid(){recalc();indexMerges();geom();const D=S.d;
+ const sig=[D.rows,D.cols,JSON.stringify(D.cw),JSON.stringify(D.rh),JSON.stringify(D.merges),D.grid,D.showFx].join('|');
+ if(sig===gSig&&gCache){const live=liveKeys(D),keys=new Set([...live,...gNon]);gNon=live;for(const k of keys){if(covered.has(k))continue;const e=gCache.get(k);if(!e)continue;const i=k.indexOf(','),r=+k.slice(0,i),c=+k.slice(i+1);const hh=cellHTML(r,c);if(hh!==e.h){gTpl.innerHTML='<table><tbody><tr>'+hh+'</tr></tbody></table>';const n=gTpl.content.querySelector('td');e.el.replaceWith(n);e.el=n;e.h=hh;}}
+  renderSel();renderRefs();return;}
+ gSig=sig;const hs=new Map();let h='<colgroup><col style="width:'+HW+'px">';for(let c=0;c<D.cols;c++)h+=`<col style="width:${cw(c)}px">`;h+='</colgroup><thead><tr><th class="corner" data-all="1"></th>';
  for(let c=0;c<D.cols;c++)h+=`<th data-hc="${c}" style="position:sticky">${colName(c)}<span class="rz" data-rc="${c}"></span></th>`;h+='</tr></thead><tbody>';
- for(let r=0;r<D.rows;r++){h+=`<tr style="height:${rh(r)}px"><th data-hr="${r}" style="height:${rh(r)}px;position:sticky">${r+1}<span class="rz" data-rr="${r}"></span></th>`;for(let c=0;c<D.cols;c++)h+=cellHTML(r,c);h+='</tr>';}
- grid.innerHTML=h+'</tbody>';grid.style.width=colX[D.cols]+'px';renderSel();renderRefs();}
+ for(let r=0;r<D.rows;r++){h+=`<tr style="height:${rh(r)}px"><th data-hr="${r}" style="height:${rh(r)}px;position:sticky">${r+1}<span class="rz" data-rr="${r}"></span></th>`;for(let c=0;c<D.cols;c++){const x=cellHTML(r,c);if(x)hs.set(K(r,c),x);h+=x;}h+='</tr>';}
+ grid.innerHTML=h+'</tbody>';gNon=liveKeys(D);gCache=new Map();for(const td of grid.querySelectorAll('td[data-r]')){const k=td.dataset.r+','+td.dataset.c;gCache.set(k,{el:td,h:hs.get(k)});}grid.style.width=colX[D.cols]+'px';renderSel();renderRefs();}
 function rectOf(s){return{x:colX[s.c1],y:rowY[s.r1],w:colX[s.c2+1]-colX[s.c1],h:rowY[s.r2+1]-rowY[s.r1]};}
 function place(el,s,pad=0){const R=rectOf(s);el.style.left=R.x-pad+'px';el.style.top=R.y-pad+'px';el.style.width=R.w+pad*2+'px';el.style.height=R.h+pad*2+'px';el.style.display='block';}
 function renderSel(){const s=S.sel,multi=s.r1!==s.r2||s.c1!==s.c2;const a=mergeOf(S.act.r,S.act.c)||{r1:S.act.r,c1:S.act.c,r2:S.act.r,c2:S.act.c};
@@ -803,6 +844,7 @@ nbox.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const
 /* ================= myš v mřížce ================= */
 gw.tabIndex=0;let lastRz={};
 gw.addEventListener('pointerdown',e=>{if(e.button!==0)return;if(e.target===cedit)return;hideMenu();
+ {const cbx=e.target.closest&&e.target.closest('[data-cb]');if(cbx&&!edit){e.preventDefault();const[r,cc]=cbx.dataset.cb.split(',').map(Number);toggleCb(r,cc);return;}}
  if(e.target.id==='fillh'){e.preventDefault();drag={mode:'fill',base:{...S.sel},to:null};gw.setPointerCapture(e.pointerId);return;}
  const rz=e.target.closest('.rz');if(rz){e.preventDefault();const key=(rz.dataset.rc!=null?'c':'r')+(rz.dataset.rc??rz.dataset.rr),now=performance.now();if(lastRz.k===key&&now-lastRz.t<400){lastRz={};if(rz.dataset.rc!=null)autoWidth(+rz.dataset.rc);else{delete S.d.rh[+rz.dataset.rr];commit();}return;}lastRz={k:key,t:now};if(rz.dataset.rc!=null){const c=+rz.dataset.rc;drag={mode:'cw',c,x:e.clientX,w:cw(c)};}else{const r=+rz.dataset.rr;drag={mode:'rh',r,y:e.clientY,h:rh(r)};}gw.setPointerCapture(e.pointerId);return;}
  const h=hit(e);
@@ -909,8 +951,9 @@ function openJSON(t){let d;try{d=JSON.parse(t);}catch(e){toast('Soubor nejde př
  if(d.sestaapp&&d.sestaapp!==APP.id){toast(`Tento soubor patří do aplikace ${d.sestaapp}. Otevřete ho tam.`,{err:1});return;}if(!d.data||!d.data.cells){toast('Soubor není tabulka z Cells',{err:1});return;}loadSheet(d.data);toast('Otevřeno: '+S.d.name);}
 function importCSV(t,name){t=t.replace(/^﻿/,'');const first=t.split(/\r?\n/)[0]||'';const sep=[';','\t',','].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
  const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}else if(ch==='"')q=true;else if(ch===sep){row.push(f);f='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f='';}else f+=ch;}
- if(f!==''||row.length){row.push(f);rows.push(row);}const d=newSheet();d.name=name.replace(/\.(csv|txt)$/i,'').slice(0,60);d.rows=Math.max(100,rows.length+20);d.cols=Math.max(26,Math.min(52,Math.max(...rows.map(r=>r.length))+2));
- rows.forEach((r,i)=>r.forEach((v,j)=>{if(v!==''&&j<52)d.cells[K(i,j)]={v};}));loadSheet(d);toast('Otevřeno CSV: '+d.name);}
+ if(f!==''||row.length){row.push(f);rows.push(row);}const d=newSheet();d.name=name.replace(/\.(csv|txt)$/i,'').slice(0,60);const cut=rows.length>MAXR;if(cut)rows.length=MAXR;d.rows=Math.min(MAXR,Math.max(100,rows.length+20));d.cols=Math.max(26,Math.min(52,rows.reduce((m,r)=>Math.max(m,r.length),0)+2));
+ rows.forEach((r,i)=>r.forEach((v,j)=>{if(v!==''&&j<52)d.cells[K(i,j)]={v:v.slice(0,32000)};}));loadSheet(d);toast(cut?`Otevřeno prvních ${MAXR} řádků – víc tabulka neunese`:'Otevřeno CSV: '+d.name,cut?{err:1}:undefined);}
+const MAXR=1000;
 async function importXLSX(buf,name){const z=await unzip(buf),rd=async p=>z[p]?await z[p]():null,X=s=>new DOMParser().parseFromString(s,'application/xml');
  let sheetPath='xl/worksheets/sheet1.xml';try{const wb=X(await rd('xl/workbook.xml')),rels=X(await rd('xl/_rels/workbook.xml.rels'));const s1=wb.getElementsByTagName('sheet')[0];const rid=s1.getAttribute('r:id')||s1.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');for(const r of rels.getElementsByTagName('Relationship'))if(r.getAttribute('Id')===rid){const t=r.getAttribute('Target');sheetPath=t.startsWith('/')?t.slice(1):'xl/'+t.replace(/^\.\//,'');}}catch(e){}
  const ss=[];{const t=await rd('xl/sharedStrings.xml');if(t){for(const si of X(t).getElementsByTagName('si'))ss.push([...si.getElementsByTagName('t')].map(x=>x.textContent).join(''));}}
@@ -926,7 +969,8 @@ async function importXLSX(buf,name){const z=await unzip(buf),rd=async p=>z[p]?aw
  for(const m of sh.getElementsByTagName('mergeCell')){const p=m.getAttribute('ref').match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/);if(p)d.merges.push({r1:+p[2]-1,c1:colIdx(p[1]),r2:+p[4]-1,c2:colIdx(p[3])});}
  for(const cl of sh.getElementsByTagName('col')){const a=+cl.getAttribute('min')-1,b=+cl.getAttribute('max')-1,w=+cl.getAttribute('width');if(w&&b-a<60)for(let i=a;i<=b&&i<52;i++)d.cw[i]=Math.round(w*7+5);}
  for(const rw of sh.getElementsByTagName('row')){const ht=+rw.getAttribute('ht');if(ht&&rw.getAttribute('customHeight')==='1')d.rh[+rw.getAttribute('r')-1]=Math.round(ht*4/3);}
- d.rows=Math.max(100,mr+21);d.cols=Math.max(26,Math.min(52,mc+3));loadSheet(d);toast('Otevřeno z Excelu: '+d.name);}
+ const cut=mr>=MAXR||mc>=52;if(cut){for(const k in d.cells){const[a,b]=k.split(',').map(Number);if(a>=MAXR||b>=52)delete d.cells[k];}d.merges=d.merges.filter(m=>m.r2<MAXR&&m.c2<52);}
+ d.rows=Math.min(MAXR,Math.max(100,mr+21));d.cols=Math.max(26,Math.min(52,mc+3));loadSheet(d);toast(cut?`Otevřeno jen ${MAXR} řádků a 52 sloupců – zbytek se do tabulky nevejde`:'Otevřeno z Excelu: '+d.name,cut?{err:1}:undefined);}
 function buildCSV(){const u=usedBounds();recalc();const q=s=>/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;const rows=[];
  for(let r=0;r<=u.r;r++){const a=[];for(let c=0;c<=u.c;c++){const v=value(r,c);a.push(q(v&&v.e?v.e:typeof v==='number'?String(Math.round(v*1e10)/1e10).replace('.',','):typeof v==='boolean'?(v?'PRAVDA':'NEPRAVDA'):String(v??'')));}rows.push(a.join(';'));}
  return'﻿'+rows.join('\r\n');}
@@ -971,6 +1015,7 @@ async function renderPages(){try{await document.fonts.ready;}catch(e){}recalc();
   for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){const kk=K(r,c);if(covered.has(kk))continue;const m=mergeAt.get(kk);const rr2=m?m.r2:r,cc2=m?m.c2:c;const px=X(c),py=Y(r),w=X(cc2+1)-px+(cc2>c2?ws.slice(c2+1,cc2+1).reduce((a,b)=>a+b,0):0),h=Y(rr2+1)-py+(rr2>r2?hs.slice(r2+1,rr2+1).reduce((a,b)=>a+b,0):0);
    const s=sty(r,c);if(s.bg){x.fillStyle=s.bg;x.fillRect(px,py,w,h);}
    if(E.grid){x.strokeStyle='#C9CFD8';x.lineWidth=.6;x.strokeRect(px+.3,py+.3,w-.6,h-.6);}
+   if(s.cb&&!S.d.showFx){const on=num0(cell(r,c)&&cell(r,c).v),bs=13,al=s.al||'center',bx=al==='left'?px+6:al==='right'?px+w-6-bs:px+(w-bs)/2,by=py+(h-bs)/2;x.save();x.lineWidth=1.4;x.strokeStyle=on?'#0B2A53':'#6B7587';x.fillStyle=on?'#0B2A53':'#fff';x.beginPath();x.roundRect?x.roundRect(bx,by,bs,bs,3):x.rect(bx,by,bs,bs);x.fill();x.stroke();if(on){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(bx+3,by+6.8);x.lineTo(bx+5.6,by+9.4);x.lineTo(bx+10.2,by+3.8);x.stroke();}x.restore();continue;}
    const xv=cell(r,c);if(xv&&xv.v!==''&&xv.v!=null){const d=S.d.showFx&&String(xv.v)[0]==='='?{t:xv.v}:disp(r,c);x.save();x.beginPath();x.rect(px,py,w,h);x.clip();
     x.font=`${s.i?'italic ':''}${s.b?700:500} ${s.fs||13.5}px Inter,sans-serif`;x.fillStyle=d.err?'#E5333B':(s.fc||'#0C2143');x.textBaseline='middle';const al=s.al||(d.n?'right':'left');x.textAlign=al;x.fillText(d.t,al==='left'?px+6:al==='right'?px+w-6:px+w/2,py+h/2+.5);x.restore();}}
   x.strokeStyle='#000';for(let r=r1;r<=r2+1;r++)for(let c=c1;c<=c2;c++){const w=S.d.hb[K(r,c)];if(w&&!(covered.has(K(r,c))&&covered.has(K(r-1,c))&&mergeOf(r,c)===mergeOf(r-1,c))){x.lineWidth=w;x.beginPath();x.moveTo(X(c),Y(r));x.lineTo(X(c+1),Y(r));x.stroke();}}
@@ -1041,7 +1086,7 @@ const HELP=[['Psaní','Klikněte do buňky a pište. Enter potvrdí a posune dol
  ['Šířka a výška','Táhněte okraj v záhlaví sloupce nebo řádku. Dvojklik na okraj sloupce nastaví šířku podle obsahu.'],
  ['Soubory','Uložit = .json. Otevřít jde i .xlsx z Excelu a .csv. Export do PDF, Excelu a CSV.']];
 function help(){helpDialog(HELP,COMMONKEYS,[['Upravit buňku','F2 / dvojklik'],['Potvrdit a dolů / doprava','Enter / Tab'],['Pohyb','šipky'],['Rozšířit výběr','Shift+šipky'],['Vybrat vše',MOD+'+A'],['Tučné / Kurzíva',MOD+'+B / '+MOD+'+I'],['Kopírovat / Vyjmout / Vložit',MOD+'+C / X / V'],['Součet',`Alt+=`],['Zobrazit vzorce',MOD+'+`'],['Vymazat obsah','Delete']]);}
-function whatsNew(){dialog('Co je nového',`<p><b>1.0 · 7. 12. 2026</b></p><ul><li>Nová aplikace Cells – jednoduché tabulky v Modulu.</li><li>Vzorce SUMA, PRŮMĚR, MIN, MAX, POČET, KDYŽ a počítání + − * /, výchozí zaokrouhlení na jedno desetinné místo.</li><li>Vysvětlení vzorce slovy a barevné orámování použitých buněk, přepínač Zobrazit vzorce.</li><li>Ohraničení, výplň, zarovnání, sloučení buněk, automatické vyplnění řady a řazení.</li><li>Otevření a uložení .xlsx a .csv, tisk a PDF s mřížkou nebo bez a s přizpůsobením na šířku.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>1.5 · 7. 12. 2026</b></p><ul><li>Graf jedním klikem – sloupcový, koláčový nebo spojnicový z vybraných buněk, stažení PNG nebo kopie do schránky.</li><li>Zaškrtávátko v buňce – zaškrtnuté má hodnotu 1, takže =SUMA() spočítá zaškrtnuté. Přepíná se klikem nebo mezerníkem.</li><li>Šablona Kalkulačka akce – náklady, cena na osobu, zisk a bod zvratu (karta Tabulka). Nová funkce ZAOKR.NAHORU.</li><li>Stabilita: velká tabulka se překresluje jen tam, kde se něco změnilo, velký CSV nebo Excel se načte nejvýš do 1000 řádků místo zamrznutí, aplikace se načte i bez Google Fonts.</li></ul><p><b>1.0 · 7. 12. 2026</b></p><ul><li>Nová aplikace Cells – jednoduché tabulky v Modulu.</li><li>Vzorce SUMA, PRŮMĚR, MIN, MAX, POČET, KDYŽ a počítání + − * /, výchozí zaokrouhlení na jedno desetinné místo.</li><li>Vysvětlení vzorce slovy a barevné orámování použitých buněk, přepínač Zobrazit vzorce.</li><li>Ohraničení, výplň, zarovnání, sloučení buněk, automatické vyplnění řady a řazení.</li><li>Otevření a uložení .xlsx a .csv, tisk a PDF s mřížkou nebo bez a s přizpůsobením na šířku.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 
 /* ================= klávesnice ================= */
 window.addEventListener('keydown',e=>{
@@ -1064,6 +1109,7 @@ window.addEventListener('keydown',e=>{
  const ar={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(ar){e.preventDefault();tabStart=null;moveAct(ar[0],ar[1],e.shiftKey);return;}
  if(e.key==='Enter'){e.preventDefault();navMove(e.shiftKey?-1:1,0);return;}
  if(e.key==='Tab'){e.preventDefault();navMove(0,e.shiftKey?-1:1);return;}
+ if(e.key===' '&&sty(S.act.r,S.act.c).cb){e.preventDefault();toggleCb(S.act.r,S.act.c);return;}
  if(e.key==='Dead'){startEdit('');return;}
  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();clearContent();return;}
  if(e.key==='F2'){e.preventDefault();startEdit();return;}
@@ -1073,6 +1119,72 @@ window.addEventListener('beforeunload',e=>{if(!window.__mNav&&S.dirty&&Object.ke
 let dragN=0;window.addEventListener('dragenter',e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files'))dragN++;});
 window.addEventListener('dragover',e=>e.preventDefault());
 window.addEventListener('drop',e=>{e.preventDefault();dragN=0;const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)guard(()=>openAny(f));});
+
+/* ================= 2.5 – zaškrtávátko ================= */
+function toggleCb(r,c){if(edit)commitEdit(0);const on=num0(raw(r,c));setRaw(r,c,on?'0':'1');select(r,c,r,c,r,c);commit();}
+function cbSel(){if(edit)commitEdit(0);const s=S.sel;let all=true;inSel((r,c)=>{if(!sty(r,c).cb)all=false;});
+ inSel((r,c)=>{if(covered.has(K(r,c)))return;if(all){setStyle(r,c,{cb:null});}else{setStyle(r,c,{cb:true});setRaw(r,c,num0(raw(r,c))?'1':'0');}});commit();
+ const n=(s.r2-s.r1+1)*(s.c2-s.c1+1);toast(all?'Zaškrtávátka odebrána':`Zaškrtávátko v ${n} ${plural(n,'buňce','buňkách','buňkách')} · klik nebo mezerník přepíná · =SUMA() spočítá zaškrtnuté`);}
+
+/* ================= 2.5 – graf jedním klikem ================= */
+const CHC=['#FECE1A','#2B8FD6','#E5333B','#1D7A4D','#8E5BD0','#F28C28','#0C2143','#E86BA8'];
+let chartSt={type:'bar',title:''};
+function chartData(){recalc();const s=S.sel,u=usedBounds(),r2=Math.min(s.r2,u.r),c2=Math.min(s.c2,u.c);if(r2<s.r1||c2<s.c1)return null;
+ const M=[];for(let r=s.r1;r<=r2;r++){const row=[];for(let c=s.c1;c<=c2;c++){const v=value(r,c);row.push(v&&v.e?null:v);}M.push(row);}
+ const isN=v=>typeof v==='number',isT=v=>typeof v==='string'&&v.trim()!==''&&parseNum(v)==null;
+ let hdr=M.length>1&&M[0].some(isT)&&M.slice(1).some(r=>r.some(isN)),lab=M[0].length>1&&M.slice(hdr?1:0).some(r=>isT(r[0]));
+ let body=M.slice(hdr?1:0).map(r=>r.slice(lab?1:0)),cats=M.slice(hdr?1:0).map((r,i)=>lab?String(r[0]??''):String(i+1)),names=hdr?M[0].slice(lab?1:0).map(v=>v==null?'':String(v)):body[0]?body[0].map((_,i)=>'Řada '+(i+1)):[];
+ if(body.length===1&&body[0].length>1){cats=hdr?names:body[0].map((_,i)=>String(i+1));names=[lab?String(M[hdr?1:0][0]??''):'Hodnota'];body=body[0].map(v=>[v]);}
+ const series=names.map((n,j)=>({n,v:body.map(r=>isN(r[j])?r[j]:0)})).filter((x,j)=>body.some(r=>isN(r[j])));
+ if(!series.length)return null;const title=hdr&&lab?String(M[0][0]??''):'';return{cats,series,title};}
+function niceStep(max){const raw=max/5,p=Math.pow(10,Math.floor(Math.log10(raw||1))),f=raw/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p;}
+function drawChart(cv,D,type,title){const W=960,H=600,x=cv.getContext('2d');cv.width=W*2;cv.height=H*2;x.setTransform(2,0,0,2,0,0);x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ const F=(w,s)=>`${w} ${s}px Inter,Arial,sans-serif`;x.fillStyle='#0C2143';x.font=F(700,24);x.textAlign='left';x.textBaseline='alphabetic';if(title)x.fillText(title,40,52);
+ const top=title?84:40,multi=D.series.length>1;
+ if(type==='pie'){const s=D.series[0],tot=s.v.reduce((a,b)=>a+Math.max(0,b),0)||1,cx=330,cy=top+(H-top-30)/2,R=Math.min(220,(H-top-60)/2);let a=-Math.PI/2;
+  s.v.forEach((v,i)=>{const da=Math.max(0,v)/tot*Math.PI*2;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,R,a,a+da);x.closePath();x.fillStyle=CHC[i%CHC.length];x.fill();x.strokeStyle='#fff';x.lineWidth=3;x.stroke();
+   if(da>.25){const m=a+da/2;x.fillStyle=i%CHC.length===6?'#fff':'#0C2143';x.font=F(700,16);x.textAlign='center';x.fillText(Math.round(v/tot*100)+' %',cx+Math.cos(m)*R*.66,cy+Math.sin(m)*R*.66+6);}a+=da;});
+  x.textAlign='left';D.cats.forEach((c,i)=>{const ly=top+20+i*30;if(ly>H-20)return;x.fillStyle=CHC[i%CHC.length];x.fillRect(620,ly-13,18,18);x.fillStyle='#0C2143';x.font=F(500,15);x.fillText(`${c} · ${fmtNum(s.v[i],null)}`,648,ly+1);});return;}
+ const all=D.series.flatMap(s=>s.v),mx=Math.max(0,...all),mn=Math.min(0,...all),st=niceStep((mx-mn)||1),vmax=Math.ceil(mx/st)*st||st,vmin=Math.floor(mn/st)*st;
+ const L=80,Rr=W-30-(multi?150:0),B=H-70,Y=v=>B-(v-vmin)/(vmax-vmin||1)*(B-top);
+ x.font=F(500,13);x.textAlign='right';for(let v=vmin;v<=vmax+1e-9;v+=st){const y=Y(v);x.strokeStyle=v===0?'#9AA3B2':'#E3E7EC';x.lineWidth=1;x.beginPath();x.moveTo(L,y);x.lineTo(Rr,y);x.stroke();x.fillStyle='#6B7587';x.fillText(fmtNum(Math.round(v*1e6)/1e6,null),L-10,y+4);}
+ const n=D.cats.length,bw=(Rr-L)/n;x.textAlign='center';x.fillStyle='#4B5972';x.font=F(500,n>12?11:13);D.cats.forEach((c,i)=>{const t=String(c);x.fillText(t.length>14?t.slice(0,13)+'…':t,L+bw*(i+.5),B+22);});
+ if(type==='bar'){const k=D.series.length,gw=bw*.72,w=gw/k;D.series.forEach((s,j)=>{x.fillStyle=CHC[j%CHC.length];s.v.forEach((v,i)=>{const x0=L+bw*i+(bw-gw)/2+w*j,y0=Y(Math.max(v,0)),y1=Y(Math.min(v,0));x.beginPath();x.roundRect?x.roundRect(x0+1,y0,w-2,Math.max(1,y1-y0),[4,4,0,0]):x.rect(x0+1,y0,w-2,y1-y0);x.fill();
+   if(n*k<=16){x.fillStyle='#0C2143';x.font=F(600,12);x.fillText(fmtNum(v,null),x0+w/2,y0-6);x.fillStyle=CHC[j%CHC.length];}});});}
+ else D.series.forEach((s,j)=>{x.strokeStyle=CHC[j%CHC.length];x.lineWidth=3.5;x.lineJoin='round';x.beginPath();s.v.forEach((v,i)=>{const px=L+bw*(i+.5),py=Y(v);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();
+  s.v.forEach((v,i)=>{const px=L+bw*(i+.5),py=Y(v);x.fillStyle='#fff';x.beginPath();x.arc(px,py,5,0,Math.PI*2);x.fill();x.lineWidth=2.5;x.stroke();});});
+ if(multi){x.textAlign='left';D.series.forEach((s,j)=>{const ly=top+10+j*28;x.fillStyle=CHC[j%CHC.length];x.fillRect(W-160,ly-12,16,16);x.fillStyle='#0C2143';x.font=F(500,14);x.fillText(s.n.length>16?s.n.slice(0,15)+'…':s.n,W-136,ly+1);});}}
+function chartDlg(){if(edit)commitEdit(0);const D=chartData();if(!D){toast('Vyberte buňky s čísly – první řádek a sloupec mohou být popisky',{err:1});return;}chartSt.title=chartSt.title||'';if(chartSt.type==='pie'&&D.series.length>1)chartSt.type='bar';
+ dialog('Graf z vybraných buněk',`<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:12px"><div class="chips" id="chT"><button class="chip" data-t="bar">Sloupcový</button><button class="chip" data-t="pie">Koláčový</button><button class="chip" data-t="line">Spojnicový</button></div><input class="fld" id="chTitle" placeholder="Nadpis grafu" style="flex:1;min-width:180px" value="${esc(chartSt.title)}"></div><canvas id="chCv" style="width:100%;border:1px solid var(--border);border-radius:12px;display:block"></canvas><div class="hint" id="chInfo" style="margin-top:8px"></div>`,
+  [{l:'Kopírovat obrázek',fn:async()=>{try{const b=await new Promise(r=>$('#chCv').toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('Graf je ve schránce – vložte ho Ctrl+V');}catch(e){toast('Schránka obrázky nepřijímá – použijte Stáhnout PNG',{err:1});}}},
+   {l:'Stáhnout PNG',pri:1,fn:async()=>{const b=await new Promise(r=>$('#chCv').toBlob(r,'image/png'));await saveFile(`GRAF_${slug(chartSt.title||S.d.name)||'graf'}_${today()}.png`,b);}}],760);
+ const draw=()=>{$$('#chT .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===chartSt.type));drawChart($('#chCv'),D,chartSt.type,chartSt.title.trim());
+  $('#chInfo').textContent=`${D.series.length} ${plural(D.series.length,'řada','řady','řad')} · ${D.cats.length} ${plural(D.cats.length,'položka','položky','položek')}`+(chartSt.type==='pie'&&D.series.length>1?' · koláč ukazuje jen první řadu':'');};
+ $('#chT').onclick=e=>{const c=e.target.closest('[data-t]');if(c){chartSt.type=c.dataset.t;draw();}};$('#chTitle').oninput=e=>{chartSt.title=e.target.value;draw();};draw();}
+
+/* ================= 2.5 – Kalkulačka akce ================= */
+function calcTemplate(){const go=()=>{if(edit)commitEdit(0);const d=newSheet();d.name='Kalkulačka akce';d.cw={0:290,1:120};S.d=d;
+ const Y='#FEF7DC',G='#F1F3F6',put=(row,a,b,s={},sb={})=>{if(a!=null){setRaw(row-1,0,a);if(Object.keys(s).length)setStyle(row-1,0,s);}if(b!=null){setRaw(row-1,1,String(b));setStyle(row-1,1,Object.assign({d:'0'},sb));}};
+ put(1,'Kalkulačka akce',null,{b:true,fs:18});setRaw(1,0,'Žluté buňky přepište, zbytek se dopočítá.');setStyle(1,0,{i:true,fc:'#6B7587'});
+ put(4,'Název akce',null);setRaw(3,1,'Soustředění');setStyle(3,1,{bg:Y});
+ put(5,'Počet účastníků',25,{},{bg:Y});put(6,'Cena pro účastníka (Kč)',3500,{},{bg:Y});
+ put(8,'Pevné náklady',null,{b:true,bg:G});setRaw(7,1,'Kč');setStyle(7,1,{b:true,bg:G,al:'right'});
+ [['Pronájem sálu',9000],['Trenéři a lektoři',12000],['Doprava',6000],['Ostatní',2000]].forEach(([a,b],i)=>put(9+i,a,b,{},{bg:Y}));
+ put(13,'Pevné náklady celkem','=SUMA(B9:B12)',{b:true},{b:true});
+ put(15,'Náklady na jednoho účastníka',null,{b:true,bg:G});setRaw(14,1,'Kč');setStyle(14,1,{b:true,bg:G,al:'right'});
+ [['Ubytování',1200],['Strava',900],['Vstupy a materiál',150]].forEach(([a,b],i)=>put(16+i,a,b,{},{bg:Y}));
+ put(19,'Na účastníka celkem','=SUMA(B16:B18)',{b:true},{b:true});
+ put(21,'Výsledek',null,{b:true,bg:G});setStyle(20,1,{bg:G});
+ put(22,'Celkové náklady','=B13+B19*B5');put(23,'Příjmy od účastníků','=B6*B5');put(24,'Zisk / ztráta','=B23-B22',{b:true},{b:true,bg:'#E3F4E8'});
+ put(25,'Náklady na jednoho účastníka','=B22/B5');put(26,'Bod zvratu – potřebný počet účastníků','=KDYŽ(B6>B19;ZAOKR.NAHORU(B13/(B6-B19));"cena nepokryje náklady na osobu")',{b:true},{b:true,bg:'#FEF7DC'});
+ put(27,'Zisk na jednoho účastníka','=B24/B5');
+ for(const r of[8,13,19,21,24])for(const c of[0,1])S.d.hb[K(r-1,c)]=1;for(const c of[0,1])S.d.hb[K(27,c)]=1;
+ S.act={r:4,c:1};S.sel={r1:4,c1:1,r2:4,c2:1};commit();gw.scrollTo(0,0);toast('Kalkulačka akce je připravená – klikněte na výsledek a uvidíte, jak se počítá',{action:'Vrátit',fn:undo});};
+ if(Object.keys(S.d.cells).length)dialog('Kalkulačka akce','List už obsahuje data. Kalkulačka je nahradí – vrátit je půjde Ctrl+Z.',[{l:'Zrušit'},{l:'Vytvořit kalkulačku',pri:1,fn:go}]);else go();}
+
+$('#tCb').innerHTML=ic('check');$('#tCb').onclick=cbSel;
+$('#tChart').innerHTML=ic('chart')+'<span>Graf</span>';$('#tChart').onclick=chartDlg;
+$('#tplCalc').innerHTML=ic('sigma')+'<span>Kalkulačka akce</span>';$('#tplCalc').onclick=calcTemplate;
 
 /* ================= start ================= */
 try{const st=JSON.parse(sessionStorage.getItem('modulo:cells')||'null');if(st&&st.d){S.d=Object.assign(newSheet(),st.d);S.dirty=!!st.dirty;}}catch(e){}

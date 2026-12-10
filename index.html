@@ -6,14 +6,13 @@
 <title>Modulo – školní aplikace</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FECE1A'/%3E%3Cg fill='none' stroke='%23183051' stroke-width='2.2'%3E%3Crect x='7' y='7' width='7' height='7' rx='1.8'/%3E%3Crect x='18' y='7' width='7' height='7' rx='1.8'/%3E%3Crect x='7' y='18' width='7' height='7' rx='1.8'/%3E%3Ccircle cx='21.5' cy='21.5' r='3.5'/%3E%3C/g%3E%3C/svg%3E">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('modulo-theme')||'light'}catch(e){}</script>
-<link rel="stylesheet" href="shared/sesta.css?v=2.0.0">
+<link rel="stylesheet" href="shared/sesta.css?v=3.0.0">
 <style>
 .hub{overflow:auto;padding:32px 24px 48px}
 .hub-in{max-width:1100px;margin:0 auto}
 .hero{margin:8px 0 36px}
 .word{margin:0;display:flex;align-items:center;gap:12px;font-size:48px;line-height:1;font-weight:800;letter-spacing:.04em;color:var(--navy-strong)}
 [data-theme="dark"] .word{color:var(--text)}
-.word .app{background:var(--yellow);color:#0B2A53;border-radius:12px;padding:6px 14px 7px;letter-spacing:.06em}
 .tag{margin:12px 0 0;font-size:17px;color:var(--text-2)}
 /* časová osa vyučovacích hodin */
 .tl-wrap{margin-top:26px;overflow-x:auto;padding-bottom:4px}
@@ -61,7 +60,7 @@
 <body>
 <main class="s-main"><div class="hub"><div class="hub-in">
   <section class="hero">
-    <h1 class="word" aria-label="Modulo"><span>MODUL</span><span class="app">O</span></h1>
+    <h1 class="word">MODULO</h1>
     <p class="tag">Školní aplikace</p>
     <div class="tl-wrap"><div class="tl" id="tl" aria-label="Rozvrh vyučovacích hodin"></div></div>
   </section>
@@ -69,10 +68,11 @@
   <h2 class="sec-t">Co je nového</h2>
   <div class="news" id="news"></div>
 </div></div></main>
-<script src="shared/apps.js?v=2.0.0"></script>
-<script src="shared/sesta-shell.js?v=2.0.0"></script>
+<script src="shared/apps.js?v=3.0.0"></script>
+<script src="shared/sesta-shell.js?v=3.0.0"></script>
 <script>
-const S = SESTA;
+if(!window.SESTA||!Array.isArray(SESTA.apps)){document.addEventListener('DOMContentLoaded',()=>{const m=document.querySelector('main')||document.body;m.insertAdjacentHTML('afterbegin','<div style="margin:24px auto;max-width:720px;padding:16px 20px;border-radius:14px;background:#FDF3DA;color:#0C2143;font:500 15px Inter,sans-serif">Seznam aplikací se nepodařilo načíst. Obnovte stránku (Ctrl+F5). Aplikace jdou otevřít i přímo: <a href="rastr/">Rastr</a> · <a href="vector/">Vector</a> · <a href="text/">Text</a> · <a href="cells/">Cells</a> · <a href="mind/">Mind</a></div>');});}
+const S = window.SESTA||{apps:[],sections:[],icon:()=>'',esc:s=>String(s)};
 const tile = a => a.soon
   ? `<div class="tile soon" aria-disabled="true">
     <div class="top"><span class="ic">${S.icon(a.icon)}</span><span><b>${S.esc(a.name)}</b><span class="d">${S.esc(a.desc)}</span></span></div>

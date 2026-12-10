@@ -10,7 +10,7 @@ window.SESTA = window.SESTA || {};
 SESTA.brand = {
   name: 'Modulo',
   tag: 'Školní aplikace',
-  version: '2.0',
+  version: '3.0',
   year: 2026,
   school: 'Základní škola Šestajovice, okres Praha-východ',
   author: 'Martin Hejhal'
@@ -24,15 +24,20 @@ SESTA.bells = [
 SESTA.sections = [
   { id: 'grafika',  name: 'Grafika' },
   { id: 'kancelar', name: 'Kancelář' },
-  { id: 'predmety', name: 'Předměty', empty: 'Aplikace k jednotlivým předmětům připravujeme.' }
+  { id: 'predmety', name: 'Předměty', empty: 'Aplikace k jednotlivým předmětům připravujeme.' },
+  { id: 'souteze',  name: 'Soutěže' }
 ];
 SESTA.apps = [
   {
     id: 'paint', name: 'Rastr', path: 'rastr/', icon: 'brush', section: 'grafika',
     desc: 'Malování a úpravy obrázků',
-    long: 'Štětec, tužka, guma, kbelík a vrstvy. Export do PNG, PDF, JPG a WebP pro Canvu.',
-    version: '2.0', year: 2026,
+    long: 'Štětec, vrstvy, Tabule s křídou a kostýmy pro Scratch. Export do PNG, PDF, JPG a WebP.',
+    version: '2.5', year: 2026,
     changes: [
+      { version: '2.5', date: '2026-12-07', items: [
+        'Režim Tabule s křídou přes celou obrazovku.',
+        'Kostým pro Scratch 16, 32 a 64 px.'
+      ]},
       { version: '2.0', date: '2026-12-07', items: [
         'Tlačítka v panelu už nepřetékají.'
       ]},
@@ -53,9 +58,16 @@ SESTA.apps = [
   {
     id: 'vector', name: 'Vector', path: 'vector/', icon: 'pen', section: 'grafika',
     desc: 'Vektorová grafika',
-    long: 'Tvary, čáry, kbelík a ořez v průsečících. Export do SVG, PNG a PDF pro Canvu.',
-    version: '2.0', year: 2026,
+    long: 'Tvary, čáry, souřadnicová plocha a schémata zapojení Arduina. Export do SVG, PNG a PDF.',
+    version: '3.0', year: 2026,
     changes: [
+      { version: '3.0', date: '2026-12-10', items: [
+        'Kbelík počítá plochu přímo z čar – ostré rohy i v úzkých úhlech, přesné díry.'
+      ]},
+      { version: '2.5', date: '2026-12-07', items: [
+        'Souřadnicová plocha pro matematiku a Scratch.',
+        'Schéma zapojení – součástky s magnetickými piny.'
+      ]},
       { version: '2.0', date: '2026-12-07', items: [
         'Tlačítka v panelu už nepřetékají.'
       ]},
@@ -73,9 +85,12 @@ SESTA.apps = [
   {
     id: 'text', name: 'Text', path: 'text/', icon: 'type', section: 'kancelar',
     desc: 'Textový editor',
-    long: 'Psaní a úprava dokumentů na stránkách A4 a A3. Export do PDF, Wordu, HTML a TXT.',
-    version: '2.0', year: 2026,
+    long: 'Dokumenty A3–A6, cvičení z češtiny, článek pro web, soustředění a promítání.',
+    version: '2.5', year: 2026,
     changes: [
+      { version: '2.5', date: '2026-12-07', items: [
+        'Cvičení z češtiny, Článek pro web, Soustředění a Promítání.'
+      ]},
       { version: '2.0', date: '2026-12-07', items: [
         'Tlačítka v panelu už nepřetékají, Režim IT.',
         'Otevře osnovu exportovanou z Mindu.'
@@ -99,9 +114,12 @@ SESTA.apps = [
   {
     id: 'cells', name: 'Cells', path: 'cells/', icon: 'table', section: 'kancelar',
     desc: 'Tabulky',
-    long: 'Tabulky se vzorci SUMA, PRŮMĚR, KDYŽ, vysvětlením vzorců, řazením a exportem do Excelu.',
-    version: '1.0', year: 2026,
+    long: 'Tabulky se vzorci a jejich vysvětlením, grafy, zaškrtávátky a exportem do Excelu.',
+    version: '1.5', year: 2026,
     changes: [
+      { version: '1.5', date: '2026-12-07', items: [
+        'Graf jedním klikem, zaškrtávátko v buňce, Kalkulačka akce.'
+      ]},
       { version: '1.0', date: '2026-12-07', items: [
         'Nová aplikace – jednoduché tabulky se vzorci a vysvětlením, co vzorec počítá.',
         'Ohraničení, výplň, sloučení, vyplnění řady, řazení, Excel a CSV.'
@@ -111,12 +129,27 @@ SESTA.apps = [
   {
     id: 'mind', name: 'Mind', path: 'mind/', icon: 'mind', section: 'kancelar',
     desc: 'Myšlenkové mapy',
-    long: 'Myšlenkové mapy a diagramy s magnetickými spojnicemi, šablonami a prezentací.',
-    version: '1.0', year: 2026,
+    long: 'Myšlenkové mapy s magnetickými spojnicemi, šablonami, prezentací a převodem z osnovy.',
+    version: '1.5', year: 2026,
     changes: [
+      { version: '1.5', date: '2026-12-07', items: [
+        'Mapa z osnovy – i zpátky z Textu.'
+      ]},
       { version: '1.0', date: '2026-12-07', items: [
         'Nová aplikace – buňky podle textu, ikony, stín, spojnice se šipkami.',
         'Rychlé psaní Tabem a Enterem, šablony, prezentace a náhled s hledáním.'
+      ]}
+    ]
+  },
+  {
+    id: 'chess', name: 'SestaChess', path: 'chess/', icon: 'knight', section: 'souteze',
+    desc: 'Školní šachový turnaj',
+    long: 'Švýcarský systém s automatickým párováním, výsledky, pořadím, projekcí pro žáky a zálohami po každém kole.',
+    version: '1.0', year: 2026,
+    changes: [
+      { version: '1.0', date: '2026-12-10', items: [
+        'Nová aplikace pro školní šachový turnaj – až 100 hráčů a 50 šachovnic.',
+        'Párování švýcarským systémem, nasazení hráči, projekce na tabuli, zálohy JSON a TXT.'
       ]}
     ]
   }

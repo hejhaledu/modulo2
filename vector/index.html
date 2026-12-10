@@ -6,8 +6,13 @@
 <title>Modulo / Vector</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../shared/fonts/inter-400.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../shared/fonts/inter-500.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../shared/fonts/inter-600.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../shared/fonts/inter-700.woff) format('woff')}
+
 /* VOICE: nástroj Modula – věcný, klidný, pracovní
    IDEA: rýsovací prkno – plátno s tečkovanou mřížkou, kolem lišty nástrojů
    PICTURE: samotné plátno s kresbou, otevřené uprostřed práce
@@ -220,6 +225,10 @@ body.nopanel #panelBtn{display:grid!important}
 .ch .sum{min-width:0;display:block}
 .ch h3{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cb>*{max-width:100%}
+
+/* 2.5 – lišta se vždy vejde */
+.tb.cmp .tbtn:not(#tFont)>span:not(.dot){display:none}.tb.cmp .tbtn{padding:0 9px;gap:2px}
+.tb.cmp2{gap:4px;overflow-x:auto;scrollbar-width:thin}.tb.cmp2 .sep{display:none}.tb.cmp2 #tFont{max-width:118px}
 </style>
 </head>
 <body>
@@ -227,7 +236,7 @@ body.nopanel #panelBtn{display:grid!important}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Vector <span class="badge" id="verBadge">2.0</span></b>
+    <b>Modulo <span class="sl">/</span> Vector <span class="badge" id="verBadge">3.0</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -289,6 +298,10 @@ body.nopanel #panelBtn{display:grid!important}
         <div class="lbl">Mřížka</div>
         <div class="row"><div class="chips" id="gridSz"><button class="chip" data-v="2">2</button><button class="chip" data-v="5">5</button><button class="chip" data-v="10">10</button><button class="chip" data-v="20">20</button><button class="chip" data-v="40">40 px</button></div></div>
         <label class="chk"><input type="checkbox" id="gridShow">Zobrazit mřížku</label>
+        <div class="lbl">Souřadnice</div>
+        <div class="chips" id="coordM" style="align-self:flex-start"><button class="chip" data-v="">Vypnuto</button><button class="chip" data-v="math">Matematika</button><button class="chip" data-v="scratch">Scratch</button></div>
+        <div id="cunitW"><div class="lbl">Jeden dílek</div><div class="chips" id="cunit" style="align-self:flex-start"><button class="chip" data-v="10">10 px</button><button class="chip" data-v="20">20 px</button><button class="chip" data-v="40">40 px</button></div></div>
+        <div class="hint" id="coordHint"></div>
         <div class="lbl">Podklad k obkreslení</div>
         <div id="underBox" style="display:flex;flex-direction:column;gap:12px"></div>
       </div>
@@ -304,6 +317,8 @@ body.nopanel #panelBtn{display:grid!important}
         <div class="chips" id="exScale"><button class="chip" data-v="1">1×</button><button class="chip" data-v="2">2×</button><button class="chip" data-v="4">4×</button></div></div>
         <div class="lbl"><span>Okraj kolem kresby</span><span>px</span></div>
         <input class="fld" type="number" id="exPad" min="0" max="500" value="0">
+        <label class="chk" id="exAxesW"><input type="checkbox" id="exAxes">Osy a čtverečky v exportu</label>
+        <label class="chk" id="exPtsW"><input type="checkbox" id="exPts">Popsat body souřadnicemi</label>
         <label class="chk" id="exUnderW"><input type="checkbox" id="exUnder">Včetně podkladu (ne do PDF)</label>
         <div class="lbl">Název souboru</div>
         <input class="fld" id="exName">
@@ -322,6 +337,7 @@ body.nopanel #panelBtn{display:grid!important}
       <div class="selacts" id="selActs"><button class="ib" id="aDup" data-tip="Kopie · Ctrl+D" aria-label="Kopie"></button><button class="ib" id="aFlipH" data-tip="Zrcadlit vodorovně · Shift+H" aria-label="Zrcadlit vodorovně"></button><button class="ib" id="aFlipV" data-tip="Zrcadlit svisle · Shift+V" aria-label="Zrcadlit svisle"></button><button class="ib" id="aRot" data-tip="Otočit o 90° · Shift+R" aria-label="Otočit o 90°"></button><button class="ib" id="aMir" data-tip="Zrcadlová kopie" aria-label="Zrcadlová kopie" style="width:30px"></button></div>
       <button class="tbtn" id="bGrp" style="display:none"></button>
       <button class="tbtn" id="bArr" data-tip="Uspořádat" aria-label="Uspořádat"></button>
+      <button class="tbtn" id="bComp" data-tip="Součástky pro schéma zapojení" aria-label="Součástky"></button>
       <span class="sep"></span>
       <button class="ib" id="bUndo" data-tip="Zpět · Ctrl+Z" aria-label="Zpět"></button>
       <button class="ib" id="bRedo" data-tip="Znovu · Ctrl+Y" aria-label="Znovu"></button>
@@ -340,6 +356,7 @@ body.nopanel #panelBtn{display:grid!important}
           <rect id="artBg"/>
           <image id="underImg" preserveAspectRatio="none" clip-path="url(#artClip)" style="pointer-events:none"/>
           <rect id="artGrid" fill="url(#gridp)"/>
+          <g id="axes" style="pointer-events:none"></g>
           <rect id="artEdge" fill="none" stroke="var(--border-strong)" vector-effect="non-scaling-stroke" stroke-width="1"/>
           <g id="objs"></g>
           <g id="pv"></g>
@@ -352,7 +369,7 @@ body.nopanel #panelBtn{display:grid!important}
     </div>
   </section>
 </div>
-<footer class="ftr"><span><b>Vector</b> · 2026 · verze 2.0 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span><b>Vector</b> · 2026 · verze 3.0 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -366,7 +383,7 @@ body.nopanel #panelBtn{display:grid!important}
 {
 /* ================= ikony ================= */
 const FILE='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>';
-const IC={
+const IC={chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
  pen:'<path d="M15.7 21.3a1 1 0 0 1-1.4 0l-1.6-1.6a1 1 0 0 1 0-1.4l5.6-5.6a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4z"/><path d="m18 13-1.4-6.9a1 1 0 0 0-.7-.8L3.2 2a1 1 0 0 0-1.2 1.2l3.3 12.7a1 1 0 0 0 .8.7L13 18"/><path d="m2.3 2.3 7.3 7.3"/><circle cx="11" cy="11" r="2"/>',
  filePlus:FILE+'<path d="M9 15h6M12 18v-6"/>', fileDown:FILE+'<path d="M12 18v-6M9 15l3 3 3-3"/>',
  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
@@ -422,15 +439,15 @@ $$('[data-ord]').forEach(b=>b.innerHTML=ic(b.dataset.ord));
 $('#exGo').innerHTML=ic('download')+'<span>Stáhnout</span>';$('#exCopy').innerHTML=ic('clip')+'<span>Kopírovat PNG</span>';
 
 /* ================= stav ================= */
-const APP={id:'vector',name:'Vector',ver:'2.0',year:2026};
+const APP={id:'vector',name:'Vector',ver:'3.0',year:2026};
 const PALETTE=['#0C2143','#9AA3B2','#FFFFFF','#E5333B','#F28C28','#FECE1A','#1D7A4D','#2B8FD6','#8E5BD0','#E86BA8'];
 const SIZES=[[1080,1080,'Čtverec 1080'],[1080,1350,'Příspěvek 4:5'],[1080,1920,'9:16'],[1920,1080,'16:9'],[559,794,'A5',1],[794,1123,'A4',1],[1123,1587,'A3',1]];
-const TNAME={rect:'Obdélník',ellipse:'Elipsa',line:'Čára',poly:'Lomená čára',region:'Výplň'};
+const TNAME={label:'Popisek',rect:'Obdélník',ellipse:'Elipsa',line:'Čára',poly:'Lomená čára',region:'Výplň'};
 const TOOLS=[['select','select','Výběr','V'],['hand','hand','Posun plochy','H'],['rect','rect','Obdélník','R'],['ellipse','ellipse','Elipsa','E'],['line','line','Čára','L'],['poly','poly','Lomená čára','P'],['bend','bend','Ohyb čáry','B'],['bucket','bucket','Kbelík – vylít barvu','F'],['trim','trim','Ořez čar v průsečících','X']];
 const newArt=()=>({w:1080,h:1080,bg:'#FFFFFF',name:'Bez názvu',grid:5,showGrid:true});
 const S={objs:[],art:newArt(),sel:new Set(),tool:'select',fill:'#FECE1A',stroke:'#0C2143',sw:4,op:1,target:'fill',
  snap:{on:true,grid:true,points:true,line:true},gap:2,zoom:1,panX:0,panY:0,dirty:false,trial:false,recent:[],usage:{},
- ex:{fmt:'png',scope:'all',scale:2,pad:0,name:'',under:false},savedAt:null};
+ ex:{fmt:'png',scope:'all',scale:2,pad:0,name:'',under:false,axes:true,pts:false},savedAt:null};
 let uid=1;const nid=()=>'o'+(uid++);
 const underSrc={};
 let hist=[],hi=-1,drag=null,hover=null,snapMark=null,polyDraft=null,trimPv=null,snapCache=null,snapKey=null,snapDirty=true,clip=null,lastClick={t:0,x:0,y:0},spaceDown=false,trialStash=null,emptyOff=false,cursorW=null;
@@ -447,6 +464,7 @@ function outlines0(o){
  if(o.type==='rect'){const{x,y,w,h}=o;return[{pts:[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],closed:true}];}
  if(o.type==='ellipse'){const rx=o.w/2,ry=o.h/2,cx=o.x+rx,cy=o.y+ry,p=[];for(let i=0;i<ELN;i++){const a=i/ELN*Math.PI*2;p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)]);}return[{pts:p,closed:true}];}
  if(o.type==='region')return o.loops.map(l=>({pts:l,closed:true}));
+ if(o.type==='label'){const b=lblBox(o);return[{pts:[[b.x,b.y],[b.x+b.w,b.y],[b.x+b.w,b.y+b.h],[b.x,b.y+b.h]],closed:true}];}
  return[{pts:flatPts(o),closed:!!o.closed}];
 }
 const r2=n=>Math.round(n*100)/100;
@@ -488,9 +506,12 @@ function toPoly(o){const q=JSON.parse(JSON.stringify(o));delete q.x;delete q.y;d
  return q;}
 function mapObj(o,fn){const c=JSON.parse(JSON.stringify(o));
  if(o.type==='rect'||o.type==='ellipse'){const a=fn([o.x,o.y]),b=fn([o.x+o.w,o.y+o.h]);c.x=Math.min(a[0],b[0]);c.y=Math.min(a[1],b[1]);c.w=Math.abs(b[0]-a[0]);c.h=Math.abs(b[1]-a[1]);}
+ else if(o.type==='label'){const a=fn([o.x,o.y]),b=fn([o.x,o.y+o.fs]);c.x=a[0];c.y=a[1];c.fs=Math.max(4,Math.hypot(b[0]-a[0],b[1]-a[1]));}
  else if(o.type==='region')c.loops=o.loops.map(l=>l.map(fn));else{c.pts=o.pts.map(fn);if(o.ctrl)c.ctrl=o.ctrl.map(q=>q?fn(q):null);}return c;}
 const moveObj=(o,dx,dy)=>mapObj(o,p=>[p[0]+dx,p[1]+dy]);
 function keyPts(o){ // body pro magnet
+ if(o.pin){const b=bbox(o);return[[b.x+b.w/2,b.y+b.h/2,'pin '+o.pin]];}
+ if(o.type==='label')return[];
  if(o.type==='rect'){const{x,y,w,h}=o;return[[x,y,'roh'],[x+w,y,'roh'],[x+w,y+h,'roh'],[x,y+h,'roh'],[x+w/2,y,'střed hrany'],[x+w,y+h/2,'střed hrany'],[x+w/2,y+h,'střed hrany'],[x,y+h/2,'střed hrany'],[x+w/2,y+h/2,'střed']];}
  if(o.type==='ellipse'){const rx=o.w/2,ry=o.h/2,cx=o.x+rx,cy=o.y+ry;return[[cx,cy,'střed'],[cx-rx,cy,'kvadrant'],[cx+rx,cy,'kvadrant'],[cx,cy-ry,'kvadrant'],[cx,cy+ry,'kvadrant']];}
  if(o.type==='region')return[];
@@ -512,7 +533,7 @@ function getSnap(ex){
  const pts=[],segs=[];const A=S.art;
  pts.push([0,0,'roh plátna'],[A.w,0,'roh plátna'],[A.w,A.h,'roh plátna'],[0,A.h,'roh plátna'],[A.w/2,A.h/2,'střed plátna'],[A.w/2,0,'střed hrany'],[A.w/2,A.h,'střed hrany'],[0,A.h/2,'střed hrany'],[A.w,A.h/2,'střed hrany']);
  segs.push([[0,0],[A.w,0]],[[A.w,0],[A.w,A.h]],[[A.w,A.h],[0,A.h]],[[0,A.h],[0,0]]);
- for(const o of S.objs){if(o.hidden||ex.has(o.id))continue;pts.push(...keyPts(o));if(o.type!=='region')segs.push(...segsOf(o));}
+ for(const o of S.objs){if(o.hidden||ex.has(o.id))continue;pts.push(...keyPts(o));if(o.type!=='region'&&o.type!=='label'&&!o.pin)segs.push(...segsOf(o));}
  if(segs.length<20000){const bb=segs.map(([a,b])=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])]);
   for(const x of segIntersections(segs,bb,4))if(x[4]>1e-6&&x[4]<1-1e-6)pts.push([x[0],x[1],'průsečík']);}
  snapCache={pts,segs};snapKey=key;snapDirty=false;return snapCache;
@@ -529,7 +550,13 @@ function snap(p,{ex=new Set(),from=null,shift=false,noGrid=false,noLine=false}={
 
 /* ================= historie ================= */
 const docState=()=>JSON.stringify({art:S.art,objs:S.objs,uid});
-function loadState(str){OC.clear();const d=JSON.parse(str);S.art=Object.assign(newArt(),d.art);S.objs=d.objs||[];uid=d.uid||(S.objs.length+1);S.sel=new Set([...S.sel].filter(id=>S.objs.some(o=>o.id===id)));snapDirty=true;}
+const isNum=v=>typeof v==='number'&&isFinite(v),isPt=p=>Array.isArray(p)&&isNum(p[0])&&isNum(p[1]);
+function sanObjs(list){const ok=new Set(['rect','ellipse','line','poly','region','label']);return(Array.isArray(list)?list:[]).filter(o=>{if(!o||typeof o!=='object'||!ok.has(o.type)||!o.id)return false;
+ if(o.type==='rect'||o.type==='ellipse')return isNum(o.x)&&isNum(o.y)&&isNum(o.w)&&isNum(o.h);if(o.type==='label')return isNum(o.x)&&isNum(o.y)&&isNum(o.fs)&&typeof o.txt==='string';
+ if(o.type==='region')return Array.isArray(o.loops)&&o.loops.every(l=>Array.isArray(l)&&l.length>2&&l.every(isPt));
+ if(!Array.isArray(o.pts)||o.pts.length<2||!o.pts.every(isPt))return false;if(o.ctrl&&(!Array.isArray(o.ctrl)||!o.ctrl.every(q=>q==null||isPt(q))))o.ctrl=null;return true;}).slice(0,20000);}
+function sanArt(a){a.w=Math.min(8000,Math.max(16,Math.round(+a.w)||1080));a.h=Math.min(8000,Math.max(16,Math.round(+a.h)||1080));a.grid=[2,5,10,20,40].includes(+a.grid)?+a.grid:5;return a;}
+function loadState(str){OC.clear();const d=JSON.parse(str);S.art=sanArt(Object.assign(newArt(),d.art));S.objs=sanObjs(d.objs);uid=d.uid||(S.objs.length+1);S.sel=new Set([...S.sel].filter(id=>S.objs.some(o=>o.id===id)));snapDirty=true;}
 function resetHist(){hist=[docState()];hi=0;}
 function commit(){hist.length=hi+1;hist.push(docState());if(hist.length>200)hist.shift();hi=hist.length-1;setDirty(true);snapDirty=true;renderAll();stash();}
 function undo(){if(polyDraft){polyDraft=null;renderAll();return;}if(hi>0){hi--;loadState(hist[hi]);setDirty(true);renderAll();stash();}}
@@ -542,7 +569,8 @@ const selObjs=()=>S.objs.filter(o=>S.sel.has(o.id));
 const w2s=p=>[p[0]*S.zoom+S.panX,p[1]*S.zoom+S.panY];
 function toW(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left-S.panX)/S.zoom,(e.clientY-r.top-S.panY)/S.zoom];}
 function objSVG(o,extra=''){
- if(o.hidden)return'';const fill=hasFill(o)?o.fill:'none',hs=hasStroke(o);
+ if(o.hidden)return'';
+ if(o.type==='label')return`<text x="${r2(o.x)}" y="${r2(o.y)}" font-family="Inter,Arial,Helvetica,sans-serif" font-size="${r2(o.fs)}" font-weight="${o.fw||600}" fill="${o.fill}" text-anchor="${o.anchor==='start'?'start':o.anchor==='end'?'end':'middle'}" dominant-baseline="central"${o.op<1?` opacity="${r2(o.op)}"`:''}${extra}>${esc(o.txt)}</text>`;const fill=hasFill(o)?o.fill:'none',hs=hasStroke(o);
  return`<path d="${pathD(o)}" fill="${fill}" fill-rule="evenodd" stroke="${hs?o.stroke:'none'}"${hs?` stroke-width="${r2(o.sw)}" stroke-linecap="round" stroke-linejoin="round"`:''}${o.op<1?` opacity="${r2(o.op)}"`:''}${extra}/>`;
 }
 function renderView(){
@@ -554,6 +582,7 @@ function renderView(){
  let g=A.grid;while(g*S.zoom<8)g*=2;const show=A.showGrid;const gp=$('#gridp');gp.setAttribute('width',g);gp.setAttribute('height',g);
  ['gdot','gdot2','gdot3','gdot4'].forEach((id,i)=>{const c=document.getElementById(id);c.setAttribute('r',1.1/S.zoom);c.setAttribute('cx',i%2?g:0);c.setAttribute('cy',i>1?g:0);});
  $('#artGrid').style.display=show?'':'none';
+ {const k=S.art.coord?[S.art.coord,S.art.w,S.art.h,cUnit()].join():'';if(k!==axesKey){axesKey=k;$('#axes').innerHTML=k?axesSVG():'';}}
  $('#zVal').textContent=Math.round(S.zoom*100)+' %';
  renderOverlay();
 }
@@ -589,11 +618,12 @@ function renderOverlay(){
   }
  }
  if(snapMark&&snapMark.kind&&snapMark.kind!=='grid'){const s=w2s(snapMark.p);h+=`<rect x="${s[0]-5}" y="${s[1]-5}" width="10" height="10" fill="none" stroke="#E5333B" stroke-width="1.5" transform="rotate(45 ${s[0]} ${s[1]})"/><g transform="translate(${s[0]+10} ${s[1]-12})"><rect x="0" y="-11" width="${snapMark.kind.length*6.4+12}" height="18" rx="9" fill="#0C2143"/><text x="6" y="2" font-size="11" font-weight="600" fill="#fff" font-family="Inter,sans-serif">${snapMark.kind}</text></g>`;}
+ h+=coordBubbles();
  if(drag&&drag.mode==='marquee'){const a=w2s(drag.start),c=w2s(drag.cur);h+=`<rect x="${Math.min(a[0],c[0])}" y="${Math.min(a[1],c[1])}" width="${Math.abs(c[0]-a[0])}" height="${Math.abs(c[1]-a[1])}" fill="rgba(107,117,135,.08)" stroke="#9AA3B2" stroke-dasharray="4 3"/>`;}
  $('#ov').innerHTML=h;renderPreview();renderStatus();
 }
 function renderStatus(){
- const p=cursorW,n=S.sel.size;let t=p?`x ${Math.round(p[0])} · y ${Math.round(p[1])}`:'';
+ const p=cursorW,n=S.sel.size;let t=p?(S.art.coord?(()=>{const c=toC(p);return`x ${fmtC(c[0])} · y ${fmtC(c[1])}`;})():`x ${Math.round(p[0])} · y ${Math.round(p[1])}`):'';
  if(drag&&drag.mode==='draw'&&drag.tmp){const b=bbox(drag.tmp);t+=` · ${Math.round(b.w)} × ${Math.round(b.h)}`;if(drag.tmp.type==='line'){const P=drag.tmp.pts;t=`délka ${Math.round(Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]))} px`;}}
  if(n)t+=(t?' · ':'')+`vybráno ${n}`;
  if(drag&&drag.mode==='rot'){let d=Math.round(drag.ang*180/Math.PI)%360;if(d>180)d-=360;if(d<=-180)d+=360;t=`otočení ${d}° · Shift = po 15°`;}
@@ -659,7 +689,7 @@ function renderHeader(){
  document.title=`${S.dirty?'● ':''}${S.art.name} – Modulo / Vector`;
 }
 function renderEmpty(){}
-function renderAll(){renderObjs();renderView();renderLayers();renderPanel();renderToolbar();renderHeader();renderEmpty();}
+function renderAll(){renderObjs();renderCoord();renderView();renderLayers();renderPanel();renderToolbar();renderHeader();renderEmpty();}
 
 /* ================= zoom ================= */
 function fit(){const r=area.getBoundingClientRect(),A=S.art,m=56;S.zoom=Math.max(.05,Math.min(4,(r.width-m*2)/A.w,(r.height-m*2)/A.h));S.panX=(r.width-A.w*S.zoom)/2;S.panY=(r.height-A.h*S.zoom)/2;renderView();}
@@ -674,7 +704,7 @@ function hitTest(p,{strokeOnly=false}={}){
  const tol=6/S.zoom;
  for(let i=S.objs.length-1;i>=0;i--){const o=S.objs[i];if(o.hidden)continue;const ls=outlines(o);
   if(o.type!=='region'){const t=(hasStroke(o)?o.sw/2:0)+tol;if(distPolys(p,ls)<=t)return o;}
-  if(!strokeOnly&&hasFill(o)&&inPolys(p,ls))return o;}
+  if(!strokeOnly&&(hasFill(o)||o.type==='label')&&inPolys(p,ls))return o;}
  return null;
 }
 function syncFromSel(){const s=selObjs();if(s.length!==1)return;const o=s[0];if(o.type!=='region'){S.stroke=o.stroke||'none';S.sw=o.sw;}if(isClosed(o))S.fill=o.fill||'none';S.op=o.op??1;}
@@ -708,7 +738,7 @@ cv.addEventListener('pointerdown',e=>{
    if(e.shiftKey)toggleSel(o.id);else if(!S.sel.has(o.id))setSel([o.id]);
    if(S.sel.has(o.id)){
     if(e.altKey){const copies=regroup(selObjs().map(q=>Object.assign(JSON.parse(JSON.stringify(q)),{id:nid(),name:(q.name||'')+' kopie'})));S.objs.push(...copies);S.sel=new Set(copies.map(c=>c.id));snapDirty=true;}
-    const sel=selObjs();drag={mode:'move',start:p,orig:sel.map(q=>JSON.parse(JSON.stringify(q))),bb:unionBB(sel),moved:false,dup:e.altKey};getSnap(S.sel);}
+    const sel=selObjs();drag={mode:'move',start:p,orig:sel.map(q=>JSON.parse(JSON.stringify(q))),bb:unionBB(sel),moved:false,dup:e.altKey,wires:e.altKey?[]:wireLinks(sel)};getSnap(S.sel);}
   }else{const U=S.art.under;if(U&&!U.locked&&!U.hidden&&p[0]>=U.x&&p[0]<=U.x+U.w&&p[1]>=U.y&&p[1]<=U.y+U.h&&!e.shiftKey){S.sel.clear();drag={mode:'under',start:p,ox:U.x,oy:U.y,moved:false};renderAll();return;}
    if(!e.shiftKey)S.sel.clear();drag={mode:'marquee',start:p,cur:p,add:e.shiftKey,base:new Set(S.sel)};}
   renderAll();return;
@@ -746,7 +776,7 @@ window.addEventListener('pointermove',e=>{
    if(best){dx=best[0];dy=best[1];snapMark={p:[best[2][0],best[2][1]],kind:best[2][2]};}
    else if(S.snap.grid){const g=S.art.grid;dx=Math.round((drag.bb.x+dx)/g)*g-drag.bb.x;dy=Math.round((drag.bb.y+dy)/g)*g-drag.bb.y;}}
   if(Math.abs(dx)+Math.abs(dy)>0)drag.moved=true;
-  const m=new Map(drag.orig.map(o=>[o.id,moveObj(o,dx,dy)]));S.objs=S.objs.map(o=>m.get(o.id)||o);renderObjs();renderOverlay();return;
+  const m=new Map(drag.orig.map(o=>[o.id,moveObj(o,dx,dy)]));for(const w of drag.wires||[]){const o=S.objs.find(q=>q.id===w.id);if(!o)continue;const c=JSON.parse(JSON.stringify(o));for(const[i,pt]of w.ends)c.pts[i]=[pt[0]+dx,pt[1]+dy];m.set(o.id,c);}S.objs=S.objs.map(o=>m.get(o.id)||o);renderObjs();renderOverlay();return;
  }
  if(drag.mode==='scale'){
   const b=drag.bb,k=drag.h,s=snap(p,{ex:S.sel,noLine:true});const q=s.p;snapMark=s;
@@ -806,9 +836,10 @@ function ptAt(P,len,t){const i=Math.floor(t),f=t-i,a=P[((i%len)+len)%len],b=P[(i
 function sub(P,len,t0,t1){const out=[ptAt(P,len,t0)];for(let k=Math.floor(t0)+1;k<t1-1e-9;k++)out.push(P[k%len]);out.push(ptAt(P,len,t1));return out.filter((p,i,a)=>i===0||Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])>1e-6);}
 const plen=P=>{let s=0;for(let i=1;i<P.length;i++)s+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return s;};
 function trimInfo(o,p){
+ if(o.type==='label'||o.pin)return null;
  const L=outlines(o)[0],P=L.pts,closed=L.closed,len=P.length,n=closed?len:len-1;if(n<1)return null;
  const segs=[];for(let i=0;i<n;i++)segs.push([P[i],P[(i+1)%len]]);
- const cut=[];for(const q of S.objs){if(q.hidden||q.type==='region'||q.id===o.id)continue;cut.push(...segsOf(q));}
+ const cut=[];for(const q of S.objs){if(q.hidden||q.type==='region'||q.type==='label'||q.pin||q.id===o.id)continue;cut.push(...segsOf(q));}
  const cb=cut.map(([a,b])=>[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[0],b[0]),Math.max(a[1],b[1])]);
  const ps=[];
  for(let i=0;i<n;i++){const[a,b]=segs[i],x0=Math.min(a[0],b[0]),y0=Math.min(a[1],b[1]),x1=Math.max(a[0],b[0]),y1=Math.max(a[1],b[1]);
@@ -848,7 +879,114 @@ function bucketFill(p){
   const idx=top?S.objs.indexOf(top)+1:0;S.objs.splice(idx,0,o);S.sel=new Set();commit();
  }finally{renderToolbar();}},10);
 }
+/* kbelík – výpočet přímo z geometrie (rovinný graf, stěny) */
+function fillOutlines(o){ // jemnější dělení oblouků a elips jen pro výpočet výplně
+ if(o.type==='ellipse'){const rx=o.w/2,ry=o.h/2,cx=o.x+rx,cy=o.y+ry,per=Math.PI*(3*(rx+ry)-Math.sqrt((3*rx+ry)*(rx+3*ry))),n=Math.max(ELN,Math.min(720,Math.ceil(per/3))),p=[];
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;p.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)]);}return[{pts:p,closed:true}];}
+ if((o.type==='line'||o.type==='poly')&&o.ctrl&&o.ctrl.some(Boolean)){const P=o.pts,C=o.ctrl,n=segN(o),out=[];
+  for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%P.length],c=C[i];out.push(a);if(c){const L=Math.hypot(c[0]-a[0],c[1]-a[1])+Math.hypot(b[0]-c[0],b[1]-c[1]),k=Math.max(CURV,Math.min(160,Math.ceil(L/3)));for(let j=1;j<k;j++)out.push(qAt(a,c,b,j/k));}}
+  if(!o.closed)out.push(P[P.length-1]);return[{pts:out,closed:!!o.closed}];}
+ return outlines(o);
+}
 function computeFill(p){
+ let r=null;
+ try{r=computeFillGeo(p);}catch(e){try{console.warn('Kbelík: přesný výpočet selhal, použije se záložní',e);}catch(_){}r=null;}
+ return r||computeFillPx(p);
+}
+function computeFillGeo(p){
+ const gap=S.gap,MAXSEG=60000;
+ // 1) osy všech čar jako úsečky
+ const segs=[],chains=[];
+ S.objs.forEach((o,oi)=>{if(o.hidden||o.type==='region'||o.type==='label')return;const w=hasStroke(o)?Math.min(o.sw,40):0;if(!w&&!hasFill(o))return;
+  for(const l of fillOutlines(o)){const P=l.pts.filter((q,i,a)=>i===0||Math.hypot(q[0]-a[i-1][0],q[1]-a[i-1][1])>1e-9);if(P.length<2)continue;
+   const n=l.closed?P.length:P.length-1,from=segs.length;
+   for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%P.length];if(Math.hypot(b[0]-a[0],b[1]-a[1])>1e-9)segs.push([a,b,w,oi]);}
+   if(!l.closed)chains.push({P,w,oi,from,to:segs.length});}});
+ if(!segs.length)return{err:'Plocha není uzavřená – barva by vytekla mimo. Dotáhněte čáry nebo zvyšte přemostění mezer.'};
+ if(segs.length>MAXSEG)return null;
+ const bbOf=g=>[Math.min(g[0][0],g[1][0]),Math.min(g[0][1],g[1][1]),Math.max(g[0][0],g[1][0]),Math.max(g[0][1],g[1][1])];
+ let maxW=0;for(const g of segs)maxW=Math.max(maxW,g[2]);
+ const G0=SGrid(48);segs.forEach((g,i)=>{const b=bbOf(g);G0.add(i,b[0],b[1],b[2],b[3]);});
+ // klik na čáru
+ {const r=maxW/2+1;for(const i of G0.q(p[0]-r,p[1]-r,p[0]+r,p[1]+r)){const g=segs[i];if(g[2]&&projSeg(p,g[0],g[1]).d<=g[2]/2)return{err:'Klikli jste na čáru – klikněte dovnitř plochy'};}}
+ // 2) přemostění volných konců
+ const isx0=segIntersections(segs,segs.map(bbOf));
+ const adj=(i,j)=>{const a=segs[i],b=segs[j];if(a[3]!==b[3])return false;const sh=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])<1e-9;return sh(a[0],b[0])||sh(a[0],b[1])||sh(a[1],b[0])||sh(a[1],b[1]);};
+ const xpts=isx0.filter(x=>!adj(x[2],x[3]));
+ const XG=SGrid(32);xpts.forEach((x,i)=>XG.add(i,x[0],x[1],x[0],x[1]));
+ const bridges=[];
+ for(const ch of chains){const P=ch.P,cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const total=cum[cum.length-1];
+  for(const end of [0,1]){const E=end?P[P.length-1]:P[0],Q=end?P[P.length-2]:P[1];
+   const reachMax=ch.w/2+maxW/2+2*gap+.5;
+   // konec už na něco navazuje (průsečík nebo dotyk v dosahu)
+   let linked=false;
+   for(const xi of XG.q(E[0]-reachMax,E[1]-reachMax,E[0]+reachMax,E[1]+reachMax)){const x=xpts[xi];const own=segs[x[2]][3]===ch.oi||segs[x[3]][3]===ch.oi;if(!own)continue;const o2=segs[x[2]][3]===ch.oi?segs[x[3]]:segs[x[2]];if(Math.hypot(x[0]-E[0],x[1]-E[1])<=ch.w/2+o2[2]/2+2*gap+1e-6){linked=true;break;}}
+   if(linked)continue;
+   // vlastní úsečky blízko konce se nepočítají
+   const skipOwn=k=>{if(k<ch.from||k>=ch.to)return false;const idx=k-ch.from,d=end?total-cum[idx+1]:cum[idx];return d<Math.max(3*reachMax,1);};
+   const cands=[...G0.q(E[0]-reachMax,E[1]-reachMax,E[0]+reachMax,E[1]+reachMax)].filter(k=>!skipOwn(k));
+   // a) prodloužení ve směru čáry
+   const dx=E[0]-Q[0],dy=E[1]-Q[1],dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl;let best=null,bl=1e9;
+   for(const k of cands){const g=segs[k],reach=ch.w/2+g[2]/2+2*gap;if(reach<=0)continue;const r=segX(E,[E[0]+ux*reach,E[1]+uy*reach],g[0],g[1]);if(r){const l=r.t*reach;if(l<bl){bl=l;best=r.p;}}}
+   // b) nejbližší bod jiné čáry
+   if(!best){let bd=1e9;for(const k of cands){const g=segs[k],reach=ch.w/2+g[2]/2+2*gap,r=projSeg(E,g[0],g[1]);if(r.d<=reach&&r.d<bd){bd=r.d;best=r.q;}}}
+   // c) vlastní druhý konec (téměř uzavřená lomená čára)
+   if(!best&&P.length>2){const F=end?P[0]:P[P.length-1],d=Math.hypot(F[0]-E[0],F[1]-E[1]);if(d<=ch.w+2*gap&&total>3*d)best=F;}
+   if(best&&Math.hypot(best[0]-E[0],best[1]-E[1])>1e-9)bridges.push([E,best,0,-1]);}}
+ const all=segs.concat(bridges);
+ // 3) rozdělení úseček v průsečících a v bodech, které na nich leží
+ const bbs=all.map(bbOf),split=all.map(()=>[0,1]);
+ const isx=bridges.length?segIntersections(all,bbs):isx0;
+ for(const x of isx){const i=x[2],j=x[3];split[i].push(projSeg([x[0],x[1]],all[i][0],all[i][1]).t);split[j].push(projSeg([x[0],x[1]],all[j][0],all[j][1]).t);}
+ {const C=24,GM=new Map(),ck=(x,y)=>(Math.floor(x/C)+50000)*100000+(Math.floor(y/C)+50000);
+  all.forEach((g,i)=>{const b=bbs[i];for(let x=Math.floor((b[0]-.01)/C);x<=Math.floor((b[2]+.01)/C);x++)for(let y=Math.floor((b[1]-.01)/C);y<=Math.floor((b[3]+.01)/C);y++){const k=(x+50000)*100000+(y+50000);let l=GM.get(k);if(!l)GM.set(k,l=[]);l.push(i);}});
+  for(const g0 of all)for(const q of [g0[0],g0[1]]){const l=GM.get(ck(q[0],q[1]));if(!l)continue;for(const i of l){const g=all[i],b=bbs[i];if(q[0]<b[0]-.01||q[0]>b[2]+.01||q[1]<b[1]-.01||q[1]>b[3]+.01)continue;const r=projSeg(q,g[0],g[1]);if(r.d<2e-3&&r.t>1e-9&&r.t<1-1e-9)split[i].push(r.t);}}}
+ const MER=2e-3,VG=new Map(),V=[],vkey=(a,b)=>(a+2000000)*4000000+(b+2000000);
+ const vid=q=>{const kx=Math.round(q[0]/MER),ky=Math.round(q[1]/MER);for(let ax=-1;ax<=1;ax++)for(let ay=-1;ay<=1;ay++){const l=VG.get(vkey(kx+ax,ky+ay));if(l)for(const id of l){const v=V[id];if(Math.abs(v[0]-q[0])<=MER&&Math.abs(v[1]-q[1])<=MER)return id;}}
+  const id=V.length;V.push([q[0],q[1]]);const k=vkey(kx,ky);let l=VG.get(k);if(!l)VG.set(k,l=[]);l.push(id);return id;};
+ const E=new Set();
+ all.forEach((g,i)=>{const ts=split[i].sort((a,b)=>a-b),a=g[0],b=g[1];let prev=null;for(const t of ts){if(prev!==null&&t-prev<1e-12)continue;const id=vid([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);if(prev!==null){const pid=vid([a[0]+(b[0]-a[0])*prev,a[1]+(b[1]-a[1])*prev]);if(pid!==id)E.add(pid<id?pid+'_'+id:id+'_'+pid);}prev=t;}});
+ // 4) graf, odstranění visících konců
+ const N=V.map(()=>new Set());for(const e of E){const[a,b]=e.split('_').map(Number);N[a].add(b);N[b].add(a);}
+ {const st=[];N.forEach((s,i)=>{if(s.size===1)st.push(i);});while(st.length){const v=st.pop();if(N[v].size!==1)continue;const u=N[v].values().next().value;N[v].delete(u);N[u].delete(v);if(N[u].size===1)st.push(u);}}
+ // 5) stěny
+ const ord=V.map((v,i)=>[...N[i]].sort((a,b)=>Math.atan2(V[a][1]-v[1],V[a][0]-v[0])-Math.atan2(V[b][1]-v[1],V[b][0]-v[0])));
+ const pos=ord.map(l=>{const m=new Map();l.forEach((u,k)=>m.set(u,k));return m;});
+ const off=[0];for(let i=0;i<V.length;i++)off.push(off[i]+ord[i].length);const used=new Uint8Array(off[V.length]),faces=[];
+ for(let u=0;u<V.length;u++)for(let k0=0;k0<ord[u].length;k0++){if(used[off[u]+k0])continue;const cyc=[];let a=u,ka=k0,g=0;
+  while(g++<4e6){const h=off[a]+ka;if(used[h])break;used[h]=1;cyc.push(a);const b=ord[a][ka],l=ord[b],i=pos[b].get(a),ni=(i-1+l.length)%l.length;a=b;ka=ni;}
+  if(cyc.length<3)continue;let s=0;for(let i=0;i<cyc.length;i++){const P=V[cyc[i]],Q=V[cyc[(i+1)%cyc.length]];s+=P[0]*Q[1]-Q[0]*P[1];}
+  faces.push({v:cyc,a:s/2});}
+ // komponenty grafu
+ const par=V.map((_,i)=>i),fnd=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x];}return x;};
+ N.forEach((s,i)=>{for(const j of s){const a=fnd(i),b=fnd(j);if(a!==b)par[a]=b;}});
+ const poly=f=>f.v.map(i=>V[i]),inF=(q,f)=>inPolys(q,[{pts:f.pl}]);
+ faces.forEach(f=>{f.pl=poly(f);f.c=fnd(f.v[0]);});
+ const inner=faces.filter(f=>f.a>1e-6),outer=faces.filter(f=>f.a<-1e-6);
+ let F=null;for(const f of inner){if(inF(p,f)&&(!F||f.a<F.a))F=f;}
+ if(!F)return{err:'Plocha není uzavřená – barva by vytekla mimo. Dotáhněte čáry nebo zvyšte přemostění mezer.'};
+ // díry: vnější obrysy jiných komponent uvnitř stěny (jen ty nejvyšší úrovně)
+ let holes=outer.filter(h=>h.c!==F.c&&inF(V[h.v[0]],F)&&!inF(p,h));
+ holes=holes.filter(h=>!holes.some(h2=>h2!==h&&h2.c!==h.c&&inF(V[h.v[0]],h2)));
+ const area=F.a-holes.reduce((s,h)=>s+Math.abs(h.a),0);
+ if(area<1)return{err:'Plocha je příliš malá'};
+ const clean=L=>{let o=L.map(q=>[q[0],q[1]]);let ch=true,g=0;
+  while(ch&&g++<50){ch=false;const n=o.length;if(n<3)break;const out=[];
+   for(let i=0;i<n;i++){const A=o[(i-1+n)%n],B=o[i],C=o[(i+1)%n];
+    if(Math.hypot(B[0]-A[0],B[1]-A[1])<1e-6){ch=true;continue;}
+    const cr=(B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]),la=Math.hypot(C[0]-A[0],C[1]-A[1]);
+    const dot=(B[0]-A[0])*(C[0]-B[0])+(B[1]-A[1])*(C[1]-B[1]);
+    if(la>1e-9&&Math.abs(cr)/la<1e-4&&dot>0){ch=true;continue;} // rovná – bod navíc
+    if(Math.hypot(C[0]-A[0],C[1]-A[1])<1e-6&&n>3){ch=true;continue;}  // hrot tam a zpět
+    out.push(B);}
+   o=out;}
+  return o.map(q=>[r2(q[0]),r2(q[1])]).filter((q,i,a)=>i===0||q[0]!==a[i-1][0]||q[1]!==a[i-1][1]);};
+ const loops=[clean(F.pl),...holes.map(h=>clean(h.pl))].filter(L=>L.length>=3&&polyArea(L)>.01);
+ if(!loops.length)return{err:'Plochu se nepodařilo vyplnit'};
+ return{loops,area};
+}
+/* záložní pixelový výpočet (extrémně složité kresby) */
+function computeFillPx(p){
  const A=S.art,s=Math.min(2,2400/Math.max(A.w,A.h)),W=Math.ceil(A.w*s),H=Math.ceil(A.h*s),gap=S.gap;
  const mk=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.setTransform(s,0,0,s,0,0);x.lineCap='round';x.lineJoin='round';x.strokeStyle='#000';return x;};
  const bx=mk(),cx=mk();let maxSw=1;
@@ -937,18 +1075,19 @@ function applyProp(k,v,live){S[k]=v;let ch=false;for(const o of selObjs()){if(k=
 /* ================= export ================= */
 function fileBase(scope){const sl=(S.art.name||'kresba').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().replace(/\s+/g,'-').replace(/[^A-Za-z0-9.-]/g,'')||'kresba';const d=new Date().toISOString().slice(0,10);return`VECTOR_${sl}${scope==='sel'?'_vyber':''}_${d}`;}
 function exportBounds(scope){
- const A=S.art;let list=S.objs.filter(o=>!o.hidden&&(hasFill(o)||hasStroke(o)));if(scope==='sel')list=list.filter(o=>S.sel.has(o.id));
+ const A=S.art;let list=S.objs.filter(o=>!o.hidden&&(hasFill(o)||hasStroke(o)||o.type==='label'));if(scope==='sel')list=list.filter(o=>S.sel.has(o.id));
  if(scope==='art')return{x:0,y:0,w:A.w,h:A.h,list};
  if(!list.length)return null;const b=unionBB(list,true),pd=+S.ex.pad||0;return{x:b.x-pd,y:b.y-pd,w:Math.max(1,b.w+pd*2),h:Math.max(1,b.h+pd*2),list};
 }
-function buildSVG(b,bg){const W=r2(b.w),H=r2(b.h);return`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${r2(b.x)} ${r2(b.y)} ${W} ${H}">\n<title>${esc(S.art.name)}</title>\n${bg?`<rect x="${r2(b.x)}" y="${r2(b.y)}" width="${W}" height="${H}" fill="${bg}"/>\n`:''}${underSVG()}${b.list.map(o=>objSVG(o)).join('\n')}\n</svg>\n`;}
+function buildSVG(b,bg){const W=r2(b.w),H=r2(b.h);return`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="${r2(b.x)} ${r2(b.y)} ${W} ${H}">\n<title>${esc(S.art.name)}</title>\n${bg?`<rect x="${r2(b.x)}" y="${r2(b.y)}" width="${W}" height="${H}" fill="${bg}"/>\n`:''}${underSVG()}${S.art.coord&&S.ex.axes?axesSVG()+'\n':''}${b.list.map(o=>objSVG(o)).join('\n')}${S.art.coord&&S.ex.pts?'\n'+ptLabelsSVG(b.list):''}\n</svg>\n`;}
 function underSVG(){const U=S.art.under;if(!S.ex.under||!U||U.hidden||!underSrc[U.id])return'';return`<image href="${underSrc[U.id]}" x="${r2(U.x)}" y="${r2(U.y)}" width="${r2(U.w)}" height="${r2(U.h)}" opacity="${r2(U.op)}" preserveAspectRatio="none"/>\n`;}
 function rgbStr(hex){let h=hex.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255].map(v=>(v/255).toFixed(3)).join(' ');}
 function buildPDF(b,bg){
  const k=.75,PW=b.w*k,PH=b.h*k,n=v=>String(Math.round(v*1000)/1000);const gs={};let gi=0;
  let c=`${n(k)} 0 0 ${n(-k)} ${n(-b.x*k)} ${n(PH+b.y*k)} cm 1 J 1 j\n`;
  if(bg)c+=`${rgbStr(bg)} rg ${n(b.x)} ${n(b.y)} ${n(b.w)} ${n(b.h)} re f\n`;
- for(const o of b.list){const hf=hasFill(o),hs=hasStroke(o);if(!hf&&!hs)continue;c+='q\n';
+ if(S.art.coord&&S.ex.axes)c+=primsPDF(axesPrims(),n);
+ for(const o of b.list){if(o.type==='label'){c+=primsPDF({lines:[],tris:[],texts:[[o.x,o.y,o.txt,o.fs,o.fill,o.anchor||'middle']]},n);continue;}const hf=hasFill(o),hs=hasStroke(o);if(!hf&&!hs)continue;c+='q\n';
   if(o.op<1){const key=(+o.op).toFixed(3);if(!gs[key])gs[key]='G'+(++gi);c+=`/${gs[key]} gs\n`;}
   if(hf)c+=`${rgbStr(o.fill)} rg\n`;if(hs)c+=`${rgbStr(o.stroke)} RG ${n(o.sw)} w\n`;
   if(o.type==='rect')c+=`${n(o.x)} ${n(o.y)} ${n(o.w)} ${n(o.h)} re\n`;
@@ -959,10 +1098,11 @@ function buildPDF(b,bg){
    c+=(o.closed?' h':'')+'\n';}
   else for(const l of outlines(o)){c+=l.pts.map((p,i)=>`${n(p[0])} ${n(p[1])} ${i?'l':'m'}`).join(' ')+(l.closed?' h':'')+'\n';}
   c+=(hf&&hs?'B*':hf?'f*':'S')+'\nQ\n';}
+ if(S.art.coord&&S.ex.pts)c+=primsPDF(ptPrims(b.list),n);
  const asc=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7e]/g,'').replace(/([()\\])/g,'\\$1');
  const gsd=Object.entries(gs).map(([op,nm])=>`/${nm} << /Type /ExtGState /ca ${op} /CA ${op} >>`).join(' ');
  const O=[null,'<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-  `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(PW)} ${n(PH)}] /Resources << /ExtGState << ${gsd} >> >> /Contents 4 0 R >>`,
+  `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${n(PW)} ${n(PH)}] /Resources << /ExtGState << ${gsd} >> /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >> >> >> /Contents 4 0 R >>`,
   `<< /Length ${c.length} >>\nstream\n${c}endstream`,`<< /Title (${asc(S.art.name)}) /Producer (Modulo Vector ${APP.ver}) /Creator (Created by Martin Hejhal) >>`];
  let out='%PDF-1.4\n';const off=[];for(let i=1;i<O.length;i++){off[i]=out.length;out+=`${i} 0 obj\n${O[i]}\nendobj\n`;}
  const xr=out.length;out+=`xref\n0 ${O.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${O.length} /Root 1 0 R /Info 5 0 R >>\nstartxref\n${xr}\n%%EOF\n`;
@@ -980,7 +1120,7 @@ async function saveFile(name,data){
  const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Staženo: '+name);
 }
 async function doExport(fmt=S.ex.fmt,opts={}){
- const scope=opts.scope||S.ex.scope,scale=opts.scale||S.ex.scale,b=exportBounds(scope);
+ const scope=S.art.coord&&S.ex.axes&&!opts.scope?'art':(opts.scope||S.ex.scope),scale=opts.scale||S.ex.scale,b=exportBounds(scope);
  if(!b){toast(scope==='sel'?'Nejdřív vyberte objekty':'Na plátně zatím nic není',{err:1});return;}
  const bg=S.art.bg,base=(S.ex.name.trim()?S.ex.name.trim().replace(/\.[a-z0-9]+$/i,''):fileBase(scope));
  try{
@@ -1042,7 +1182,7 @@ function openDoc(text){
  if(d.sestaapp&&d.sestaapp!==APP.id){toast(`Tento soubor patří do aplikace ${d.sestaapp}. Otevřete ho tam.`,{err:1});return;}
  if(!d.data||!Array.isArray(d.data.objs)){toast('Soubor není kresba z Vectoru',{err:1});return;}
  if(S.trial)endTrial(true);
- S.art=Object.assign(newArt(),d.data.art);S.objs=d.data.objs;Object.assign(underSrc,d.data.underSrc||{});if(S.art.under&&!underSrc[S.art.under.id])S.art.under=null;uid=d.data.uid||S.objs.length+1;S.sel.clear();polyDraft=null;emptyOff=true;snapDirty=true;resetHist();setDirty(false);S.savedAt=null;renderAll();fit();stash();toast('Otevřeno: '+S.art.name);
+ S.art=sanArt(Object.assign(newArt(),d.data.art));S.objs=sanObjs(d.data.objs);if(!S.objs.length&&d.data.objs.length){toast('Kresbu se nepodařilo přečíst – soubor je poškozený',{err:1});}Object.assign(underSrc,d.data.underSrc||{});if(S.art.under&&!underSrc[S.art.under.id])S.art.under=null;uid=d.data.uid||S.objs.length+1;S.sel.clear();polyDraft=null;emptyOff=true;snapDirty=true;resetHist();setDirty(false);S.savedAt=null;renderAll();fit();stash();toast('Otevřeno: '+S.art.name);
 }
 function guard(fn){if(!S.dirty||!S.objs.length){fn();return;}
  dialog('Máte neuložené změny','Uložte kresbu, jinak o ni přijdete.',[{l:'Zrušit'},{l:'Zahodit',fn},{l:'Uložit a pokračovat',pri:1,fn:async()=>{await save();fn();}}]);}
@@ -1111,7 +1251,7 @@ function shortcuts(){const C=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit
  const hp=`<table class="kt">${HELP.map(x=>`<tr><td style="width:34%;vertical-align:top;font-weight:600;color:var(--text)">${x[0]}</td><td style="text-align:left">${x[1]}</td></tr>`).join('')}</table>`;
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Nástroje</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(C)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(A)}`,[{l:'Zavřít',pri:1}]);
  const d=document.querySelector('.dlg');if(d)d.style.width='min(640px,calc(100vw - 32px))';}
-function whatsNew(){dialog('Co je nového',`<p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se kreslí. Ukázky a zkušební režim jsou pryč.</li><li>Nové plátno má bílé pozadí a zapnutou mřížku po 5 px; mřížka zůstává vidět i při oddálení.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Skupiny: vyberte víc objektů a v liště klikněte na Seskupit (Ctrl+G). Skupina se chová jako jeden objekt, Zrušit skupinu ji rozdělí.</li><li>Rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Vector je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Kbelík je u velkých ploch a hustých kreseb až desetkrát rychlejší, aplikace se už nezasekává.</li><li>Rohy výplně se chytají jen na skutečné rohy dané plochy, ne na body za sousední čárou.</li><li>Úchyty výběru jsou šedé; roh výběru už nepřekrývá koncový bod čáry.</li><li>Nápověda a zkratky jsou v Nastavení, lišta je čistší.</li><li>Barvy: výplň, obrys a nejčastěji používané barvy v jednom řádku, paleta v jedné řadě.</li></ul><p><b>1.7 · 27. 11. 2026</b></p><ul><li>Levý panel jde schovat tlačítkem na jeho okraji a zase otevřít z lišty.</li><li>Barvy: nahoře řádek naposledy použitých, pod ním výplň a obrys, menší ovládání tloušťky a krytí.</li><li>Mřížka i po 2 a 5 px.</li><li>Formáty A5, A4 a A3 a přepínač na výšku / na šířku.</li><li>Nabídka magnetu má víc místa.</li></ul><p><b>1.6 · 27. 11. 2026</b></p><ul><li>Obrázek jako podklad: vložte ho ze složky, přes Ctrl+V nebo přetažením a obkreslujte ho vektory.</li><li>Podklad je poloprůhledný a zamčený, krytí, velikost a polohu změníte v kartě Plátno a podklad.</li><li>Do exportu se podklad přidá jen na přání.</li></ul><p><b>1.5 · 27. 11. 2026</b></p><ul><li>Nový nástroj Ohyb (B): táhněte za čáru a ohnete ji do oblouku, dvojklik ji narovná.</li><li>U vybrané čáry jdou oblouky tvarovat i za kosočtverečky uprostřed úseků.</li><li>Kopie, zrcadlení vodorovně i svisle, zrcadlová kopie a otočení o 90° přímo v liště.</li><li>Oprava: výplň z kbelíku má ostré rohy i po smazání obvodových čar.</li></ul><p><b>1.0 beta · 27. 11. 2026</b></p><ul><li>Kreslení obdélníků, elips, čar a lomených čar, úpravy bodů.</li><li>Magnet na mřížku, body, průsečíky a čáry.</li><li>Kbelík vylije barvu do plochy uzavřené čarami.</li><li>Ořez čar v průsečících.</li><li>Export do PNG, SVG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>3.0 · 10. 12. 2026</b></p><ul><li>Kbelík počítá plochu přímo z čar, ne z obrázku: rohy jsou ostré i v úhlech pod 30°, hranice vede přesně středem čar a po odtažení vyplněné plochy roh nechybí.</li><li>Plochy s dírou (třeba kruh uvnitř obdélníku) mají díru přesně podle obrysu.</li><li>Přemostění mezer prodlouží volný konec čáry až k sousední čáře, takže i dotažený roh zůstane ostrý.</li></ul><p><b>2.5 · 7. 12. 2026</b></p><ul><li>Souřadnicová plocha – v kartě Plátno zvolte Matematika nebo Scratch (scéna 480 × 360). Osy a čtverečky, body se přichytávají na celé dílky a bublina ukáže souřadnice [x; y]. Do exportu jdou osy i popisky bodů.</li><li>Schéma zapojení – tlačítko Součástky: Arduino Nano, ESP32 Super Mini, LED, rezistor, tlačítko, baterie, servo SG90, DC motor, ovladač L298N, senzory TCRT5000 a HC-SR04 a nepájivé pole. Piny jsou magnetické – vodič nakreslený Čárou se na ně přichytí a při posunu součástky ho potáhne s sebou.</li><li>Stabilita: aplikace se načte i bez přístupu na Google Fonts a poškozený soubor ji neshodí.</li></ul><p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se kreslí. Ukázky a zkušební režim jsou pryč.</li><li>Nové plátno má bílé pozadí a zapnutou mřížku po 5 px; mřížka zůstává vidět i při oddálení.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Skupiny: vyberte víc objektů a v liště klikněte na Seskupit (Ctrl+G). Skupina se chová jako jeden objekt, Zrušit skupinu ji rozdělí.</li><li>Rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Vector je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Kbelík je u velkých ploch a hustých kreseb až desetkrát rychlejší, aplikace se už nezasekává.</li><li>Rohy výplně se chytají jen na skutečné rohy dané plochy, ne na body za sousední čárou.</li><li>Úchyty výběru jsou šedé; roh výběru už nepřekrývá koncový bod čáry.</li><li>Nápověda a zkratky jsou v Nastavení, lišta je čistší.</li><li>Barvy: výplň, obrys a nejčastěji používané barvy v jednom řádku, paleta v jedné řadě.</li></ul><p><b>1.7 · 27. 11. 2026</b></p><ul><li>Levý panel jde schovat tlačítkem na jeho okraji a zase otevřít z lišty.</li><li>Barvy: nahoře řádek naposledy použitých, pod ním výplň a obrys, menší ovládání tloušťky a krytí.</li><li>Mřížka i po 2 a 5 px.</li><li>Formáty A5, A4 a A3 a přepínač na výšku / na šířku.</li><li>Nabídka magnetu má víc místa.</li></ul><p><b>1.6 · 27. 11. 2026</b></p><ul><li>Obrázek jako podklad: vložte ho ze složky, přes Ctrl+V nebo přetažením a obkreslujte ho vektory.</li><li>Podklad je poloprůhledný a zamčený, krytí, velikost a polohu změníte v kartě Plátno a podklad.</li><li>Do exportu se podklad přidá jen na přání.</li></ul><p><b>1.5 · 27. 11. 2026</b></p><ul><li>Nový nástroj Ohyb (B): táhněte za čáru a ohnete ji do oblouku, dvojklik ji narovná.</li><li>U vybrané čáry jdou oblouky tvarovat i za kosočtverečky uprostřed úseků.</li><li>Kopie, zrcadlení vodorovně i svisle, zrcadlová kopie a otočení o 90° přímo v liště.</li><li>Oprava: výplň z kbelíku má ostré rohy i po smazání obvodových čar.</li></ul><p><b>1.0 beta · 27. 11. 2026</b></p><ul><li>Kreslení obdélníků, elips, čar a lomených čar, úpravy bodů.</li><li>Magnet na mřížku, body, průsečíky a čáry.</li><li>Kbelík vylije barvu do plochy uzavřené čarami.</li><li>Ořez čar v průsečících.</li><li>Export do PNG, SVG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 $('#logo').addEventListener('click',e=>{e.preventDefault();try{stash();}catch(x){}window.__mNav=1;location.href='../';});$('#verBadge').style.cursor='pointer';$('#verBadge').onclick=whatsNew;
 
 /* ================= tlačítka ================= */
@@ -1220,8 +1360,126 @@ window.addEventListener('resize',()=>renderView());
 /* ================= start ================= */
 try{if(localStorage.getItem('modulo-theme')==='dark')setTheme(true);else setIc('#bTheme','moon');}catch(e){setIc('#bTheme','moon');}
 try{S.usage=JSON.parse(localStorage.getItem('sesta:vector:usage')||'{}')||{};if(!Object.keys(S.usage).length){JSON.parse(localStorage.getItem('sesta:vector:recent')||'[]').forEach((c,i)=>S.usage[c]={n:1,t:Date.now()-i});}}catch(e){S.usage={};}
+/* ================= 2.5 – popisky (pro součástky) ================= */
+const MX=document.createElement('canvas').getContext('2d');
+function lblBox(o){MX.font=`${o.fw||600} ${o.fs}px Inter,Arial,sans-serif`;const w=MX.measureText(o.txt||' ').width,h=o.fs*1.2;const x=o.anchor==='start'?o.x:o.anchor==='end'?o.x-w:o.x-w/2;return{x,y:o.y-h/2,w:Math.max(w,1),h};}
+function pdfTxt(s){return String(s).replace(/Ω/g,'Ohm').replace(/[−–]/g,'-').replace(/·/g,'.').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7e]/g,'').replace(/([()\\])/g,'\\$1');}
+function primsPDF(P,n){let c='';
+ for(const l of P.lines)c+=`q ${rgbStr(l[4])} RG ${n(l[5])} w ${l[6]?`[${l[6]}] 0 d `:''}${n(l[0])} ${n(l[1])} m ${n(l[2])} ${n(l[3])} l S Q\n`;
+ for(const t of P.tris)c+=`q ${rgbStr(t[1])} rg ${t[0].map((p,i)=>`${n(p[0])} ${n(p[1])} ${i?'l':'m'}`).join(' ')} h f Q\n`;
+ for(const t of P.texts){const s=pdfTxt(t[2]);if(!s)continue;MX.font=`700 ${t[3]}px Helvetica,Arial,sans-serif`;const w=MX.measureText(s).width;const x=t[5]==='start'?t[0]:t[5]==='end'?t[0]-w:t[0]-w/2;
+  c+=`BT /F1 ${n(t[3])} Tf ${rgbStr(t[4])} rg 1 0 0 -1 ${n(x)} ${n(t[1]+t[3]*.35)} Tm (${s}) Tj ET\n`;}
+ return c;}
+function primsSVG(P){let s='';
+ for(const l of P.lines)s+=`<line x1="${r2(l[0])}" y1="${r2(l[1])}" x2="${r2(l[2])}" y2="${r2(l[3])}" stroke="${l[4]}" stroke-width="${l[5]}"${l[6]?` stroke-dasharray="${l[6]}"`:''}/>`;
+ for(const t of P.tris)s+=`<polygon points="${t[0].map(p=>r2(p[0])+','+r2(p[1])).join(' ')}" fill="${t[1]}"/>`;
+ for(const t of P.texts)s+=`<text x="${r2(t[0])}" y="${r2(t[1])}" font-family="Inter,Arial,Helvetica,sans-serif" font-size="${t[3]}" font-weight="600" fill="${t[4]}" text-anchor="${t[5]==='start'?'start':t[5]==='end'?'end':'middle'}" dominant-baseline="central">${esc(t[2])}</text>`;
+ return s;}
+
+/* ================= 2.5 – souřadnicová plocha ================= */
+let axesKey='';
+const coordO=()=>[S.art.w/2,S.art.h/2];
+const cUnit=()=>S.art.coord==='scratch'?1:(S.art.cunit||20);
+function toC(p){const o=coordO(),u=cUnit();return[(p[0]-o[0])/u,(o[1]-p[1])/u];}
+function fmtC(v){const r=S.art.coord==='scratch'?Math.round(v):Math.round(v*10)/10;return(Object.is(r,-0)?0:r).toLocaleString('cs-CZ',{maximumFractionDigits:1}).replace('-','−');}
+function axesPrims(){const A=S.art,[ox,oy]=coordO(),sc=A.coord==='scratch',u=cUnit(),P={lines:[],tris:[],texts:[]};
+ const gStep=sc?20:u,tStep=sc?20:u;let lStep=sc?60:u;if(!sc){const m=[1,2,5,10,20,50];for(const k of m){lStep=k*u;if(lStep>=28)break;}}
+ const GC='#DCE1E8',AC='#0C2143',TC='#4B5972',fs=sc?11:Math.min(13,Math.max(9,u*.55));
+ if((A.w/gStep)+(A.h/gStep)<600){for(let x=ox%gStep;x<=A.w+.01;x+=gStep)if(Math.abs(x-ox)>.01)P.lines.push([x,0,x,A.h,GC,.75]);for(let y=oy%gStep;y<=A.h+.01;y+=gStep)if(Math.abs(y-oy)>.01)P.lines.push([0,y,A.w,y,GC,.75]);}
+ P.lines.push([0,oy,A.w,oy,AC,1.6],[ox,A.h,ox,0,AC,1.6]);
+ P.tris.push([[[A.w,oy],[A.w-12,oy-5],[A.w-12,oy+5]],AC],[[[ox,0],[ox-5,12],[ox+5,12]],AC]);
+ for(let d=tStep;d<Math.max(A.w,A.h);d+=tStep){for(const s of[-1,1]){const x=ox+s*d,y=oy+s*d;if(x>0&&x<A.w-14)P.lines.push([x,oy-4,x,oy+4,AC,1.2]);if(y>14&&y<A.h)P.lines.push([ox-4,y,ox+4,y,AC,1.2]);}}
+ for(let d=lStep;d<Math.max(A.w,A.h);d+=lStep){for(const s of[-1,1]){const x=ox+s*d,y=oy-s*d,v=fmtC(s*d/u);if(x>8&&x<A.w-20)P.texts.push([x,oy+fs+4,v,fs,TC,'middle']);if(y>20&&y<A.h-8)P.texts.push([ox-8,y,v,fs,TC,'end']);}}
+ P.texts.push([ox-7,oy+fs+4,'0',fs,TC,'end'],[A.w-6,oy-fs-2,'x',fs+2,AC,'end'],[ox+10,10,'y',fs+2,AC,'start']);
+ return P;}
+function axesSVG(){return primsSVG(axesPrims());}
+function objPts(o){if(o.type==='label'||o.pin||o.type==='region')return[];if(o.type==='rect')return outlines(o)[0].pts;if(o.type==='ellipse')return[[o.x+o.w/2,o.y+o.h/2]];return o.pts;}
+function ptPrims(list){const P={lines:[],tris:[],texts:[]},seen=new Set();for(const o of list)for(const p of objPts(o)){const k=Math.round(p[0])+','+Math.round(p[1]);if(seen.has(k))continue;seen.add(k);const c=toC(p);P.texts.push([p[0]+7,p[1]-12,`[${fmtC(c[0])}; ${fmtC(c[1])}]`,12,'#0C2143','start']);}return P;}
+function ptLabelsSVG(list){return primsSVG(ptPrims(list));}
+function coordBubbles(){if(!S.art.coord)return'';let h='';const sel=selObjs().filter(o=>!o.hidden);let pts=[];
+ if(sel.length===1)pts=objPts(sel[0]);if(pts.length>24)pts=pts.slice(0,24);
+ if(snapMark&&snapMark.p&&cursorW&&(S.tool!=='select'||drag))pts=[snapMark.p];
+ for(const p of pts){const s=w2s(p),c=toC(p),t=`[${fmtC(c[0])}; ${fmtC(c[1])}]`,w=t.length*6.6+12;h+=`<g transform="translate(${s[0]+8} ${s[1]-26})" style="pointer-events:none"><rect width="${w}" height="18" rx="9" fill="#FECE1A"/><text x="6" y="13" font-size="11" font-weight="700" fill="#0B2A53" font-family="Inter,sans-serif">${t}</text></g>`;}
+ return h;}
+function renderCoord(){const A=S.art;$$('#coordM .chip').forEach(c=>c.classList.toggle('on',c.dataset.v===(A.coord||'')));$('#cunitW').style.display=A.coord==='math'?'':'none';
+ $$('#cunit .chip').forEach(c=>c.classList.toggle('on',+c.dataset.v===(A.cunit||20)));
+ $('#coordHint').textContent=A.coord==='scratch'?'Scéna Scratche 480 × 360, střed [0; 0], y roste nahoru. Body se přichytávají po 10.':A.coord==='math'?'Počátek uprostřed plátna, body se přichytávají na celé dílky. Souřadnice ukazuje bublina u vybraného objektu.':'Osy x a y se souřadnicemi bodů – pro matematiku i Scratch.';
+ $('#exAxesW').style.display=$('#exPtsW').style.display=A.coord?'':'none';$('#exAxes').checked=S.ex.axes;$('#exPts').checked=S.ex.pts;}
+$('#coordM').onclick=ev=>{const c=ev.target.closest('[data-v]');if(!c)return;const v=c.dataset.v||null,A=S.art;A.coord=v;
+ if(v==='scratch'){A.w=480;A.h=360;A.grid=10;A.showGrid=false;if(!A.bg)A.bg='#FFFFFF';}else if(v==='math'){A.cunit=A.cunit||20;A.grid=A.cunit;A.showGrid=false;}else{A.grid=5;A.showGrid=true;}
+ commit();fit();};
+$('#cunit').onclick=ev=>{const c=ev.target.closest('[data-v]');if(!c)return;S.art.cunit=+c.dataset.v;S.art.grid=S.art.cunit;commit();};
+$('#exAxes').onchange=ev=>{S.ex.axes=ev.target.checked;};$('#exPts').onchange=ev=>{S.ex.pts=ev.target.checked;};
+
+/* ================= 2.5 – schéma zapojení ================= */
+const PINC='#E8C35A';
+function wireLinks(sel){const pins=[];for(const o of sel)if(o.pin){const b=bbox(o);pins.push([b.x+b.w/2,b.y+b.h/2]);}if(!pins.length)return[];
+ const ids=new Set(sel.map(o=>o.id)),out=[];
+ for(const o of S.objs){if(ids.has(o.id)||o.hidden||!(o.type==='line'||o.type==='poly')||o.closed)continue;const ends=[];
+  for(const i of[0,o.pts.length-1]){const p=o.pts[i];if(pins.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<1.5))ends.push([i,[p[0],p[1]]]);}
+  if(ends.length)out.push({id:o.id,ends});}
+ return out;}
+const COMPS=[
+ ['h','Mikrokontroléry'],['nano','Arduino Nano'],['esp','ESP32 Super Mini'],
+ ['h','Součástky'],['led','LED'],['res','Rezistor'],['btn','Tlačítko'],['bat','Baterie 6 V'],
+ ['h','Pohon'],['servo','Servo SG90'],['motor','DC motor s převodovkou'],['l298','Ovladač motorů L298N'],
+ ['h','Senzory'],['tcrt','Senzor čáry TCRT5000'],['sr04','Ultrazvuk HC-SR04'],
+ ['h','Zapojování'],['bb','Nepájivé pole']];
+function compParts(kind){const L=[];
+ const R=(x,y,w,h,fill,stroke='none',sw=0)=>L.push({type:'rect',x,y,w,h,fill,stroke,sw,op:1});
+ const E=(cx,cy,r,fill,stroke='none',sw=0)=>L.push({type:'ellipse',x:cx-r,y:cy-r,w:2*r,h:2*r,fill,stroke,sw,op:1});
+ const W=(pts,stroke,sw=3)=>L.push({type:pts.length>2?'poly':'line',pts,closed:false,fill:'none',stroke,sw,op:1});
+ const T=(x,y,txt,fs,fill,anchor='middle',fw=600)=>L.push({type:'label',x,y,txt,fs,fill,anchor,fw,stroke:'none',sw:0,op:1});
+ const P=(cx,cy,name)=>L.push({type:'ellipse',x:cx-4.5,y:cy-4.5,w:9,h:9,fill:PINC,stroke:'#7A6420',sw:1.2,op:1,pin:name});
+ const H=(cx,cy,name)=>L.push({type:'rect',x:cx-4,y:cy-4,w:8,h:8,fill:'#3A3F47',stroke:'none',sw:0,op:1,pin:name});
+ if(kind==='nano'){R(0,0,340,150,'#1F6FB2','#14507F',1.5);R(-16,52,34,46,'#C3CAD4','#6B7587',1.5);R(226,50,64,50,'#20252C');T(258,75,'ATmega',8,'#9AA3B2');T(112,66,'Arduino',16,'#FFFFFF','middle',700);T(112,88,'Nano',13,'#FFFFFF');
+  const A=['D12','D11','D10','D9','D8','D7','D6','D5','D4','D3','D2','GND','RST','RX0','TX1'],B=['D13','3V3','REF','A0','A1','A2','A3','A4','A5','A6','A7','5V','RST','GND','VIN'];
+  A.forEach((n,i)=>{P(30+i*20,14,n);T(30+i*20,30,n,7.5,'#FFFFFF');});B.forEach((n,i)=>{P(30+i*20,136,n);T(30+i*20,120,n,7.5,'#FFFFFF');});}
+ else if(kind==='esp'){R(0,0,200,130,'#2B2F36','#111',1.5);R(-14,45,28,40,'#C3CAD4','#6B7587',1.5);R(62,40,76,50,'#C9CED6','#8A93A2',1);T(100,58,'ESP32-C3',10,'#20252C','middle',700);T(100,74,'Super Mini',9,'#20252C');
+  const A=['5V','GND','3V3','4','3','2','1','0'],B=['5','6','7','8','9','10','20','21'];A.forEach((n,i)=>{P(30+i*20,14,n);T(30+i*20,29,n,8,'#FFFFFF');});B.forEach((n,i)=>{P(30+i*20,116,'GPIO'+n);T(30+i*20,101,n,8,'#FFFFFF');});}
+ else if(kind==='led'){W([[10,40],[10,90]],'#8A93A2');W([[30,40],[30,80]],'#8A93A2');R(2,34,36,7,'#C9252C');E(20,22,16,'#E5333B','#A51E24',1);E(14,16,5,'#F49A9E');P(10,90,'+ anoda');P(30,80,'− katoda');T(10,104,'+',13,'#0C2143','middle',700);T(30,94,'−',13,'#0C2143','middle',700);}
+ else if(kind==='res'){W([[0,20],[22,20]],'#8A93A2');W([[58,20],[80,20]],'#8A93A2');R(20,10,40,20,'#E9D3A6','#A8895A',1);R(26,10,4,20,'#8B4513');R(33,10,4,20,'#E5333B');R(40,10,4,20,'#8B4513');R(51,10,3,20,'#C9A227');P(0,20,'1');P(80,20,'2');T(40,42,'220 Ω',11,'#0C2143');}
+ else if(kind==='btn'){W([[10,40],[10,60]],'#8A93A2');W([[30,40],[30,60]],'#8A93A2');R(0,0,40,40,'#20252C');E(20,20,11,'#9AA3B2','#6B7587',1);P(10,60,'1');P(30,60,'2');T(20,74,'Tlačítko',9,'#0C2143');}
+ else if(kind==='bat'){R(0,0,160,60,'#20252C');R(8,8,144,44,'#2B2F36');T(80,30,'Baterie 6 V',13,'#FFFFFF','middle',700);W([[160,20],[190,20]],'#E5333B',4);W([[160,40],[190,40]],'#20252C',4);P(190,20,'+');P(190,40,'−');T(200,20,'+',12,'#E5333B','start',700);T(200,40,'−',12,'#0C2143','start',700);}
+ else if(kind==='servo'){R(-14,22,14,16,'#2B6CB0');R(120,22,14,16,'#2B6CB0');R(0,0,120,60,'#2B6CB0','#1E4E80',1.5);E(30,30,15,'#FFFFFF','#9AA3B2',1);R(26,6,8,48,'#FFFFFF','#9AA3B2',1);E(30,30,4,'#9AA3B2');T(82,30,'SG90',12,'#FFFFFF','middle',700);
+  W([[40,60],[40,100]],'#7A4A2A',4);W([[60,60],[60,100]],'#E5333B',4);W([[80,60],[80,100]],'#F28C28',4);P(40,100,'GND');P(60,100,'5V');P(80,100,'SIG');T(40,114,'GND',8,'#0C2143');T(60,114,'5V',8,'#0C2143');T(80,114,'SIG',8,'#0C2143');}
+ else if(kind==='motor'){R(0,0,90,60,'#FECE1A','#B8901A',1.5);E(30,30,9,'#FFFFFF','#9AA3B2',1.5);R(90,10,70,40,'#C9CED6','#8A93A2',1.5);T(125,30,'Motor',10,'#20252C','middle',700);W([[160,20],[180,20]],'#E5333B',3);W([[160,40],[180,40]],'#20252C',3);P(180,20,'M+');P(180,40,'M−');T(190,20,'M+',9,'#0C2143','start');T(190,40,'M−',9,'#0C2143','start');}
+ else if(kind==='l298'){R(0,0,200,200,'#C62828','#8E1C1C',1.5);R(60,10,80,64,'#20252C');for(let i=0;i<5;i++)R(66+i*15,14,6,56,'#3A3F47');T(100,98,'L298N',16,'#FFFFFF','middle',700);
+  R(0,40,24,52,'#2B6CB0');R(176,40,24,52,'#2B6CB0');P(12,56,'OUT1');P(12,76,'OUT2');P(188,56,'OUT3');P(188,76,'OUT4');T(30,56,'OUT1',8,'#FFFFFF','start');T(30,76,'OUT2',8,'#FFFFFF','start');T(170,56,'OUT3',8,'#FFFFFF','end');T(170,76,'OUT4',8,'#FFFFFF','end');
+  R(16,166,78,30,'#2B6CB0');[['12V',35],['GND',55],['5V',75]].forEach(([n,x])=>{P(x,181,n);T(x,158,n,8,'#FFFFFF');});
+  ['ENA','IN1','IN2','IN3','IN4','ENB'].forEach((n,i)=>{const x=50+i*20;P(x,140,n);T(x,124,n,7,'#FFFFFF');});}
+ else if(kind==='tcrt'){R(0,0,140,80,'#2B6CB0','#1E4E80',1.5);E(22,24,9,'#1A1D22');E(22,52,9,'#5DA9E9','#2B6CB0',1);E(60,24,7,'#F1F3F6','#9AA3B2',1);T(98,22,'TCRT5000',9,'#FFFFFF','middle',700);
+  ['VCC','GND','DO','AO'].forEach((n,i)=>{const x=60+i*20;P(x,68,n);T(x,52,n,7.5,'#FFFFFF');});}
+ else if(kind==='sr04'){R(0,0,180,86,'#2B6CB0','#1E4E80',1.5);for(const cx of[40,140]){E(cx,38,27,'#C9CED6','#8A93A2',1.5);E(cx,38,17,'#5B6472');}T(90,38,'HC-SR04',9,'#FFFFFF','middle',700);
+  ['VCC','TRIG','ECHO','GND'].forEach((n,i)=>{const x=60+i*20;W([[x,86],[x,100]],'#8A93A2');P(x,100,n);T(x,114,n,7.5,'#0C2143');});}
+ else if(kind==='bb'){R(0,0,380,360,'#F7F8FA','#C3CAD4',1.5);R(10,172,360,16,'#E3E7EC');
+  W([[24,8],[356,8]],'#E5333B',2);W([[24,52],[356,52]],'#2B8FD6',2);W([[24,308],[356,308]],'#E5333B',2);W([[24,352],[356,352]],'#2B8FD6',2);
+  T(14,20,'+',11,'#E5333B','middle',700);T(14,40,'−',11,'#2B8FD6','middle',700);T(14,320,'+',11,'#E5333B','middle',700);T(14,340,'−',11,'#2B8FD6','middle',700);
+  const rows=['a','b','c','d','e','f','g','h','i','j'];
+  for(let c=0;c<17;c++){const x=30+c*20;H(x,20,'+ '+(c+1));H(x,40,'− '+(c+1));H(x,320,'+ '+(c+1)+' dole');H(x,340,'− '+(c+1)+' dole');
+   rows.forEach((r,i)=>H(x,i<5?80+i*20:200+(i-5)*20,r+(c+1)));if(c===0||(c+1)%5===0){T(x,64,String(c+1),8,'#6B7587');T(x,296,String(c+1),8,'#6B7587');}}
+  rows.forEach((r,i)=>T(14,i<5?80+i*20:200+(i-5)*20,r,9,'#6B7587'));}
+ return L;}
+function insertComp(kind){const parts=compParts(kind);if(!parts.length)return;const title=COMPS.find(c=>c[0]===kind)[1],g='g'+(uid++)+Date.now().toString(36);
+ const b=unionBB(parts),r=area.getBoundingClientRect(),cx=(r.width/2-S.panX)/S.zoom,cy=(r.height/2-S.panY)/S.zoom,G=10,dx=Math.round((cx-b.w/2-b.x)/G)*G,dy=Math.round((cy-b.h/2-b.y)/G)*G;
+ let ox=dx,oy=dy;{const occ=S.objs.filter(o=>!o.hidden).map(bbox),hit=(x,y)=>occ.some(q=>!(b.x+x+b.w+20<=q.x||q.x+q.w+20<=b.x+x||b.y+y+b.h+20<=q.y||q.y+q.h+20<=b.y+y));
+  if(hit(ox,oy)){let found=false;for(let ring=1;ring<14&&!found;ring++)for(const[ax,ay]of[[1,0],[0,1],[1,1],[-1,0],[0,-1],[-1,1],[1,-1],[-1,-1]]){const tx=dx+ax*ring*Math.round((b.w+40)/G/2)*G,ty=dy+ay*ring*Math.round((b.h+40)/G/2)*G;if(!hit(tx,ty)){ox=tx;oy=ty;found=true;break;}}}}
+ const objs=parts.map((o,i)=>Object.assign(moveObj(o,ox,oy),{id:nid(),g,name:o.pin?`${title} · pin ${o.pin}`:`${title} ${i+1}`}));
+ S.objs.push(...objs);S.sel=new Set(objs.map(o=>o.id));if(S.tool!=='select')setTool('select');snapDirty=true;commit();{const nb=unionBB(objs),r2_=area.getBoundingClientRect(),a=w2s([nb.x,nb.y]),c=w2s([nb.x+nb.w,nb.y+nb.h]);if(a[0]<0||a[1]<0||c[0]>r2_.width||c[1]>r2_.height)fit();}
+ toast(`${title} vloženo · vodiče kreslete Čárou – přichytí se na piny a při posunu součástky je potáhne s sebou`);}
+$('#bComp').innerHTML=ic('chip')+'<span>Součástky</span>'+ic('chev','s');
+$('#bComp').onclick=ev=>showMenu(ev.currentTarget,COMPS.map(c=>c[0]==='h'?{h:c[1]}:{l:c[1],fn:()=>insertComp(c[0])}));
+
 let restored=false;try{const st=JSON.parse(sessionStorage.getItem('sesta:vector')||'null');if(st&&st.doc){Object.assign(underSrc,st.us||{});loadState(st.doc);if(S.art.under&&!underSrc[S.art.under.id])S.art.under=null;S.dirty=!!st.dirty;restored=S.objs.length>0;emptyOff=restored;}}catch(e){}
 resetHist();cardsDefault();renderAll();requestAnimationFrame(fit);
+/* 2.5 – pojistky stability */
+if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]||0:+r||0,Math.abs(w)/2,Math.abs(h)/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};
+{let eT=0;const onErr=()=>{const n=Date.now();if(n-eT<6000)return;eT=n;try{if(typeof drag!=='undefined')drag=null;}catch(_){}try{stash();}catch(_){}try{toast('Něco se nepovedlo – zkuste akci znovu. Rozpracovaná práce zůstává uložená v prohlížeči.',{err:1});}catch(_){}};
+ window.addEventListener('error',e=>{if(!e.error||(e.filename&&e.filename.split('#')[0]!==location.href.split('#')[0]))return;console.error(e.error);onErr();});
+ window.addEventListener('unhandledrejection',e=>{console.error(e.reason);onErr();});}
+
+/* 2.5 – lišta se vždy vejde */
+{const tb=document.querySelector('.work .tb');if(tb){const fit=()=>{tb.classList.remove('cmp','cmp2');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp2');};try{new ResizeObserver(fit).observe(tb);}catch(_){addEventListener('resize',fit);}document.addEventListener('click',()=>requestAnimationFrame(fit));setTimeout(fit,300);}}
 }
 </script>
 </body>

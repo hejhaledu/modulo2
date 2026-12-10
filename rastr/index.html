@@ -6,8 +6,13 @@
 <title>Modulo / Rastr</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../shared/fonts/inter-400.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../shared/fonts/inter-500.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../shared/fonts/inter-600.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../shared/fonts/inter-700.woff) format('woff')}
+
 /* VOICE: nástroj Modula – věcný, klidný, pracovní
    IDEA: malířský stůl – plátno uprostřed, kolem lišty nástrojů; sesterská aplikace k Vectoru
    COLOUR and TYPE: Modulo (styl CabiNetu) – žlutá = zvolené, tmavě modrá, Inter
@@ -207,6 +212,23 @@ body.nopanel #panelBtn{display:grid!important}
 .ch .sum{min-width:0;display:block}
 .ch h3{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cb>*{max-width:100%}
+
+/* 2.5 – Tabule */
+body.board .hdr,body.board .panel,body.board .rsz,body.board .pclose,body.board .ftr,body.board .tb,body.board .zoom,body.board #status,body.board .pbtn,body.board .stripe{display:none!important}
+body.board .area{background:var(--boardbg,#23402F)}
+.bdbar{position:fixed;left:0;right:0;margin:0 auto;width:max-content;bottom:18px;z-index:60;display:none;align-items:center;gap:10px;padding:10px 14px;border-radius:22px;background:rgba(12,17,24,.82);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100vw - 24px);flex-wrap:wrap;justify-content:center}
+body.board .bdbar{display:flex}
+.bdbar .bd{width:56px;height:56px;border-radius:16px;border:0;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer;font:600 12px Inter,sans-serif;flex:none}
+.bdbar .bd svg{width:26px;height:26px}
+.bdbar .bd.on{background:#FECE1A;color:#0B2A53}
+.bdbar .bc{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;flex:none}
+.bdbar .bc.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.bdbar .bs{display:grid;place-items:center}.bdbar .bs i{display:block;border-radius:50%;background:#fff}
+.bdbar .sp{width:1px;height:40px;background:rgba(255,255,255,.18);flex:none}
+
+/* 2.5 – lišta se vždy vejde */
+.tb.cmp .tbtn:not(#tFont)>span:not(.dot){display:none}.tb.cmp .tbtn{padding:0 9px;gap:2px}
+.tb.cmp2{gap:4px;overflow-x:auto;scrollbar-width:thin}.tb.cmp2 .sep{display:none}.tb.cmp2 #tFont{max-width:118px}
 </style>
 </head>
 <body>
@@ -214,7 +236,7 @@ body.nopanel #panelBtn{display:grid!important}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Rastr <span class="badge" id="verBadge">2.0</span></b>
+    <b>Modulo <span class="sl">/</span> Rastr <span class="badge" id="verBadge">2.5</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -274,6 +296,10 @@ body.nopanel #panelBtn{display:grid!important}
         <div class="row"><input class="fld" type="number" id="artW" min="16" max="6000" aria-label="Šířka"><span class="hint">×</span><input class="fld" type="number" id="artH" min="16" max="6000" aria-label="Výška"><span class="hint">px</span></div>
         <div class="lbl">Při změně rozměru</div>
         <div class="chips" id="rsMode" style="align-self:flex-start"><button class="chip" data-v="canvas" data-tip="Kresba zůstane stejně velká, plátno se zvětší nebo ořízne">Zachovat kresbu</button><button class="chip" data-v="scale" data-tip="Kresba se roztáhne na nový rozměr">Přizpůsobit kresbu</button></div>
+        <div class="lbl">Kostým pro Scratch</div>
+        <div class="chips" id="scrSz" style="align-self:flex-start"><button class="chip" data-v="16">16 × 16</button><button class="chip" data-v="32">32 × 32</button><button class="chip" data-v="64">64 × 64</button></div>
+        <div class="hint" id="scrHint">Pixelové plátno s mřížkou a tužkou 1 px. Exportuje se průhledné PNG zvětšené bez rozmazání, Scratch ho přijme jako kostým.</div>
+        <button class="btn" id="scrGo" style="display:none"></button>
         <div class="lbl">Pozadí</div>
         <div class="row"><div class="chips" id="bgMode"><button class="chip" data-v="t">Průhledné</button><button class="chip" data-v="c">Barva</button></div><input type="color" id="bgCol" value="#ffffff" style="width:42px;height:36px;border:1px solid var(--border);border-radius:10px;padding:2px;background:var(--bg-app)"></div>
         <div class="lbl">Podklad k obkreslení</div>
@@ -307,6 +333,7 @@ body.nopanel #panelBtn{display:grid!important}
       <div class="topt" id="topt"></div>
       <div class="selacts" id="selActs"><button class="ib" id="aDup" data-tip="Kopie výběru · Ctrl+D" aria-label="Kopie výběru"></button><button class="ib" id="aFlipH" data-tip="Zrcadlit vodorovně · Shift+H" aria-label="Zrcadlit vodorovně"></button><button class="ib" id="aFlipV" data-tip="Zrcadlit svisle · Shift+V" aria-label="Zrcadlit svisle"></button><button class="ib" id="aRot" data-tip="Otočit o 90° · Shift+R" aria-label="Otočit o 90°"></button><button class="ib" id="aMir" data-tip="Další úpravy výběru" aria-label="Další úpravy výběru" style="width:30px"></button></div>
       <button class="tbtn" id="bArr" data-tip="Uspořádat" aria-label="Uspořádat"></button>
+      <button class="tbtn" id="bBoard" data-tip="Režim Tabule – celá obrazovka s křídou" aria-label="Tabule"></button>
       <span class="grow"></span>
       <span class="sep"></span>
       <button class="ib" id="bUndo" data-tip="Zpět · Ctrl+Z" aria-label="Zpět"></button>
@@ -322,7 +349,8 @@ body.nopanel #panelBtn{display:grid!important}
     </div>
   </section>
 </div>
-<footer class="ftr"><span><b>Rastr</b> · 2026 · verze 2.0 · Created by Martin Hejhal.</span></footer>
+<div class="bdbar" id="bdbar"></div>
+<footer class="ftr"><span><b>Rastr</b> · 2026 · verze 2.5 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -337,7 +365,7 @@ body.nopanel #panelBtn{display:grid!important}
 {
 /* ================= ikony ================= */
 const FILE='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>';
-const IC={
+const IC={board:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 13l3-4 3 3 4-5"/>',chalk:'<path d="m14 4 6 6-9.5 9.5a2.1 2.1 0 0 1-3 0l-3-3a2.1 2.1 0 0 1 0-3Z"/><path d="m11 7 6 6"/>',pix:'<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/>',exitFs:'<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>',
  palette:'<circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.7h2c3 0 5.6-2.5 5.6-5.6C22 6 17.5 2 12 2z"/>',
  filePlus:FILE+'<path d="M9 15h6M12 18v-6"/>', fileDown:FILE+'<path d="M12 18v-6M9 15l3 3 3-3"/>',
  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
@@ -391,7 +419,7 @@ setIc('#logo','palette');setIc('#bNew','filePlus');setIc('#bOpen','folder');setI
 $('#exGo').innerHTML=ic('download')+'<span>Stáhnout</span>';$('#exCopy').innerHTML=ic('clip')+'<span>Kopírovat PNG</span>';
 
 /* ================= stav ================= */
-const APP={id:'paint',name:'Rastr',ver:'2.0',year:2026}; // id zůstává kvůli dříve uloženým souborům
+const APP={id:'paint',name:'Rastr',ver:'2.5',year:2026}; // id zůstává kvůli dříve uloženým souborům
 const PALETTE=['#000000','#0C2143','#9AA3B2','#FFFFFF','#E5333B','#F28C28','#FECE1A','#1D7A4D','#2B8FD6','#8E5BD0','#E86BA8'];
 const SIZES=[[1080,1080,'Čtverec 1080'],[1080,1350,'Příspěvek 4:5'],[1080,1920,'9:16'],[1920,1080,'16:9'],[559,794,'A5',1],[794,1123,'A4',1],[1123,1587,'A3',1]];
 const TOOLS=[['select','marquee','Výběr','V'],['hand','hand','Posun plochy','H'],['brush','brush','Štětec','B'],['pencil','pencil','Tužka – ostré pixely','N'],['eraser','eraser','Guma','E'],['bucket','bucket','Kbelík – vylít barvu','F'],['picker','pipette','Kapátko – vzít barvu','I']];
@@ -461,7 +489,8 @@ function metaChange(fn){const b=meta();fn();const a=meta();if(a!==b)pushH({m:{b,
 function resetHist(){hist=[];hi=-1;ver++;}
 function setDirty(v){if(S.trial)v=false;S.dirty=v;renderHeader();}
 let stashT=null;
-function stashSoon(){clearTimeout(stashT);stashT=setTimeout(stash,1200);}
+function stashSoon(){clearTimeout(stashT);stashT=setTimeout(()=>{const run=()=>{if(drag&&drag.mode==='paint'){stashSoon();return;}stash();};window.requestIdleCallback?requestIdleCallback(run,{timeout:2500}):run();},1200);}
+const MAXPX=48e6,pxOk=(n,w,h)=>{if(n*w*h<=MAXPX)return true;toast(`Tolik vrstev v tomto rozměru by prohlížeč nemusel unést – maximum je asi ${Math.floor(MAXPX/(w*h))} ${plural(Math.floor(MAXPX/(w*h)),'vrstva','vrstvy','vrstev')}`,{err:1});return false;};
 function stash(){if(S.trial)return;const U=art.under;try{sessionStorage.setItem('sesta:paint',JSON.stringify({doc:docData(),dirty:S.dirty,us:U&&underSrc[U.id]?{[U.id]:underSrc[U.id]}:{}}));}catch(e){try{sessionStorage.removeItem('sesta:paint');}catch(e2){}}}
 
 /* ================= plovoucí výběr ================= */
@@ -550,6 +579,8 @@ function drawOv(){
  if(drag&&drag.mode==='rot'&&F){const c=w2s([F.cx,F.cy]);x.setLineDash([3,3]);x.strokeStyle='#6B7587';x.lineWidth=1;x.beginPath();x.moveTo(c[0],c[1]);x.lineTo(cursorS?cursorS[0]:c[0],cursorS?cursorS[1]:c[1]);x.stroke();x.setLineDash([]);x.fillStyle='#0C2143';x.beginPath();x.arc(c[0],c[1],3,0,Math.PI*2);x.fill();}
  if(snapMark&&snapMark.kind){const s=w2s(snapMark.p);x.save();x.translate(s[0],s[1]);x.rotate(Math.PI/4);x.strokeStyle='#E5333B';x.lineWidth=1.5;x.strokeRect(-5,-5,10,10);x.restore();
   x.font='600 11px Inter,sans-serif';const tw=x.measureText(snapMark.kind).width+12;x.fillStyle='#0C2143';x.beginPath();x.roundRect?x.roundRect(s[0]+10,s[1]-23,tw,18,9):x.rect(s[0]+10,s[1]-23,tw,18);x.fill();x.fillStyle='#fff';x.fillText(snapMark.kind,s[0]+16,s[1]-10);}
+ if(S.zoom>=8){const a=w2s([0,0]),r=area.getBoundingClientRect(),z=S.zoom;const x0=Math.max(0,Math.floor(-a[0]/z)),x1=Math.min(art.w,Math.ceil((r.width-a[0])/z)),y0=Math.max(0,Math.floor(-a[1]/z)),y1=Math.min(art.h,Math.ceil((r.height-a[1])/z));
+  if((x1-x0)+(y1-y0)<1200){x.beginPath();for(let i=x0;i<=x1;i++){const sx=Math.round(a[0]+i*z)+.5;x.moveTo(sx,a[1]+y0*z);x.lineTo(sx,a[1]+y1*z);}for(let j=y0;j<=y1;j++){const sy=Math.round(a[1]+j*z)+.5;x.moveTo(a[0]+x0*z,sy);x.lineTo(a[0]+x1*z,sy);}x.lineWidth=1;x.strokeStyle='rgba(120,130,150,.35)';x.stroke();}}
  const T=S.tool;
  if(cursorS&&!spaceDown&&!(drag&&drag.mode==='pan')&&['brush','pencil','eraser'].includes(T)){const r=Math.max(.5,S.size*S.zoom/2),[sx,sy]=cursorS;x.lineWidth=1;
   if(T==='pencil'){const sz=Math.max(1,Math.round(S.size)),o=Math.floor(sz/2),p=cursorW,q=w2s([Math.floor(p[0])-o,Math.floor(p[1])-o]);x.strokeStyle='#fff';x.strokeRect(q[0]-.5,q[1]-.5,sz*S.zoom+1,sz*S.zoom+1);x.strokeStyle='#0C2143';x.strokeRect(q[0]+.5,q[1]+.5,sz*S.zoom-1,sz*S.zoom-1);}
@@ -637,10 +668,10 @@ function renderHeader(){
  document.title=`${S.dirty?'● ':''}${art.name} – Modulo / Rastr`;
 }
 function renderEmpty(){}
-function renderAll(){reqScene();renderLayers();renderPanel();renderToolbar();renderHeader();renderEmpty();}
+function renderAll(){reqScene();renderLayers();renderPanel();renderToolbar();renderHeader();renderEmpty();renderScratch();}
 
 /* ================= zoom ================= */
-function fit(){const r=area.getBoundingClientRect(),m=56;S.zoom=Math.max(.05,Math.min(4,(r.width-m*2)/art.w,(r.height-m*2)/art.h));S.panX=Math.round((r.width-art.w*S.zoom)/2);S.panY=Math.round((r.height-art.h*S.zoom)/2);reqScene();}
+function fit(){const r=area.getBoundingClientRect(),m=document.body.classList.contains('board')?0:56;S.zoom=Math.max(.05,Math.min(4,(r.width-m*2)/art.w,(r.height-m*2)/art.h));S.panX=Math.round((r.width-art.w*S.zoom)/2);S.panY=Math.round((r.height-art.h*S.zoom)/2);reqScene();}
 function zoomAt(cx,cy,z){z=Math.max(.05,Math.min(32,z));const wx=(cx-S.panX)/S.zoom,wy=(cy-S.panY)/S.zoom;S.zoom=z;S.panX=cx-wx*z;S.panY=cy-wy*z;reqScene();setCursor();}
 function zoomStep(f){const r=area.getBoundingClientRect();zoomAt(r.width/2,r.height/2,S.zoom*f);}
 area.addEventListener('wheel',e=>{e.preventDefault();const r=area.getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoomAt(e.clientX-r.left,e.clientY-r.top,S.zoom*Math.exp(-e.deltaY*.01));else{S.panX-=e.shiftKey?e.deltaY:e.deltaX;S.panY-=e.shiftKey?0:e.deltaY;reqScene();}},{passive:false});
@@ -650,7 +681,8 @@ $('#zIn').onclick=()=>zoomStep(1.25);$('#zOut').onclick=()=>zoomStep(.8);$('#zFi
 const pw=e=>S.size*(e&&e.pointerType==='pen'&&e.pressure>0?Math.max(.1,e.pressure):1);
 function pencilSeg(x,a,b,sz){let x0=Math.floor(a[0]),y0=Math.floor(a[1]);const x1=Math.floor(b[0]),y1=Math.floor(b[1]),dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,o=Math.floor(sz/2);let er=dx+dy;
  for(let g=0;g<2e5;g++){x.fillRect(x0-o,y0-o,sz,sz);if(x0===x1&&y0===y1)break;const e2=2*er;if(e2>=dy){er+=dy;x0+=sx;}if(e2<=dx){er+=dx;y0+=sy;}}}
-function prepSC(col){ensureBufs();clearSC();const x=g2(SC);x.save();if(sel){x.beginPath();x.rect(sel.x,sel.y,sel.w,sel.h);x.clip();}x.strokeStyle=x.fillStyle=col;x.lineCap='round';x.lineJoin='round';return x;}
+function prepSC(col){ensureBufs();clearSC();const x=g2(SC);x.save();if(sel){x.beginPath();x.rect(sel.x,sel.y,sel.w,sel.h);x.clip();}x.strokeStyle=x.fillStyle=(S.chalk&&S.tool==='brush')?chalkPat(col):col;x.lineCap='round';x.lineJoin='round';return x;}
+const chalkC={};function chalkPat(col){if(!chalkC[col]){const c=mk(48,48),x=g2(c);x.fillStyle=col;x.fillRect(0,0,48,48);const d=x.getImageData(0,0,48,48);for(let i=3;i<d.data.length;i+=4){const r=Math.random();d.data[i]=r<.22?0:r<.4?140:255;}x.putImageData(d,0,0);chalkC[col]=g2(SC).createPattern(c,'repeat');}return chalkC[col];}
 function activeOk(){const L=layerOf(active);if(!L){toast('Nejdřív přidejte vrstvu',{err:1});return false;}if(L.hidden){toast('Aktivní vrstva je skrytá – zobrazte ji v kartě Vrstvy',{err:1});return false;}return true;}
 function paintStart(e,p,btn){
  if(!activeOk())return;dropFloat();const T=S.tool;const x=prepSC(T==='eraser'?'#000':(btn===2?S.c2:S.c1));
@@ -793,11 +825,11 @@ function resizeArt(W,H){if(W===art.w&&H===art.h)return;const sc=S.resize==='scal
 function clearAll(){dropFloat();const px=[];for(const l of layers){const lc=g2(LC.get(l.id)),b=lc.getImageData(0,0,art.w,art.h);lc.clearRect(0,0,art.w,art.h);px.push({id:l.id,x:0,y:0,b,a:lc.getImageData(0,0,art.w,art.h)});}sel=null;pushH({px});toast('Plátno smazáno',{action:'Vrátit',fn:undo});}
 // vrstvy
 function setActive(id){if(id===active)return;dropFloat();active=id;renderAll();}
-function addLayer(){dropFloat();const id=nid();LC.set(id,mk(art.w,art.h));const n=layers.reduce((m,l)=>{const r=/^Vrstva (\d+)$/.exec(l.name);return r?Math.max(m,+r[1]):m;},0)+1;
+function addLayer(){if(!pxOk(layers.length+1,art.w,art.h))return;dropFloat();const id=nid();LC.set(id,mk(art.w,art.h));const n=layers.reduce((m,l)=>{const r=/^Vrstva (\d+)$/.exec(l.name);return r?Math.max(m,+r[1]):m;},0)+1;
  metaChange(()=>{const i=layers.findIndex(l=>l.id===active);layers.splice(i+1,0,{id,name:'Vrstva '+n,hidden:false,op:1});active=id;});}
 function layerAct(k){const L=layerOf(active);if(!L&&k!=='add')return;dropFloat();const i=layers.indexOf(L);
  if(k==='add')return addLayer();
- if(k==='dup'){const id=nid();LC.set(id,copyCv(LC.get(L.id)));metaChange(()=>{layers.splice(i+1,0,{...L,id,name:L.name+' kopie'});active=id;});return;}
+ if(k==='dup'){if(!pxOk(layers.length+1,art.w,art.h))return;const id=nid();LC.set(id,copyCv(LC.get(L.id)));metaChange(()=>{layers.splice(i+1,0,{...L,id,name:L.name+' kopie'});active=id;});return;}
  if(k==='up'&&i<layers.length-1)return metaChange(()=>{[layers[i],layers[i+1]]=[layers[i+1],layers[i]];});
  if(k==='down'&&i>0)return metaChange(()=>{[layers[i],layers[i-1]]=[layers[i-1],layers[i]];});
  if(k==='merge'&&i>0){const lo=layers[i-1],lc=g2(LC.get(lo.id)),b=lc.getImageData(0,0,art.w,art.h);if(!L.hidden){lc.save();lc.globalAlpha=L.op;lc.drawImage(LC.get(L.id),0,0);lc.restore();}
@@ -815,10 +847,10 @@ function trimBounds(){if(trimC.v===ver&&!F)return trimC.b;const W=art.w,H=art.h,
 function exportBounds(scope){const pd=+S.ex.pad||0;if(scope==='art')return{x:0,y:0,w:art.w,h:art.h};
  const b=scope==='sel'?clipRect(sel):trimBounds();if(!b)return null;return{x:b.x-pd,y:b.y-pd,w:b.w+pd*2,h:b.h+pd*2};}
 function watermark(x,W,H){x.save();x.translate(W/2,H/2);x.rotate(-Math.PI/6);x.font=`700 ${Math.round(Math.min(W,H)/5)}px Inter,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='rgba(120,130,150,.22)';x.fillText('UKÁZKA',0,0);x.restore();}
-function exportCanvas(scope,scale,white){const b=exportBounds(scope);if(!b)return null;let sc=scale;while((b.w*sc>12000||b.h*sc>12000)&&sc>.25)sc/=2;
- const c=mk(b.w*sc,b.h*sc),x=g2(c);x.imageSmoothingQuality='high';x.scale(c.width/b.w,c.height/b.h);x.translate(-b.x,-b.y);
+function exportCanvas(scope,scale,white,pixel){const b=exportBounds(scope);if(!b)return null;let sc=scale;while((b.w*sc>12000||b.h*sc>12000)&&sc>.25)sc/=2;
+ const c=mk(b.w*sc,b.h*sc),x=g2(c);x.imageSmoothingQuality='high';if(pixel)x.imageSmoothingEnabled=false;x.scale(c.width/b.w,c.height/b.h);x.translate(-b.x,-b.y);
  if(art.bg||white){x.fillStyle=art.bg||'#ffffff';x.fillRect(b.x,b.y,b.w,b.h);}
- if(S.ex.under)drawUnder(x);if(scope==='sel'){x.save();x.beginPath();const r=clipRect(sel);x.rect(r.x,r.y,r.w,r.h);x.clip();drawLayersTo(x);x.restore();}else drawLayersTo(x);
+ if(pixel)x.imageSmoothingEnabled=false;if(S.ex.under)drawUnder(x);if(scope==='sel'){x.save();x.beginPath();const r=clipRect(sel);x.rect(r.x,r.y,r.w,r.h);x.clip();drawLayersTo(x);x.restore();}else drawLayersTo(x);
  x.setTransform(1,0,0,1,0,0);if(S.trial)watermark(x,c.width,c.height);return{c,b};}
 const toBlob=(c,t,q=.92)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),t,q));
 async function deflate(u){const s=new Blob([u]).stream().pipeThrough(new CompressionStream('deflate'));return new Uint8Array(await new Response(s).arrayBuffer());}
@@ -972,7 +1004,7 @@ function shortcuts(){const C=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit
  const hp=`<table class="kt">${HELP.map(x=>`<tr><td style="width:34%;vertical-align:top;font-weight:600;color:var(--text)">${x[0]}</td><td style="text-align:left">${x[1]}</td></tr>`).join('')}</table>`;
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Nástroje</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(C)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(A)}`,[{l:'Zavřít',pri:1}]);
  const d=document.querySelector('.dlg');if(d)d.style.width='min(640px,calc(100vw - 32px))';}
-function whatsNew(){dialog('Co je nového',`<p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li></ul><p><b>1.5.1 · 3. 12. 2026</b></p><ul><li>Oprava vzhledu nabídky velikosti v liště (tmavé rohy).</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se maluje. Ukázky a zkušební režim jsou pryč.</li><li>Barvy se jmenují Levé tlačítko a Pravé tlačítko a jsou širší, s kódem barvy.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Lišta nástrojů má stejnou výšku jako ostatní volby.</li><li>Magnet je odebraný, rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Rastr je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Nový název: Rastr (dříve Paint).</li><li>Nový dokument má bílé pozadí; průhledné zapnete v kartě Plátno a podklad.</li><li>Mřížka je pryč, magnet přichytává výběr jen k rohům a středu plátna.</li><li>Nástroje Čára, Obdélník a Elipsa jsou odebrané – na tvary je Vector.</li></ul><p><b>1.0 · 27. 11. 2026</b></p><ul><li>První verze jako Paint – štětec, tužka, guma, kbelík, kapátko, čára, obdélník a elipsa.</li><li>Vrstvy s krytím, skrýváním, duplikováním a slučováním.</li><li>Výběr s přesunem, změnou velikosti, zrcadlením, otočením a ořezem plátna.</li><li>Vkládání obrázků přes Ctrl+V nebo přetažením, podklad k obkreslení.</li><li>Export do PNG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>2.5 · 7. 12. 2026</b></p><ul><li>Režim Tabule – tlačítko Tabule v liště otevře zelenou nebo černou tabuli přes celou obrazovku s křídou v šesti barvách, houbou a velkými ovládacími prvky pro interaktivní tabuli. Esc tabuli ukončí a kresba zůstane k uložení.</li><li>Kostým pro Scratch – v kartě Plátno zvolte 16 × 16, 32 × 32 nebo 64 × 64. Plátno je průhledné, tužka kreslí po pixelu a při přiblížení se ukáže mřížka. Tlačítko Stáhnout kostým uloží PNG zvětšené bez rozmazání.</li><li>Stabilita: aplikace se načte i bez přístupu na Google Fonts, ukládání do prohlížeče neruší kreslení a příliš mnoho velkých vrstev aplikace odmítne dřív, než by prohlížeč spadl.</li></ul><p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li></ul><p><b>1.5.1 · 3. 12. 2026</b></p><ul><li>Oprava vzhledu nabídky velikosti v liště (tmavé rohy).</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se maluje. Ukázky a zkušební režim jsou pryč.</li><li>Barvy se jmenují Levé tlačítko a Pravé tlačítko a jsou širší, s kódem barvy.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Lišta nástrojů má stejnou výšku jako ostatní volby.</li><li>Magnet je odebraný, rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Rastr je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Nový název: Rastr (dříve Paint).</li><li>Nový dokument má bílé pozadí; průhledné zapnete v kartě Plátno a podklad.</li><li>Mřížka je pryč, magnet přichytává výběr jen k rohům a středu plátna.</li><li>Nástroje Čára, Obdélník a Elipsa jsou odebrané – na tvary je Vector.</li></ul><p><b>1.0 · 27. 11. 2026</b></p><ul><li>První verze jako Paint – štětec, tužka, guma, kbelík, kapátko, čára, obdélník a elipsa.</li><li>Vrstvy s krytím, skrýváním, duplikováním a slučováním.</li><li>Výběr s přesunem, změnou velikosti, zrcadlením, otočením a ořezem plátna.</li><li>Vkládání obrázků přes Ctrl+V nebo přetažením, podklad k obkreslení.</li><li>Export do PNG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 $('#logo').addEventListener('click',e=>{e.preventDefault();try{stash();}catch(x){}window.__mNav=1;location.href='../';});$('#verBadge').style.cursor='pointer';$('#verBadge').onclick=whatsNew;
 
 /* ================= tlačítka ================= */
@@ -1023,7 +1055,7 @@ $('#artName').onchange=e=>{metaChange(()=>{art.name=e.target.value.trim()||'Bez 
 $('#sizes').onclick=e=>{const c=e.target.closest('[data-i]');if(!c)return;const z=SIZES[+c.dataset.i],land=art.w>art.h;if(z[3]&&land)resizeArt(z[1],z[0]);else resizeArt(z[0],z[1]);};
 $('#orient').onclick=e=>{const c=e.target.closest('[data-v]');if(!c)return;const land=c.dataset.v==='l';if(art.w===art.h||(art.w>art.h)===land)return;resizeArt(art.h,art.w);};
 $('#rsMode').onclick=e=>{const c=e.target.closest('[data-v]');if(c){S.resize=c.dataset.v;renderPanel();}};
-const setWH=()=>{const w=Math.round(+$('#artW').value),h=Math.round(+$('#artH').value);if(w>=16&&h>=16&&w<=6000&&h<=6000)resizeArt(w,h);else{toast('Rozměr musí být 16–6000 px',{err:1});renderPanel();}};
+const setWH=()=>{const w=Math.round(+$('#artW').value),h=Math.round(+$('#artH').value);if(w>=16&&h>=16&&w<=6000&&h<=6000){if(pxOk(layers.length,w,h))resizeArt(w,h);else renderPanel();}else{toast('Rozměr musí být 16–6000 px',{err:1});renderPanel();}};
 $('#artW').onchange=setWH;$('#artH').onchange=setWH;
 $('#bgMode').onclick=e=>{const c=e.target.closest('[data-v]');if(!c)return;metaChange(()=>{art.bg=c.dataset.v==='t'?null:$('#bgCol').value;});};
 let bgMb=null;$('#bgCol').oninput=e=>{if(!bgMb)bgMb=meta();art.bg=e.target.value;reqScene();};$('#bgCol').onchange=e=>{art.bg=e.target.value;const b=bgMb||meta();bgMb=null;pushH({m:{b,a:meta()}});};
@@ -1040,7 +1072,41 @@ $('#exGo').onclick=()=>doExport();$('#exCopy').onclick=copyPNG;
  rz.onpointerdown=e=>{st={x:e.clientX,w:$('#panel').offsetWidth};rz.setPointerCapture(e.pointerId);};rz.onpointermove=e=>{if(st)set(st.w+e.clientX-st.x);};rz.onpointerup=()=>{st=null;};rz.ondblclick=()=>set(370);}
 
 /* ================= klávesnice ================= */
+
+/* ================= 2.5 – Kostým pro Scratch ================= */
+function isPix(){return art.w<=64&&art.h<=64;}
+function scratchCanvas(n){dropFloat();const go=()=>{const has=!!trimBounds();resizeArt(n,n);if(has)toast('Plátno zmenšeno na kostým – kresbu vrátíte Ctrl+Z',{action:'Vrátit',fn:undo});metaChange(()=>{art.bg=null;});S.tool='pencil';S.size=1;renderAll();setTimeout(fit,0);toast(`Kostým ${n} × ${n} px – tužka 1 px, mřížka se ukáže při přiblížení`);};go();}
+async function exportScratch(){dropFloat();const k=Math.max(1,Math.round(256/Math.max(art.w,art.h))),r=exportCanvas('art',k,false,true);if(!r)return;
+ const base=(S.ex.name.trim()?S.ex.name.trim().replace(/\.[a-z0-9]+$/i,''):'SCRATCH_'+(art.name&&art.name!=='Bez názvu'?art.name.replace(/[^\p{L}\p{N}]+/gu,'-'):'kostym'));
+ try{await saveFile(base+'.png',await toBlob(r.c,'image/png'));toast(`Kostým ${r.c.width} × ${r.c.height} px – ve Scratchi Nahrát kostým`);}catch(err){toast('Export se nepovedl',{err:1});}}
+$('#scrSz').onclick=ev=>{const c=ev.target.closest('[data-v]');if(c)scratchCanvas(+c.dataset.v);};
+$('#scrGo').innerHTML=ic('download')+'<span>Stáhnout kostým pro Scratch</span>';$('#scrGo').onclick=exportScratch;
+function renderScratch(){const p=isPix();$('#scrGo').style.display=p?'':'none';$$('#scrSz .chip').forEach(c=>c.classList.toggle('on',art.w===+c.dataset.v&&art.h===+c.dataset.v));}
+
+/* ================= 2.5 – Režim Tabule ================= */
+const BOARDS={green:'#23402F',black:'#15181C'},CHALKS=['#F5F5F0','#FFE45C','#FF8FB8','#8FD3FF','#A8F0A0','#FF7A6B'],BSIZES=[4,9,18];
+let BD=null;
+function boardBar(){const b=BD;if(!b)return;const t=S.tool;
+ $('#bdbar').innerHTML=CHALKS.map(c=>`<button class="bc${S.c1===c&&t==='brush'?' on':''}" data-bc="${c}" style="background:${c}" aria-label="Křída ${c}"></button>`).join('')+'<span class="sp"></span>'+
+  BSIZES.map((s,i)=>`<button class="bd bs${Math.abs(S.size-s)<1?' on':''}" data-bsz="${s}" aria-label="Tloušťka ${i+1}"><i style="width:${6+i*7}px;height:${6+i*7}px"></i></button>`).join('')+'<span class="sp"></span>'+
+  `<button class="bd${t==='brush'?' on':''}" data-ba="chalk" aria-label="Křída">${ic('chalk')}</button><button class="bd${t==='eraser'?' on':''}" data-ba="eraser" aria-label="Houba">${ic('eraser')}</button><button class="bd" data-ba="undo" aria-label="Zpět">${ic('undo')}</button><button class="bd" data-ba="clear" aria-label="Smazat tabuli">${ic('trash')}</button><button class="bd" data-ba="bg" aria-label="Barva tabule"><span style="width:26px;height:26px;border-radius:6px;border:2px solid #fff;background:${b.kind==='green'?BOARDS.black:BOARDS.green}"></span></button><span class="sp"></span><button class="bd" data-ba="end" aria-label="Ukončit tabuli">${ic('exitFs')}</button>`;}
+function enterBoard(){guard(()=>{if(S.trial&&typeof endTrial==='function')endTrial(true);const r=window.screen||{},W=1920,H=Math.round(1920*((r.height||1080)/(r.width||1920)))||1080;
+ art=Object.assign(newArt(),{w:W,h:H,bg:BOARDS.green,name:'Tabule'});LC=new Map();uid=1;const id=nid();LC.set(id,mk(W,H));layers=[{id,name:'Křída',hidden:false,op:1}];active=id;sel=null;F=null;drag=null;ensureBufs();
+ BD={kind:'green',prev:{c1:S.c1,size:S.size,tool:S.tool}};S.chalk=true;S.c1=CHALKS[0];S.size=BSIZES[1];S.tool='brush';S.op=1;
+ emptyOff=true;resetHist();setDirty(false);S.savedAt=null;document.body.classList.add('board');document.body.style.setProperty('--boardbg',BOARDS.green);
+ try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(err){}
+ renderAll();boardBar();setTimeout(()=>{sizeCanvases();fit();},160);});}
+function exitBoard(){if(!BD)return;S.chalk=false;BD=null;document.body.classList.remove('board');if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{});}catch(err){}}
+ S.size=8;S.c1=DEF_C1;renderAll();setTimeout(()=>{sizeCanvases();fit();},160);toast('Tabule zůstala jako kresba – můžete ji uložit nebo exportovat');}
+$('#bdbar').onclick=ev=>{const c=ev.target.closest('[data-bc]'),s=ev.target.closest('[data-bsz]'),a=ev.target.closest('[data-ba]');
+ if(c){S.c1=c.dataset.bc;S.tool='brush';}else if(s){S.size=+s.dataset.bsz*(S.tool==='eraser'?3:1);}
+ else if(a){const k=a.dataset.ba;if(k==='chalk')S.tool='brush';else if(k==='eraser'){S.tool='eraser';S.size=Math.max(S.size,30);}else if(k==='undo')undo();else if(k==='clear')clearAll();else if(k==='end'){exitBoard();return;}
+  else if(k==='bg'){BD.kind=BD.kind==='green'?'black':'green';const col=BOARDS[BD.kind];metaChange(()=>{art.bg=col;});document.body.style.setProperty('--boardbg',col);}}
+ setCursor();reqOv();boardBar();};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&BD)exitBoard();else if(BD)setTimeout(()=>{sizeCanvases();fit();},120);});
+$('#bBoard').innerHTML=ic('board')+'<span>Tabule</span>';$('#bBoard').onclick=enterBoard;
 window.addEventListener('keydown',e=>{
+ if(BD&&e.key==='Escape'){e.preventDefault();exitBoard();return;}
  const ae=document.activeElement,inField=/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&ae.type!=='range'&&ae.type!=='checkbox';
  const mod=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
  if(mod&&k==='s'){e.preventDefault();save();return;}
@@ -1087,6 +1153,14 @@ readTheme();
 try{S.usage=JSON.parse(localStorage.getItem('sesta:paint:usage')||'{}')||{};}catch(e){S.usage={};}
 blankDoc();resetHist();cardsDefault();sizeCanvases();renderAll();requestAnimationFrame(fit);
 (async()=>{try{const st=JSON.parse(sessionStorage.getItem('sesta:paint')||'null');if(st&&st.doc&&st.doc.layers&&st.doc.layers.length){Object.assign(underSrc,st.us||{});const b=await buildDoc(st.doc);setDoc(b);S.dirty=!!st.dirty;emptyOff=true;resetHist();renderAll();fit();}}catch(e){}})();
+/* 2.5 – pojistky stability */
+if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]||0:+r||0,Math.abs(w)/2,Math.abs(h)/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};
+{let eT=0;const onErr=()=>{const n=Date.now();if(n-eT<6000)return;eT=n;try{if(typeof drag!=='undefined')drag=null;}catch(_){}try{stash();}catch(_){}try{toast('Něco se nepovedlo – zkuste akci znovu. Rozpracovaná práce zůstává uložená v prohlížeči.',{err:1});}catch(_){}};
+ window.addEventListener('error',e=>{if(!e.error||(e.filename&&e.filename.split('#')[0]!==location.href.split('#')[0]))return;console.error(e.error);onErr();});
+ window.addEventListener('unhandledrejection',e=>{console.error(e.reason);onErr();});}
+
+/* 2.5 – lišta se vždy vejde */
+{const tb=document.querySelector('.work .tb');if(tb){const fit=()=>{tb.classList.remove('cmp','cmp2');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp2');};try{new ResizeObserver(fit).observe(tb);}catch(_){addEventListener('resize',fit);}document.addEventListener('click',()=>requestAnimationFrame(fit));setTimeout(fit,300);}}
 }
 </script>
 </body>

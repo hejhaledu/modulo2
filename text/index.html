@@ -6,17 +6,22 @@
 <title>Modulo / Text</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">
 <style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(../shared/fonts/inter-400.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(../shared/fonts/inter-500.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(../shared/fonts/inter-600.woff) format('woff')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(../shared/fonts/inter-700.woff) format('woff')}
+
 /* VOICE: nástroj Modula – věcný, klidný, pracovní
    IDEA: psací stůl – šedá plocha, na ní bílé listy papíru, kolem lišty nástrojů
    PICTURE: samotný list s rozepsaným textem
@@ -230,6 +235,34 @@ body.nopanel #panelBtn{display:grid!important}
 .ch .sum{min-width:0;display:block}
 .ch h3{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cb>*{max-width:100%}
+
+/* 2.5 – režimy */
+.artp{position:absolute;right:16px;top:64px;width:300px;max-height:calc(100% - 96px);overflow:auto;background:var(--bg-app);border:1px solid var(--border);border-radius:16px;box-shadow:var(--sh2);padding:14px;z-index:5;display:flex;flex-direction:column;gap:8px}
+.artp .ahd{display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.artp .abig{position:relative;background:var(--bg-subtle);border-radius:12px;padding:10px 12px 14px;font-size:13px;color:var(--text-2);overflow:hidden}
+.artp .abig span{font-size:24px;font-weight:800;color:var(--text)}.artp .abig small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.artp .abig i{position:absolute;left:0;bottom:0;height:4px;border-radius:0 4px 4px 0}
+.artp .arow{display:flex;gap:10px;align-items:flex-start;font-size:13px}.artp .arow small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.artp .adot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none;background:var(--border-strong)}.artp .adot.ok{background:var(--ok)}.artp .adot.bad{background:var(--warn)}
+.artp .acts{display:flex;flex-direction:column;gap:6px;margin-top:6px}.artp .acts .btn{justify-content:flex-start;width:100%}
+::highlight(artw){background-color:rgba(254,206,26,.65)}
+body.focusm .panel,body.focusm .rsz,body.focusm .pclose,body.focusm .zoom,body.focusm .status{display:none!important}
+body.focusm .tb{opacity:.3;transition:opacity .2s}body.focusm .tb:hover{opacity:1}
+body.focusm #ed>*{opacity:.22;transition:opacity .25s}body.focusm #ed>.fcur,body.focusm #ed>.fcurp{opacity:1}body.focusm #ed>.fcurp>li:not(.fcur){opacity:.22}
+.fpill{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--bg-app);border:1px solid var(--border);border-radius:999px;box-shadow:var(--sh2);padding:6px 6px 6px 16px;font-size:13px;color:var(--text-2);z-index:6;overflow:hidden;white-space:nowrap}
+.fpill b{color:var(--text);font-size:15px}.fpill .fsep{width:1px;height:18px;background:var(--border)}.fpill .up{color:var(--danger);font-weight:700}.fpill i{position:absolute;left:0;bottom:0;height:3px}
+.fpill span{display:inline-flex;align-items:center;gap:5px}
+.slides{position:fixed;inset:0;z-index:200;display:none;cursor:pointer;user-select:none}.slides.on{display:block}
+.slides .sbox{position:absolute;inset:0 0 70px;display:grid;place-items:center;overflow:hidden}
+.slides .tx{width:860px;transform-origin:center center}
+.slides .snav{position:absolute;left:0;right:0;bottom:18px;display:flex;align-items:center;justify-content:center;gap:16px;font:600 14px Inter,sans-serif;opacity:.55}
+.slides .snav .shint{font-weight:500;font-size:12.5px}.slides .snav .ib{color:inherit}
+.slides .sprog{position:absolute;left:0;top:0;height:4px;background:var(--yellow);transition:width .25s}
+body.slidesm .tip{display:none}
+
+/* 2.5 – lišta se vždy vejde */
+.tb.cmp .tbtn:not(#tFont)>span:not(.dot){display:none}.tb.cmp .tbtn{padding:0 9px;gap:2px}
+.tb.cmp2{gap:4px;overflow-x:auto;scrollbar-width:thin}.tb.cmp2 .sep{display:none}.tb.cmp2 #tFont{max-width:118px}
 </style>
 <style id="docCss"></style>
 <style id="pageCss"></style>
@@ -239,7 +272,7 @@ body.nopanel #panelBtn{display:grid!important}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Text <span class="badge" id="verBadge">2.0</span></b>
+    <b>Modulo <span class="sl">/</span> Text <span class="badge" id="verBadge">2.5</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -323,6 +356,7 @@ body.nopanel #panelBtn{display:grid!important}
       <button class="ib" id="tFs" data-tip="Celá obrazovka · Ctrl+Shift+F" aria-label="Celá obrazovka"></button>
       <button class="ib tool it" id="tIt" data-tip="IT – celá obrazovka, černé pozadí a zelené písmo" aria-label="IT">IT</button>
       <button class="tbtn" id="tCode" data-tip="Úpravy kódu ve vybraném textu"></button>
+      <button class="tbtn" id="tMode" data-tip="Cvičení z češtiny, Článek, Soustředění, Promítání"></button>
       <span class="grow"></span>
       <button class="ib" id="bUndo" data-tip="Zpět · Ctrl+Z" aria-label="Zpět"></button>
       <button class="ib" id="bRedo" data-tip="Znovu · Ctrl+Y" aria-label="Znovu"></button>
@@ -335,7 +369,7 @@ body.nopanel #panelBtn{display:grid!important}
     </div>
   </section>
 </div>
-<footer class="ftr"><span><b>Text</b> · 2026 · verze 2.0 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span><b>Text</b> · 2026 · verze 2.5 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -348,7 +382,7 @@ body.nopanel #panelBtn{display:grid!important}
 {
 /* ================= ikony ================= */
 const FILE='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>';
-const IC={
+const IC={fileText:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',play:'<path d="M7 4v16l13-8Z"/>',spell:'<path d="m4 17 5-12 5 12M5.5 13h7M15 15l2 2 4-5"/>',sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 17v4M17 19h4"/>',
  type:'<path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2M12 4v16M9 20h6"/>',
  filePlus:FILE+'<path d="M9 15h6M12 18v-6"/>', fileDown:FILE+'<path d="M12 18v-6M9 15l3 3 3-3"/>', fileText:FILE+'<path d="M8 13h8M8 17h6"/>',
  folder:'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
@@ -397,7 +431,7 @@ const ALIGNS=[['left','alignL','Doleva','Ctrl+L','justifyLeft'],['center','align
 $('#tAlign').innerHTML=ALIGNS.map(a=>`<button class="tool" data-al="${a[0]}" data-tip="${a[2]} · ${a[3]}" aria-label="${a[2]}">${ic(a[1])}</button>`).join('');
 
 /* ================= stav ================= */
-const APP={id:'text',name:'Text',ver:'2.0'};
+const APP={id:'text',name:'Text',ver:'2.5'};
 const FONTS=['Inter','Roboto','Open Sans','Montserrat','Source Sans 3','Lato','Noto Sans','Nunito'];
 const STEPS=[6,7,8,9,10,11,12,14,16,18,20,24,28,32,36,48,60,72,96];
 const PALETTE=['#000000','#0C2143','#6B7587','#E5333B','#F28C28','#B07A00','#1D7A4D','#2B8FD6','#8E5BD0','#E86BA8'];
@@ -470,7 +504,7 @@ const maxOff=n=>n.nodeType===3?n.length:n.childNodes.length;
 function getSelPath(){const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode)||!ed.contains(s.focusNode))return null;const a=nodePath(s.anchorNode),f=nodePath(s.focusNode);return a&&f?{a,ao:s.anchorOffset,f,fo:s.focusOffset}:null;}
 function caretEnd(){const r=document.createRange();const last=ed.lastElementChild||ed;r.selectNodeContents(last.tagName==='UL'?last.lastElementChild||last:last);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);}
 function setSelPath(p){const s=getSelection();try{if(p){const a=fromPath(p.a),f=fromPath(p.f);if(a&&f){s.setBaseAndExtent(a,Math.min(p.ao,maxOff(a)),f,Math.min(p.fo,maxOff(f)));return;}}}catch(e){}caretEnd();}
-function cleanHTML(){const c=ed.cloneNode(true);c.querySelectorAll('[data-pg]').forEach(e=>{e.style.marginTop='';e.removeAttribute('data-pg');if(!e.getAttribute('style'))e.removeAttribute('style');});return c.innerHTML;}
+function cleanHTML(){const c=ed.cloneNode(true);c.querySelectorAll('.fcur,.fcurp').forEach(x=>{x.classList.remove('fcur','fcurp');if(!x.className)x.removeAttribute('class');});c.querySelectorAll('[data-pg]').forEach(e=>{e.style.marginTop='';e.removeAttribute('data-pg');if(!e.getAttribute('style'))e.removeAttribute('style');});return c.innerHTML;}
 function push(){clearTimeout(hT);hT=null;const st={h:cleanHTML(),s:getSelPath()};if(hist[hi]&&hist[hi].h===st.h){hist[hi].s=st.s||hist[hi].s;return;}hist.length=hi+1;hist.push(st);if(hist.length>300)hist.shift();hi=hist.length-1;renderUndo();}
 function schedPush(){clearTimeout(hT);hT=setTimeout(push,450);}
 function resetHist(){clearTimeout(hT);hT=null;hist=[{h:cleanHTML(),s:null}];hi=0;renderUndo();}
@@ -676,7 +710,7 @@ function fileBase(){const sl=(S.doc.name||'dokument').normalize('NFD').replace(/
 function outName(ext){const n=S.ex.name.trim();return(n?n.replace(/\.[a-z0-9]+$/i,''):fileBase())+'.'+ext;}
 const hasText=()=>!!ed.textContent.trim();
 function plainText(){return blocks().map(b=>(b.tagName==='LI'?'• ':'')+(b.innerText||'').replace(/\n$/,'')).join('\n');}
-const FONTLINKS=['Inter','Roboto','Open+Sans','Montserrat','Source+Sans+3','Lato','Noto+Sans','Nunito','JetBrains+Mono'].map(f=>`<link href="https://fonts.googleapis.com/css2?family=${f}:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">`).join('\n');
+const FONTLINKS=['Inter','Roboto','Open+Sans','Montserrat','Source+Sans+3','Lato','Noto+Sans','Nunito','JetBrains+Mono'].map(f=>`<link href="https://fonts.googleapis.com/css2?family=${f}:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">`).join('\n');
 function buildHTML(){const[W]=pageWH();return`<!DOCTYPE html>\n<html lang="cs">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${esc(S.doc.name)}</title>\n<meta name="generator" content="Modulo Text ${APP.ver} · Created by Martin Hejhal">\n${FONTLINKS}\n<style>${DOCCSS}body{margin:0;background:${S.doc.pageBg||'#fff'}}.tx{max-width:${W-2*MS()}px;margin:48px auto;padding:0 20px}</style>\n</head>\n<body>\n<div class="tx${S.doc.lineNums?' ln':''}">${cleanHTML()}</div>\n</body>\n</html>\n`;}
 /* --- DOCX --- */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
@@ -882,7 +916,7 @@ function shortcuts(){const C=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit
  const hp=`<table class="kt">${HELP.map(x=>`<tr><td style="width:30%;vertical-align:top;font-weight:600;color:var(--text)">${x[0]}</td><td style="text-align:left">${x[1]}</td></tr>`).join('')}</table>`;
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Funkce</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(C)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(A)}`,[{l:'Zavřít',pri:1}]);
  const d=document.querySelector('.dlg');if(d)d.style.width='min(640px,calc(100vw - 32px))';}
-function whatsNew(){dialog('Co je nového',`<p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li><li>Tlačítko IT v kartě Stránka se jmenuje Režim IT a vejde se vedle tlačítka Celá obrazovka.</li><li>Mind umí exportovat osnovu, kterou Text otevře jako dokument s odrážkami.</li></ul><p><b>1.6 · 3. 12. 2026</b></p><ul><li>Formáty A5 a A6. V tisku a PDF je jde rozložit na A4 – A5 dvě na list (A4 na šířku), A6 čtyři na list, buď strany za sebou, nebo kopie k rozstřižení.</li><li>Velikost písma má rozbalovací nabídku hodnot.</li><li>Karta Písmo vlevo je pryč – vše je v horní liště.</li><li>Nabídka Kód se otevře najetím myší, písmo pro kód a čísla řádků jsou u sebe.</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Výchozí velikost písma je 12, rychlá tlačítka 11 a 12 jsou pryč.</li><li>Tři nová písma: Lato, Noto Sans a Nunito.</li><li>Tlačítko Kód: písmo pro kód, obarvení Pythonu, čísla řádků, odstranění prázdných řádků a mezer na koncích řádků.</li><li>Nová karta Záhlaví a zápatí: výška zvlášť, čára v náhledu, číslování stran se zarovnáním, formátem a písmem.</li><li>Režim IT – celá obrazovka s černým pozadím a zeleným písmem.</li><li>Barva stránky v kartě Stránka, platí i pro celou obrazovku a export.</li><li>Karta Odstavec je pryč – zarovnání a odrážky jsou v horní liště. Ukázky a zkušební režim jsou pryč.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Text je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 1.0 beta · 27. 11. 2026</b></p><ul><li>Textový editor: pět bezpatkových fontů s češtinou, velikost s rychlými tlačítky 11 a 12, tučné, kurzíva a barva písma.</li><li>Zarovnání doleva, na střed, doprava a do bloku, odrážky s malou černou kuličkou.</li><li>Stránky A4 a A3 na výšku i na šířku, nebo psaní na čisté pozadí.</li><li>Celá obrazovka jen s textem a kurzorem.</li><li>Nabídka úprav na pravém tlačítku.</li><li>Export do PDF, Wordu (.docx), HTML a TXT, tisk, uložení do .json.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>2.5 · 7. 12. 2026</b></p><ul><li>Nabídka Režimy v liště.</li><li>Cvičení z češtiny – z libovolného textu vytvoří doplňovačku (i/y, ú/ů, mě/mně, ě/je, s/z/vz, čárky) a pod ni řešení se zvýrazněnými písmeny.</li><li>Článek pro web – šablona školního článku a průběžná kontrola délky, nadpisu, úvodu, dlouhých vět, odrážek a opakovaných slov. Export čistého HTML pro web.</li><li>Soustředění – ostrý je jen odstavec, který píšete, dole počítadlo nových slov, cíl a časovač.</li><li>Promítání – dokument se podle nadpisů rozdělí na snímky přes celou obrazovku.</li><li>Stabilita: aplikace se načte i bez přístupu na Google Fonts a lišta se vždy vejde.</li></ul><p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li><li>Tlačítko IT v kartě Stránka se jmenuje Režim IT a vejde se vedle tlačítka Celá obrazovka.</li><li>Mind umí exportovat osnovu, kterou Text otevře jako dokument s odrážkami.</li></ul><p><b>1.6 · 3. 12. 2026</b></p><ul><li>Formáty A5 a A6. V tisku a PDF je jde rozložit na A4 – A5 dvě na list (A4 na šířku), A6 čtyři na list, buď strany za sebou, nebo kopie k rozstřižení.</li><li>Velikost písma má rozbalovací nabídku hodnot.</li><li>Karta Písmo vlevo je pryč – vše je v horní liště.</li><li>Nabídka Kód se otevře najetím myší, písmo pro kód a čísla řádků jsou u sebe.</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Výchozí velikost písma je 12, rychlá tlačítka 11 a 12 jsou pryč.</li><li>Tři nová písma: Lato, Noto Sans a Nunito.</li><li>Tlačítko Kód: písmo pro kód, obarvení Pythonu, čísla řádků, odstranění prázdných řádků a mezer na koncích řádků.</li><li>Nová karta Záhlaví a zápatí: výška zvlášť, čára v náhledu, číslování stran se zarovnáním, formátem a písmem.</li><li>Režim IT – celá obrazovka s černým pozadím a zeleným písmem.</li><li>Barva stránky v kartě Stránka, platí i pro celou obrazovku a export.</li><li>Karta Odstavec je pryč – zarovnání a odrážky jsou v horní liště. Ukázky a zkušební režim jsou pryč.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Text je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 1.0 beta · 27. 11. 2026</b></p><ul><li>Textový editor: pět bezpatkových fontů s češtinou, velikost s rychlými tlačítky 11 a 12, tučné, kurzíva a barva písma.</li><li>Zarovnání doleva, na střed, doprava a do bloku, odrážky s malou černou kuličkou.</li><li>Stránky A4 a A3 na výšku i na šířku, nebo psaní na čisté pozadí.</li><li>Celá obrazovka jen s textem a kurzorem.</li><li>Nabídka úprav na pravém tlačítku.</li><li>Export do PDF, Wordu (.docx), HTML a TXT, tisk, uložení do .json.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 $('#logo').addEventListener('click',e=>{e.preventDefault();try{stash();}catch(x){}window.__mNav=1;location.href='../';});$('#verBadge').style.cursor='pointer';$('#verBadge').onclick=whatsNew;
 function ctxMenu(x,y){const s=getSelection(),has=s.rangeCount&&!s.isCollapsed&&ed.contains(s.anchorNode),c=S.cur;
  showMenu(null,[{l:'Vyjmout',ic:'cut',k:MOD+'+X',dis:!has,fn:()=>{focusEd();document.execCommand('cut');onEdit();}},{l:'Kopírovat',ic:'copy',k:MOD+'+C',dis:!has,fn:()=>{focusEd();document.execCommand('copy');}},{l:'Vložit',ic:'clip',k:MOD+'+V',fn:()=>pasteFromMenu(false)},{l:'Vložit jako prostý text',ic:'clip',k:MOD+'+Shift+V',fn:()=>pasteFromMenu(true)},'-',
@@ -992,6 +1026,132 @@ window.addEventListener('keydown',e=>{
  }
  if(!inEd&&!mod&&e.key==='?'){shortcuts();return;}
 });
+/* ================= 2.5 – společné ================= */
+const T25={art:false,focus:null,slides:null,hl:false};
+function replaceDoc(html,msg){if(hT)push();ed.innerHTML=html||'<p><br></p>';normalize();if(!ed.firstElementChild)ed.innerHTML='<p><br></p>';push();setDirty(true);layout();schedStash();updateUI();renderUndo();scroll.scrollTop=0;if(msg)toast(msg,{action:'Vrátit',fn:undo});artSched();}
+const wordsOf=t=>(String(t).match(/[\p{L}\p{N}]+(?:[-'’][\p{L}\p{N}]+)*/gu)||[]);
+const blkText=b=>b.textContent.replace(/ /g,' ').trim();
+function topWrap(list){const out=[];let ul=null;for(const b of list){if(b.tagName==='LI'){if(!ul){ul=document.createElement('ul');out.push(ul);}ul.appendChild(b.cloneNode(true));}else{ul=null;out.push(b.cloneNode(true));}}return out;}
+const P25=(t,pt,b,extra='')=>`<p${extra}><span style="font-size: ${pt}pt;">${b?'<b>':''}${esc(t)}${b?'</b>':''}</span></p>`;
+
+/* ================= 2.5 – Cvičení z češtiny ================= */
+const CSL='bcčdďfghjklmnňpqrřsštťvwxzž';
+const EXK=[['iyob','i/y po obojetných',/(?<=[bfmlpsvz])[iíyý]/giu,'_','Doplň i/y.'],['iy','i/y všude',new RegExp(`(?<=[${CSL}])[iíyý]`,'giu'),'_','Doplň i/y.'],
+ ['uu','ú/ů',/(?<=\p{L})[úů]/giu,'_','Doplň ú/ů.'],['me','mě/mně',/(?<=m)(?:ně|ě)/giu,'_','Doplň mě/mně.'],['bpv','bě/pě/vě/je',/(?<=[bpvf])(?:ě|je)/giu,'_','Doplň ě/je.'],
+ ['sz','s/z/vz',/(?<![\p{L}])(?:vz|s|z)(?=[bcčdďfghjklmnňprřštťvzž]\p{L})/giu,'_','Doplň s/z/vz.'],['ca','čárky',/(?<!\d),(?!\d)/g,'','Doplň čárky.']];
+let exSel={k:new Set(['iyob']),half:false};
+function exerciseDlg(){if(!hasText()){toast('Nejdřív napište nebo vložte text, ze kterého cvičení vznikne',{err:1});return;}
+ const r=selRange(),part=!!(r&&!r.collapsed&&ed.contains(r.commonAncestorContainer));
+ dialog('Cvičení z češtiny',`<div class="lbl" style="margin-top:0">Co se bude doplňovat</div><div class="chips wrap" id="exK">${EXK.map(k=>`<button class="chip${exSel.k.has(k[0])?' on':''}" data-k="${k[0]}">${k[1]}</button>`).join('')}</div>
+  <div class="lbl">Kolik mezer</div><div class="chips" id="exH" style="align-self:flex-start"><button class="chip${exSel.half?'':' on'}" data-h="0">Všechny</button><button class="chip${exSel.half?' on':''}" data-h="1">Zhruba polovina</button></div>
+  <div class="hint" style="margin-top:12px">${part?'Použije se vybraný text.':'Použije se celý dokument.'} Dokument se nahradí cvičením a pod něj se přidá řešení se zvýrazněnými písmeny. Původní text vrátíte Ctrl+Z.</div>`,
+  [{l:'Zrušit'},{l:'Vytvořit cvičení',pri:1,fn:()=>makeExercise(part)}]);
+ $('#exK').onclick=e=>{const c=e.target.closest('[data-k]');if(!c)return;exSel.k.has(c.dataset.k)?exSel.k.delete(c.dataset.k):exSel.k.add(c.dataset.k);c.classList.toggle('on');};
+ $('#exH').onclick=e=>{const c=e.target.closest('[data-h]');if(!c)return;exSel.half=c.dataset.h==='1';$$('#exH .chip').forEach(x=>x.classList.toggle('on',x===c));};}
+function makeExercise(part){const kinds=EXK.filter(k=>exSel.k.has(k[0]));if(!kinds.length){toast('Vyberte, co se bude doplňovat',{err:1});return;}
+ const src=part?selBlocks(false):blocks();const A=document.createElement('div'),B=document.createElement('div');topWrap(src).forEach(n=>{A.appendChild(n);B.appendChild(n.cloneNode(true));});
+ const tn=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),o=[];let n;while(n=w.nextNode())o.push(n);return o;};
+ const ta=tn(A),tb=tn(B);let gaps=0;
+ for(let i=0;i<ta.length;i++){const t=ta[i].nodeValue;let ms=[];for(const k of kinds){k[2].lastIndex=0;let m;while(m=k[2].exec(t)){ms.push({s:m.index,e:m.index+m[0].length,g:k[3]});if(!m[0].length)k[2].lastIndex++;}}
+  ms.sort((a,b)=>a.s-b.s);const keep=[];let end=-1;for(const m of ms){if(m.s<end)continue;if(exSel.half&&Math.random()<.5){end=m.e;continue;}keep.push(m);end=m.e;}
+  if(!keep.length)continue;gaps+=keep.length;let ex='',pos=0;const fa=document.createDocumentFragment();
+  for(const m of keep){ex+=t.slice(pos,m.s)+m.g;fa.append(t.slice(pos,m.s));const bb=document.createElement('b'),sp=document.createElement('span');sp.style.color='#E5333B';sp.textContent=t.slice(m.s,m.e)===','?',':t.slice(m.s,m.e);bb.appendChild(sp);fa.append(bb);pos=m.e;}
+  ex+=t.slice(pos);fa.append(t.slice(pos));ta[i].nodeValue=ex;tb[i].replaceWith(fa);}
+ if(!gaps){toast('V textu není nic, co by šlo doplňovat – zkuste jiný jev',{err:1});return;}
+ const title=kinds.length===1?kinds[0][4]:kinds.some(k=>k[0]==='ca')?'Doplň chybějící písmena a čárky.':'Doplň chybějící písmena.';
+ replaceDoc(P25('Cvičení z češtiny',16,true)+`<p><span style="font-size: 12pt;"><i>${esc(title)}</i></span></p>`+A.innerHTML+'<p><br></p>'+P25('Řešení',14,true)+B.innerHTML,`Cvičení hotové: ${gaps} ${plural(gaps,'mezera','mezery','mezer')} + řešení`);}
+
+/* ================= 2.5 – Režim Článek ================= */
+const STOP=new Set('také který která které kteří jejich jeho její jsou jsme jste byla bylo byli byly bude budou když jako nebo protože proto podle před mezi ještě však tedy toho tomu této tento tato toto tyto tím jsem jsi mají měli měla mělo velmi více také aby pouze jenom všechny všichni všech celý celá celé které kde kdy jaké jaký přes pouze tam tak tady zase stále svůj svoje svých naše naši náš nás vás nám vám mít být'.split(' '));
+const ART_T={s:[150,300,'krátký'],m:[300,600,'střední'],l:[600,1000,'dlouhý']};let artLen='m',artT=0,artWord=null;
+function artSched(){if(!T25.art)return;clearTimeout(artT);artT=setTimeout(artRender,350);}
+function artData(){const bs=blocks().filter(b=>!isCode(b)),ne=bs.filter(b=>blkText(b));const all=ne.map(blkText).join('\n');const words=wordsOf(all);
+ const title=ne[0]?blkText(ne[0]):'',perex=ne[1]?blkText(ne[1]):'',body=ne.slice(1);
+ const sents=all.replace(/\n/g,'. ').split(/(?<=[.!?…])\s+/).map(s=>wordsOf(s).length).filter(n=>n>0);const longS=sents.filter(n=>n>28).length,avg=sents.length?Math.round(words.length/sents.length):0;
+ const longP=body.filter(b=>wordsOf(blkText(b)).length>120).length,lists=ed.querySelectorAll('li').length,excl=(all.match(/!/g)||[]).length;
+ const freq=new Map();for(const w of wordsOf(ne.slice(1).map(blkText).join(' '))){const lw=w.toLowerCase();if(lw.length<4||STOP.has(lw)||/^\d+$/.test(lw))continue;const st=lw.slice(0,Math.min(lw.length,lw.length>6?5:lw.length));const f=freq.get(st)||{n:0,forms:new Map()};f.n++;f.forms.set(w,(f.forms.get(w)||0)+1);freq.set(st,f);}
+ const rep=[...freq.entries()].filter(([,f])=>f.n>=3).sort((a,b)=>b[1].n-a[1].n).slice(0,12).map(([st,f])=>({st,n:f.n,w:[...f.forms.entries()].sort((a,b)=>b[1]-a[1])[0][0]}));
+ return{n:words.length,title,perex,tw:wordsOf(title).length,avg,longS,longP,lists,excl,rep,paras:body.length};}
+function artRender(){const p=$('#artp');if(!T25.art||!p)return;const d=artData(),T=ART_T[artLen];
+ const row=(ok,t,s)=>`<div class="arow"><span class="adot ${ok===true?'ok':ok===false?'bad':'mid'}"></span><div><b>${t}</b>${s?`<small>${s}</small>`:''}</div></div>`;
+ const okLen=d.n>=T[0]&&d.n<=T[1];
+ let h=`<div class="ahd"><b>Článek pro web</b><button class="ib" id="artX" aria-label="Zavřít">${ic('x')}</button></div>
+ <div class="chips" id="artLen" style="align-self:flex-start;margin-bottom:10px">${Object.entries(ART_T).map(([k,v])=>`<button class="chip${k===artLen?' on':''}" data-l="${k}" data-tip="${v[0]}–${v[1]} slov">${v[2][0].toUpperCase()+v[2].slice(1)}</button>`).join('')}</div>
+ <div class="abig"><span>${d.n}</span> ${plural(d.n,'slovo','slova','slov')}<small>cíl ${T[0]}–${T[1]} · čtení asi ${Math.max(1,Math.round(d.n/200))} min</small><i style="width:${Math.min(100,d.n/T[1]*100)}%;background:${okLen?'var(--ok)':d.n>T[1]?'var(--danger)':'var(--yellow)'}"></i></div>`;
+ h+=row(d.title?(d.title.length<=70&&d.tw<=10):null,'Nadpis',d.title?`${d.title.length} znaků${d.title.length>70?' – zkraťte pod 70':d.tw>10?' – zkuste méně slov':' – v pořádku'}`:'první řádek bude nadpis');
+ h+=row(d.perex?(d.perex.length>=100&&d.perex.length<=350):null,'Úvod',d.perex?`${d.perex.length} znaků${d.perex.length<100?' – rozepište, co, kdy a kde':d.perex.length>350?' – zkraťte na 1–2 věty':' – v pořádku'}`:'druhý odstavec – co, kdy a kde');
+ h+=row(d.longS===0,'Věty',`průměr ${d.avg} slov${d.longS?` · ${d.longS} ${plural(d.longS,'dlouhá věta','dlouhé věty','dlouhých vět')} nad 28 slov`:''}`);
+ h+=row(d.longP===0,'Odstavce',`${d.paras}${d.longP?` · ${d.longP} příliš ${plural(d.longP,'dlouhý','dlouhé','dlouhých')} – rozdělte`:''}`);
+ h+=row(d.lists===0,'Souvislý text',d.lists?`${d.lists} ${plural(d.lists,'odrážka','odrážky','odrážek')} – článek pište v odstavcích`:'bez odrážek');
+ if(d.excl>2)h+=row(false,'Vykřičníky',`${d.excl} – stačí jeden nebo žádný`);
+ h+=`<div class="lbl">Opakovaná slova</div>`+(d.rep.length?`<div class="chips wrap" id="artRep">${d.rep.map(r=>`<button class="chip${artWord===r.st?' on':''}" data-st="${esc(r.st)}" data-tip="Zvýraznit v textu">${esc(r.w)} · ${r.n}×</button>`).join('')}</div>`:'<div class="hint">Žádné slovo se neopakuje víc než dvakrát.</div>');
+ h+=`<div class="acts"><button class="btn" id="artTpl">${ic('fileText')}<span>Šablona článku</span></button><button class="btn pri" id="artHtml">${ic('download')}<span>HTML pro web</span></button><button class="btn" id="artCopy">${ic('copy')}<span>Kopírovat HTML</span></button></div>`;
+ p.innerHTML=h;artHL();}
+function artHL(){if(!window.CSS||!CSS.highlights||typeof Highlight==='undefined')return;CSS.highlights.delete('artw');if(!artWord||!T25.art)return;const rs=[];const w=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const re=/[\p{L}\p{N}]+/gu;let m;while(m=re.exec(n.nodeValue)){if(m[0].toLowerCase().startsWith(artWord)&&(artWord.length>=5||m[0].length===artWord.length)){const r=new Range();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);rs.push(r);}}}
+ if(rs.length)CSS.highlights.set('artw',new Highlight(...rs));}
+function artToggle(on){T25.art=on===undefined?!T25.art:on;let p=$('#artp');if(T25.art){if(!p){p=document.createElement('div');p.id='artp';p.className='artp';$('#area').appendChild(p);
+  p.onclick=e=>{const t=e.target;if(t.closest('#artX')){artToggle(false);return;}const l=t.closest('[data-l]');if(l){artLen=l.dataset.l;artRender();return;}const s=t.closest('[data-st]');if(s){artWord=artWord===s.dataset.st?null:s.dataset.st;artRender();return;}
+   if(t.closest('#artTpl'))artTemplate();else if(t.closest('#artHtml'))artExport();else if(t.closest('#artCopy'))artCopy();};}
+  artRender();if(!hasText())artTemplate();}else{if(p)p.remove();artWord=null;if(window.CSS&&CSS.highlights)CSS.highlights.delete('artw');}}
+function artTemplate(){const tpl=P25('Krátký a zajímavý nadpis',20,true)+P25('Úvod: jednou až dvěma větami napište, co se stalo, kdy a kde. Může začít otázkou, která čtenáře vtáhne.',12,true)+'<p>Hlavní text: popište, co se dělo, kdo se zapojil a co žáci zažili nebo se naučili. Pište souvisle, konkrétně a bez výčtů.</p><p>Zajímavost nebo krátká citace žáka či učitele.</p><p>Závěr: v čem měla akce smysl a co bude dál.</p>'+`<p><span style="font-size: 10pt;"><i>Text: jméno · Foto: jméno · ${new Date().toLocaleDateString('cs-CZ')}</i></span></p>`;
+ if(!hasText()){replaceDoc(tpl);return;}dialog('Šablona článku','Dokument už obsahuje text. Šablona ho nahradí – vrátit ho půjde Ctrl+Z.',[{l:'Zrušit'},{l:'Nahradit šablonou',pri:1,fn:()=>replaceDoc(tpl,'Vložena šablona článku')}]);}
+function inlineClean(el){let s='';for(const c of el.childNodes){if(c.nodeType===3)s+=esc(c.nodeValue.replace(/ /g,' '));else if(c.nodeName==='BR')s+='<br>';else{const inner=inlineClean(c);s+=/^(B|STRONG)$/.test(c.nodeName)?`<strong>${inner}</strong>`:/^(I|EM)$/.test(c.nodeName)?`<em>${inner}</em>`:inner;}}return s;}
+function artFragment(){const ne=[...ed.children].filter(b=>blkText(b));let h='',i=0;for(const b of ne){if(b.tagName==='UL'){h+='<ul>'+[...b.children].map(li=>`<li>${inlineClean(li)}</li>`).join('')+'</ul>\n';continue;}const t=inlineClean(b).trim();
+  if(i===0)h+=`<h1>${esc(blkText(b))}</h1>\n`;else if(i===1)h+=`<p class="perex"><strong>${t.replace(/<\/?strong>/g,'')}</strong></p>\n`;else h+=`<p>${t}</p>\n`;i++;}return h;}
+async function artExport(){if(!hasText()){toast('Článek je prázdný',{err:1});return;}const f=artFragment();const page=`<!DOCTYPE html>\n<html lang="cs">\n<head>\n<meta charset="utf-8">\n<title>${esc(S.doc.name)}</title>\n<style>body{font-family:Inter,Arial,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#0C2143}h1{font-size:2em;line-height:1.2}.perex{font-size:1.1em}</style>\n</head>\n<body>\n<article>\n${f}</article>\n</body>\n</html>\n`;
+ await saveFile(`CLANEK_${slugT(S.doc.name)}_${todayT()}.html`,new Blob([page],{type:'text/html'}));}
+async function artCopy(){if(!hasText())return;try{await navigator.clipboard.writeText(artFragment());toast('HTML článku je ve schránce – vložte ho do editoru webu');}catch(e){toast('Kopírování se nepovedlo',{err:1});}}
+const slugT=s=>(s||'clanek').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().replace(/\s+/g,'-').replace(/[^A-Za-z0-9-]/g,'')||'clanek';
+const todayT=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;};
+
+/* ================= 2.5 – Soustředění ================= */
+function focusDlg(){if(T25.focus){focusEnd();return;}let g=500,m=25;
+ dialog('Režim Soustředění',`<div class="hint" style="margin-top:0">Ostrý bude jen odstavec, který právě píšete. Panel se schová, dole běží počítadlo slov a čas.</div><div class="lbl">Cíl – nově napsaná slova</div><div class="chips" id="fG" style="align-self:flex-start">${[0,200,500,1000].map(v=>`<button class="chip${v===g?' on':''}" data-v="${v}">${v||'Bez cíle'}</button>`).join('')}</div>
+  <div class="lbl">Časovač</div><div class="chips" id="fM" style="align-self:flex-start">${[0,15,25,45].map(v=>`<button class="chip${v===m?' on':''}" data-v="${v}">${v?v+' min':'Bez času'}</button>`).join('')}</div>`,[{l:'Zrušit'},{l:'Začít psát',pri:1,fn:()=>focusStart(g,m)}]);
+ $('#fG').onclick=e=>{const c=e.target.closest('[data-v]');if(!c)return;g=+c.dataset.v;$$('#fG .chip').forEach(x=>x.classList.toggle('on',x===c));};
+ $('#fM').onclick=e=>{const c=e.target.closest('[data-v]');if(!c)return;m=+c.dataset.v;$$('#fM .chip').forEach(x=>x.classList.toggle('on',x===c));};}
+function focusStart(goal,min){const base=wordsOf(plainText()).length;T25.focus={goal,end:min?Date.now()+min*60000:0,min,base,start:Date.now(),done:false,timeUp:false,iv:0};document.body.classList.add('focusm');
+ let pill=$('#fpill');if(!pill){pill=document.createElement('div');pill.id='fpill';pill.className='fpill';$('#area').appendChild(pill);pill.onclick=e=>{if(e.target.closest('[data-fx]'))focusEnd();};}
+ T25.focus.iv=setInterval(focusTick,1000);focusMark();focusTick();requestAnimationFrame(()=>{if(S.fit)fitZoom();layout();focusEd();caretIntoView();});}
+function focusTick(){const F=T25.focus;if(!F)return;const n=Math.max(0,wordsOf(plainText()).length-F.base);let t='';
+ if(F.end){const left=Math.max(0,Math.round((F.end-Date.now())/1000));t=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;if(!left&&!F.timeUp){F.timeUp=true;toast(`Čas vypršel – napsáno ${n} ${plural(n,'slovo','slova','slov')}`);}}
+ else{const s=Math.round((Date.now()-F.start)/1000);t=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+ if(F.goal&&n>=F.goal&&!F.done){F.done=true;toast(`Cíl splněn – ${n} slov`);}
+ const pct=F.goal?Math.min(100,n/F.goal*100):0;
+ $('#fpill').innerHTML=`<span><b>${n}</b>${F.goal?` / ${F.goal}`:''} ${plural(F.goal||n,'slovo','slova','slov')}</span><span class="fsep"></span><span class="${F.timeUp?'up':''}">${ic('clock','s')} ${t}</span><button class="ib" data-fx="1" aria-label="Ukončit soustředění" data-tip="Ukončit · Esc">${ic('x','s')}</button>${F.goal?`<i style="width:${pct}%;background:${F.done?'var(--ok)':'var(--yellow)'}"></i>`:''}`;}
+function focusMark(){if(!T25.focus)return;ed.querySelectorAll('.fcur,.fcurp').forEach(e=>{e.classList.remove('fcur','fcurp');if(!e.className)e.removeAttribute('class');});
+ const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return;const el=s.anchorNode.nodeType===3?s.anchorNode.parentElement:s.anchorNode;const b=el&&el.closest('li,#ed>*');if(!b||b===ed)return;b.classList.add('fcur');if(b.tagName==='LI'&&b.parentElement)b.parentElement.classList.add('fcurp');}
+function focusEnd(){const F=T25.focus;if(!F)return;clearInterval(F.iv);const n=Math.max(0,wordsOf(plainText()).length-F.base),min=Math.max(1,Math.round((Date.now()-F.start)/60000));T25.focus=null;document.body.classList.remove('focusm');
+ ed.querySelectorAll('.fcur,.fcurp').forEach(e=>{e.classList.remove('fcur','fcurp');if(!e.className)e.removeAttribute('class');});const p=$('#fpill');if(p)p.remove();requestAnimationFrame(()=>{if(S.fit)fitZoom();layout();});toast(`Soustředění: ${n} ${plural(n,'nové slovo','nová slova','nových slov')} za ${min} min`);}
+document.addEventListener('selectionchange',()=>{if(T25.focus)focusMark();});
+
+/* ================= 2.5 – Promítání ================= */
+function isHead(b){if(b.tagName!=='P'||isCode(b))return false;const t=blkText(b);if(!t||t.length>90)return false;let px=0,bold=true,any=false;const w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(!n.nodeValue.trim())continue;any=true;const cs=getComputedStyle(n.parentElement);px=Math.max(px,parseFloat(cs.fontSize));if((+cs.fontWeight||400)<600)bold=false;}
+ return any&&(px>=19||bold);}
+function buildSlides(){const bs=blocks().filter(b=>blkText(b)||b.querySelector('img'));if(!bs.length)return[];const heads=bs.filter(isHead);let groups=[];
+ if(heads.length){let cur=[];for(const b of bs){if(isHead(b)&&cur.length){groups.push(cur);cur=[];}cur.push(b);}if(cur.length)groups.push(cur);}
+ else{let cur=[];for(const b of blocks()){if(!blkText(b)&&!b.querySelector('img')){if(cur.length){groups.push(cur);cur=[];}continue;}cur.push(b);}if(cur.length)groups.push(cur);if(groups.length<2){groups=[];for(let i=0;i<bs.length;i+=4)groups.push(bs.slice(i,i+4));}}
+ return groups.map(g=>{const d=document.createElement('div');topWrap(g).forEach(n=>d.appendChild(n));d.querySelectorAll('.fcur,.fcurp').forEach(e=>e.classList.remove('fcur','fcurp'));return d.innerHTML;});}
+function slidesStart(){if(hT)push();const sl=buildSlides();if(!sl.length){toast('Dokument je prázdný',{err:1});return;}if(T25.focus)focusEnd();
+ let o=$('#slides');if(!o){o=document.createElement('div');o.id='slides';o.className='slides';document.body.appendChild(o);o.addEventListener('click',e=>{if(e.target.closest('[data-sx]')){slidesEnd();return;}slideGo(e.clientX<innerWidth*.25?-1:1);});}
+ T25.slides={list:sl,i:0};o.style.background=S.doc.pageBg||'#fff';o.style.color=lightness(S.doc.pageBg||'#fff')<.5?'#fff':'#000';o.classList.add('on');document.body.classList.add('slidesm');
+ try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(e){}setTimeout(slideShow,80);}
+function slideShow(){const T=T25.slides,o=$('#slides');if(!T||!o)return;o.innerHTML=`<div class="sbox"><div class="tx${S.doc.lineNums?' ln':''}" id="sTx">${T.list[T.i]}</div></div><div class="snav"><span>${T.i+1} / ${T.list.length}</span><span class="shint">klik, mezerník nebo → = další · ← = zpět · Esc = konec</span><button class="ib" data-sx="1" aria-label="Ukončit promítání">${ic('x','s')}</button></div><i class="sprog" style="width:${(T.i+1)/T.list.length*100}%"></i>`;
+ const tx=$('#sTx');if(lightness(S.doc.pageBg||'#fff')<.5)tx.style.color='#fff';tx.style.transform='none';const W=tx.offsetWidth,H=tx.offsetHeight,k=Math.min(innerWidth*.86/W,(innerHeight-90)*.86/Math.max(H,1),2.6);tx.style.transform=`scale(${Math.max(.4,k)})`;}
+function slideGo(d){const T=T25.slides;if(!T)return;const n=T.i+d;if(n<0)return;if(n>=T.list.length){slidesEnd();return;}T.i=n;slideShow();}
+function slidesEnd(){if(!T25.slides)return;T25.slides=null;const o=$('#slides');if(o){o.classList.remove('on');o.innerHTML='';}document.body.classList.remove('slidesm');if(document.fullscreenElement&&!S.fs)document.exitFullscreen().catch(()=>{});focusEd();}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&T25.slides)slidesEnd();else if(T25.slides)setTimeout(slideShow,60);});
+window.addEventListener('resize',()=>{if(T25.slides)slideShow();});
+window.addEventListener('keydown',e=>{if(T25.slides){e.preventDefault();e.stopImmediatePropagation();if(e.key==='Escape')slidesEnd();else if([' ','ArrowRight','ArrowDown','PageDown','Enter'].includes(e.key))slideGo(1);else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key))slideGo(-1);return;}
+ if(T25.focus&&e.key==='Escape'&&!$('#dlgw').classList.contains('on')&&!menuFor){e.preventDefault();e.stopImmediatePropagation();focusEnd();}},true);
+
+/* ================= 2.5 – nabídka Režimy ================= */
+function modeMenu(a){showMenu(a,[{h:'Režimy psaní'},{l:'Cvičení z češtiny…',ic:'spell',fn:exerciseDlg},{l:'Článek pro web',ck:T25.art,fn:()=>artToggle()},{l:'Soustředění…',ck:!!T25.focus,fn:focusDlg},{l:'Promítání',ic:'play',fn:slidesStart}]);}
+$('#tMode').innerHTML=ic('sparkle')+'<span>Režimy</span>'+ic('chev','s');$('#tMode').onclick=e=>modeMenu(e.currentTarget);
+ed.addEventListener('input',()=>{artSched();if(T25.focus){focusMark();}});
+
 window.addEventListener('resize',()=>{if(S.fit)fitZoom();layout();});
 
 /* ================= start ================= */
@@ -1001,6 +1161,14 @@ try{const st=JSON.parse(sessionStorage.getItem('sesta:text')||'null');if(st&&typ
 normalize();resetHist();cardsDefault();fitZoom();renderAll();updateUI();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>layout());
 requestAnimationFrame(()=>{if(S.fit)fitZoom();layout();ed.focus({preventScroll:true});caretEnd();});
+/* 2.5 – pojistky stability */
+if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]||0:+r||0,Math.abs(w)/2,Math.abs(h)/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};
+{let eT=0;const onErr=()=>{const n=Date.now();if(n-eT<6000)return;eT=n;try{if(typeof drag!=='undefined')drag=null;}catch(_){}try{stash();}catch(_){}try{toast('Něco se nepovedlo – zkuste akci znovu. Rozpracovaná práce zůstává uložená v prohlížeči.',{err:1});}catch(_){}};
+ window.addEventListener('error',e=>{if(!e.error||(e.filename&&e.filename.split('#')[0]!==location.href.split('#')[0]))return;console.error(e.error);onErr();});
+ window.addEventListener('unhandledrejection',e=>{console.error(e.reason);onErr();});}
+
+/* 2.5 – lišta se vždy vejde */
+{const tb=document.querySelector('.work .tb');if(tb){const fit=()=>{tb.classList.remove('cmp','cmp2');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp2');};try{new ResizeObserver(fit).observe(tb);}catch(_){addEventListener('resize',fit);}document.addEventListener('click',()=>requestAnimationFrame(fit));setTimeout(fit,300);}}
 }
 </script>
 </body>

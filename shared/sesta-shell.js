@@ -21,6 +21,7 @@ const P = {
   brush:'<path d="m9.1 11.3 8.8-8.8a2.1 2.1 0 1 1 3 3l-8.8 8.8"/><path d="M7.1 14.9c-1.7 0-3 1.4-3 3.1 0 1.3-2.5 1.5-2 2 1.1 1.1 2.5 2 4 2 2.2 0 4-1.8 4-4 0-1.7-1.3-3.1-3-3.1Z"/>',
   table:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
   mind:'<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="m6 6.5 3.8 3.4M18 6.5l-3.8 3.4M6 17.5l3.8-3.4M18 17.5l-3.8-3.4"/>',
+  knight:'<path d="M6 21h12"/><path d="M7.5 18h9"/><path d="M8.5 18c0-3 1.4-4.6 3-6.2l-3.6.5L6 10.6l4-5.7L12 3l.9 2c3 1.1 4.6 4.1 4.6 8.2V18"/><path d="M10.8 7.6h.01" stroke-width="2.4"/>',
   book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/>',
   modulo:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><circle cx="17.25" cy="17.25" r="3.75"/>',
   new:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15h6"/>',
