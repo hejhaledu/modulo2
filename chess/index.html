@@ -344,51 +344,49 @@ select.bsel{height:40px;width:64px;border:1px solid var(--yellow);border-radius:
 }
 .printhead{display:none}
 
-/* ================= projekce ================= */
+/* ================= projekce (3.1: vše na jednu obrazovku) ================= */
 body.pr{background:#0B2A53;color:#fff;overflow:hidden}
 .prw{position:fixed;inset:0;display:flex;flex-direction:column;background:#0B2A53;color:#fff;font-family:Inter,system-ui,sans-serif}
-.prw .ys{height:1.1vh;background:#FECE1A;flex:none}
-.prh{display:flex;align-items:center;gap:2vw;padding:2.2vh 3vw 1.6vh;flex:none}
-.prh img{height:7vh;width:auto;background:#fff;border-radius:1.2vh;padding:.6vh}
+.prw .ys{height:.9vh;background:#FECE1A;flex:none}
+.prh{display:flex;align-items:center;gap:1.6vw;padding:1.6vh 2.4vw 1.2vh;flex:none}
+.prh img{height:7.2vh;width:auto;flex:none}
 .prh .tt1{flex:1;min-width:0}
-.prh .tt1 b{display:block;font-size:4vh;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prh .tt1 span{display:block;font-size:2.3vh;color:#C9D6EA;font-weight:500}
-.prh .rnd{background:#FECE1A;color:#0C2143;border-radius:2vh;padding:1.2vh 2.4vw;font-size:3.6vh;font-weight:800;white-space:nowrap}
-.prb{flex:1;min-height:0;padding:1vh 3vw 2vh;display:flex;flex-direction:column}
-.prb h1{margin:0 0 1.6vh;font-size:4.4vh;font-weight:800;color:#FECE1A}
-.pcols{flex:1;display:grid;gap:1.2vh 2.4vw;align-content:start}
-.prr{display:grid;grid-template-columns:7.5vh 1fr 3vh 1fr;align-items:center;gap:1.4vw;background:rgba(255,255,255,.07);border-radius:1.4vh;padding:0 1.4vw;height:var(--rh)}
-.prr .bn{width:6vh;height:6vh;max-height:calc(var(--rh) - 1vh);aspect-ratio:1;border-radius:1.2vh;background:#FECE1A;color:#0C2143;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.42)}
-.prr .p{display:flex;align-items:center;gap:1vw;min-width:0}
-.prr .p i{width:calc(var(--rh)*.34);height:calc(var(--rh)*.34);border-radius:50%;border:.35vh solid #fff;flex:none}
-.prr .p i.b{background:#0C2143;box-shadow:0 0 0 .3vh #C9D6EA}
+.prh .tt1 b{display:block;font-size:3.6vh;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.prh .tt1 span{display:block;font-size:2.1vh;color:#C9D6EA;font-weight:500}
+.prh .rnd{background:#FECE1A;color:#0C2143;border-radius:1.6vh;padding:1vh 2vw;font-size:3.2vh;font-weight:800;white-space:nowrap}
+.prb{flex:1;min-height:0;padding:.6vh 2.4vw 1vh;display:flex;flex-direction:column}
+.pcols{flex:1;min-height:0;display:grid;align-content:start;grid-auto-flow:column}
+.prr{display:grid;grid-template-columns:calc(var(--rh)*1.05) minmax(0,1fr) calc(var(--rh)*.5) minmax(0,1fr);align-items:center;column-gap:calc(var(--rh)*.25);background:rgba(255,255,255,.07);border-radius:calc(var(--rh)*.2);padding:0 calc(var(--rh)*.3) 0 calc(var(--rh)*.12);height:var(--rh);min-width:0}
+.prr .bn{height:calc(var(--rh)*.8);aspect-ratio:1;border-radius:calc(var(--rh)*.16);background:#FECE1A;color:#0C2143;display:grid;place-items:center;font-weight:800;font-size:calc(var(--rh)*.42)}
+.prr .p{display:flex;align-items:baseline;gap:calc(var(--rh)*.18);min-width:0;white-space:nowrap}
+.prr .p i{width:calc(var(--rh)*.3);height:calc(var(--rh)*.3);border-radius:50%;border:max(2px,calc(var(--rh)*.045)) solid #fff;flex:none;align-self:center}
+.prr .p i.b{background:#0C2143;box-shadow:0 0 0 max(1px,calc(var(--rh)*.03)) #C9D6EA}
 .prr .p i.w{background:#fff}
-.prr .p b{font-size:calc(var(--rh)*.4);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prr .p small{font-size:calc(var(--rh)*.27);color:#C9D6EA;font-weight:500;white-space:nowrap}
-.prr .vs{text-align:center;color:#8FA6C8;font-weight:700;font-size:calc(var(--rh)*.3)}
-.prr.st{grid-template-columns:9vh 1fr auto auto}
-.prr.st .pl2{font-size:calc(var(--rh)*.42);font-weight:800;color:#FECE1A}
-.prr.st .pts{font-size:calc(var(--rh)*.46);font-weight:800;min-width:7vh;text-align:right}
-.prr.st .bh{font-size:calc(var(--rh)*.26);color:#C9D6EA;min-width:12vh;text-align:right}
-.prr.top{background:rgba(254,206,26,.16)}
-.pbye{margin-top:1.6vh;font-size:3vh;color:#C9D6EA}.pbye b{color:#fff}
-.pfoot{display:flex;justify-content:space-between;align-items:center;font-size:2vh;color:#8FA6C8;padding:0 3vw 1.6vh;flex:none}
+.prr .p b{font-size:calc(var(--rh)*.44);font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.prr .p small{font-size:calc(var(--rh)*.28);color:#C9D6EA;font-weight:500;flex:none}
+.prr .vs{text-align:center;color:#8FA6C8;font-weight:700;font-size:calc(var(--rh)*.34)}
+.prr.st{grid-template-columns:calc(var(--rh)*1.5) minmax(0,1fr) auto calc(var(--rh)*1.25)}
+.prr.st .pl2{font-size:calc(var(--rh)*.42);font-weight:800;color:#FECE1A;white-space:nowrap}
+.prr.st .pts{font-size:calc(var(--rh)*.48);font-weight:800;text-align:right}
+.prr.st .bh{font-size:calc(var(--rh)*.27);color:#C9D6EA;text-align:right;white-space:nowrap}
+.prr.top{background:rgba(254,206,26,.17)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:2vw;font-size:2vh;color:#8FA6C8;padding:0 2.4vw 1.2vh;flex:none;min-height:3vh}
+.pfoot b{color:#fff}
 .pdots{display:flex;gap:.8vh}.pdots i{width:1.2vh;height:1.2vh;border-radius:50%;background:#3A5A88}.pdots i.on{background:#FECE1A}
-.pod{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2vw;padding-bottom:2vh}
-.pod .st{display:flex;flex-direction:column;align-items:center;width:26vw}
+.pod{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2vw;padding-bottom:1vh}
+.pod .st{display:flex;flex-direction:column;align-items:center;width:27vw}
 .pod .nms{text-align:center;margin-bottom:2vh}
-.pod .nms div{font-size:3.6vh;font-weight:800;line-height:1.2}
+.pod .nms div{font-size:4.2vh;font-weight:800;line-height:1.2}
 .pod .nms small{display:block;font-size:2.2vh;color:#C9D6EA;font-weight:500;margin-bottom:.8vh}
 .pod .blk{width:100%;border-radius:2vh 2vh 0 0;background:#FECE1A;color:#0C2143;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:2.5vh;font-weight:800}
 .pod .blk b{font-size:9vh;line-height:1}
 .pod .blk span{font-size:2.6vh;margin-top:1vh}
-.pod .p1 .blk{height:34vh}.pod .p2 .blk{height:24vh;background:#E8EDF5}.pod .p3 .blk{height:17vh;background:#F2B98A}
+.pod .p1 .blk{height:36vh}.pod .p2 .blk{height:26vh;background:#E8EDF5}.pod .p3 .blk{height:18vh;background:#F2B98A}
 .ptitle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3vh}
-.ptitle .kn{width:18vh;height:18vh;border-radius:4vh;background:#FECE1A;color:#0C2143;display:grid;place-items:center}
-.ptitle .kn svg{width:11vh;height:11vh;stroke-width:1.6}
+.ptitle img{height:26vh;width:auto}
 .ptitle h1{font-size:8vh;margin:0;font-weight:800;color:#fff;letter-spacing:-.02em}
 .ptitle p{margin:0;font-size:3.4vh;color:#C9D6EA}
-.phint{position:fixed;right:2vw;bottom:2vh;background:rgba(0,0,0,.35);color:#fff;font-size:14px;padding:6px 12px;border-radius:999px;transition:opacity .6s}
+.phint{position:fixed;right:2vw;bottom:2vh;background:rgba(0,0,0,.45);color:#fff;font-size:14px;padding:6px 12px;border-radius:999px;transition:opacity .6s;pointer-events:none}
 </style>
 <style id="pageCss"></style>
 </head>
@@ -397,7 +395,7 @@ body.pr{background:#0B2A53;color:#fff;overflow:hidden}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> SestaChess <span class="badge" id="verBadge">1.0</span></b>
+    <b>Modulo <span class="sl">/</span> SestaChess <span class="badge" id="verBadge">1.1</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -410,6 +408,7 @@ body.pr{background:#0B2A53;color:#fff;overflow:hidden}
     <span class="sep"></span>
     <button class="ib" id="bSet" data-tip="Nápověda a pravidla" aria-label="Nápověda"></button>
     <button class="ib hide-m" id="bTheme" data-tip="Noční režim" aria-label="Noční režim"></button>
+    <button class="ib" id="bFs" data-tip="Celá obrazovka · F" aria-label="Celá obrazovka"></button>
   </div>
 </header>
 <div class="warnbar" id="warnbar"></div>
@@ -442,10 +441,10 @@ body.pr{background:#0B2A53;color:#fff;overflow:hidden}
     <section class="card" data-card="3">
       <button class="ch"><span class="num">3</span><h3>Přidat hráče</h3><span class="sum" id="sum3"></span><span class="chev" data-ic="chevR"></span></button>
       <div class="cb">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><div class="lbl" style="margin-bottom:8px">Jméno</div><input class="fld" id="pFirst" maxlength="40" autocomplete="off"></div><div><div class="lbl" style="margin-bottom:8px">Příjmení</div><input class="fld" id="pLast" maxlength="40" autocomplete="off"></div></div>
-        <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:end"><div><div class="lbl" style="margin-bottom:8px">Třída</div><input class="fld" id="pCls" maxlength="12" autocomplete="off"></div><label class="chk" style="height:42px" id="pSeedL"><input type="checkbox" id="pSeed">Nasazený hráč</label></div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:8px"><div><div class="lbl" style="margin-bottom:8px">Jméno</div><input class="fld" id="pName" maxlength="60" autocomplete="off" placeholder="např. Novák"></div><div><div class="lbl" style="margin-bottom:8px">Třída</div><input class="fld" id="pCls" maxlength="12" autocomplete="off" placeholder="9.A"></div></div>
+        <div><label class="chk" style="height:42px" id="pSeedL"><input type="checkbox" id="pSeed">Nasazený hráč</label></div>
         <div class="row"><button class="btn pri" id="pAdd"></button><button class="btn" id="pImport"></button></div>
-        <div class="hint" id="addHint">Enter v posledním poli hráče rovnou přidá. Nasazení vidí jen organizátor.</div>
+        <div class="hint" id="addHint"></div>
       </div>
     </section>
     <section class="card" data-card="4">
@@ -479,7 +478,7 @@ body.pr{background:#0B2A53;color:#fff;overflow:hidden}
     <div class="view" id="view"></div>
   </section>
 </div>
-<footer class="ftr"><span class="lsave" id="lsave"></span><span><b>SestaChess</b> · 2026 · verze 1.0 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span class="lsave" id="lsave"></span><span><b>SestaChess</b> · 2026 · verze 1.1 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -490,7 +489,7 @@ body.pr{background:#0B2A53;color:#fff;overflow:hidden}
 <script>
 /* ================= SestaChess – jádro (párování, pořadí, zálohy) ================= */
 const CORE=(()=>{
-const DATA_VER=1;
+const DATA_VER=2;
 const RES={'1-0':[1,0,1],'0-1':[0,1,1],'1/2':[.5,.5,1],'+-':[1,0,0],'-+':[0,1,0],'--':[0,0,0]}; // body bílý, černý, odehráno
 const RES_TXT={'1-0':'1 : 0','0-1':'0 : 1','1/2':'½ : ½','+-':'+ : − (kont.)','-+':'− : + (kont.)','--':'− : − (kont.)'};
 const fmtPts=v=>{const s=String(Math.floor(v));return v%1?(v<1?'½':s+'½'):s;};
@@ -589,7 +588,7 @@ function maxWeightMatching(edges,maxcard){
 /* ---------- stav turnaje ---------- */
 function newTournament(){return{v:DATA_VER,id:'t'+Date.now().toString(36),name:'Šachový turnaj ZŠ Šestajovice',date:new Date().toISOString().slice(0,10),rounds:7,prefix:'SACHY_ZS6',
  boards:Array.from({length:50},(_,i)=>i+1),players:[],nextId:1,phase:'setup',R:[],log:[],seed:(Math.random()*2**31)>>>0,created:new Date().toISOString().slice(0,19)};}
-const pname=p=>p?`${p.first} ${p.last}`.trim():'?';
+const pname=p=>p?(p.name||'?'):'?';
 const closedRounds=T=>T.R.filter(r=>r.state==='closed');
 const curRound=T=>T.R.length?T.R[T.R.length-1]:null;
 /* hráč hraje v kole n? */
@@ -612,7 +611,7 @@ function standings(T,upto){
   const bh=contrib.reduce((s,v)=>s+v,0),cut=contrib.length>1?bh-Math.min(...contrib):bh;
   return{p,id:p.id,pts:h.pts,bh,cut,wins:h.wins,draws:h.draws,loss:h.loss,bye:h.bye,fw:h.fw,fl:h.fl,played:h.played,h};});
  const key=r=>[r.pts,r.bh,r.cut,r.wins];
- rows.sort((a,b)=>{const A=key(a),B=key(b);for(let i=0;i<4;i++)if(A[i]!==B[i])return B[i]-A[i];return(a.p.last||'').localeCompare(b.p.last||'','cs')||(a.p.first||'').localeCompare(b.p.first||'','cs');});
+ rows.sort((a,b)=>{const A=key(a),B=key(b);for(let i=0;i<4;i++)if(A[i]!==B[i])return B[i]-A[i];return(a.p.name||'').localeCompare(b.p.name||'','cs');});
  let i=0;while(i<rows.length){let j=i;while(j+1<rows.length&&key(rows[j+1]).every((v,k)=>v===key(rows[i])[k]))j++;
   for(let k=i;k<=j;k++){rows[k].rank=i+1;rows[k].rankTo=j+1;rows[k].place=i===j?`${i+1}.`:`${i+1}.–${j+1}.`;}i=j+1;}
  return rows;}
@@ -706,7 +705,7 @@ function checkData(d){
  if(!Array.isArray(d.players)||!Array.isArray(d.R)||!Array.isArray(d.boards))bad('Chybí hráči, kola nebo šachovnice.');
  if(d.players.length>100)bad('Turnaj má víc než 100 hráčů.');
  const ids=new Set();for(const p of d.players){if(!p||typeof p.id!=='string'||!p.id)bad('Hráč bez identifikátoru.');if(ids.has(p.id))bad('Duplicitní identifikátor hráče '+p.id+'.');ids.add(p.id);
-  for(const k of['first','last','cls'])if(typeof p[k]!=='string')p[k]=p[k]==null?'':String(p[k]);p.seed=!!p.seed;p.join=Math.max(1,+p.join||1);p.gaps=Array.isArray(p.gaps)?p.gaps.filter(g=>Array.isArray(g)&&Number.isInteger(g[0])).map(g=>[g[0],g[1]==null?null:+g[1]]):[];delete p.out;}
+  if(typeof p.name!=='string'||!p.name.trim())p.name=[p.first,p.last].filter(x=>x!=null&&String(x).trim()).join(' ').trim();delete p.first;delete p.last;if(!p.name)p.name='?';if(typeof p.cls!=='string')p.cls=p.cls==null?'':String(p.cls);p.seed=!!p.seed;p.join=Math.max(1,+p.join||1);p.gaps=Array.isArray(p.gaps)?p.gaps.filter(g=>Array.isArray(g)&&Number.isInteger(g[0])).map(g=>[g[0],g[1]==null?null:+g[1]]):[];delete p.out;}
  for(const b of d.boards)if(!Number.isInteger(b)||b<1||b>50)bad('Neplatné číslo šachovnice '+b+'.');
  if(new Set(d.boards).size!==d.boards.length)bad('Šachovnice jsou uvedené dvakrát.');
  d.R.forEach((r,i)=>{if(!r||r.n!==i+1)bad('Kola nejsou v pořadí.');if(!['draft','published','closed'].includes(r.state))bad('Neznámý stav kola '+r.n+'.');
@@ -726,7 +725,7 @@ const crc32s=s=>{const b=new TextEncoder().encode(s);let c=0xFFFFFFFF;for(let i=
 /* ---------- TXT ---------- */
 function txtReport(T,internal,app){
  const P=Object.fromEntries(T.players.map(p=>[p.id,p])),L=[],pad=(s,n)=>{s=String(s);return s.length>=n?s.slice(0,n):s+' '.repeat(n-s.length);},lpad=(s,n)=>{s=String(s);return s.length>=n?s:' '.repeat(n-s.length)+s;};
- const nm=id=>P[id]?`${P[id].last} ${P[id].first}`.trim()+(P[id].cls?` (${P[id].cls})`:''):'?';
+ const nm=id=>P[id]?P[id].name+(P[id].cls?` (${P[id].cls})`:''):'?';
  const cl=closedRounds(T).length;
  L.push((internal?'INTERNÍ ZÁLOHA – ':'VÝSLEDKY – ')+T.name.toUpperCase());L.push('='.repeat(64));
  L.push(`Datum turnaje: ${T.date?T.date.split('-').reverse().join('. ').replace(/^0/,'').replace('. 0','. '):'neuvedeno'}`);
@@ -735,8 +734,8 @@ function txtReport(T,internal,app){
  L.push(`Vytvořeno: ${new Date().toLocaleString('cs-CZ')} · ${app||'SestaChess'}`);
  if(internal)L.push('Obsahuje osobní údaje žáků a interní nasazení. Nepromítat, nesdílet veřejně, uchovávat jen po nezbytnou dobu.');
  L.push('');
- if(internal){L.push('HRÁČI');L.push('-'.repeat(64));L.push(pad('ID',6)+pad('Příjmení a jméno',30)+pad('Třída',8)+pad('Nasaz.',8)+'Stav');
-  T.players.forEach(p=>L.push(pad(p.id,6)+pad(`${p.last} ${p.first}`,30)+pad(p.cls,8)+pad(p.seed?'ANO':'ne',8)+(isOut(p)?'odstoupení':p.join>1?`hraje od ${p.join}. kola`:'aktivní')+(p.gaps&&p.gaps.length?' · nehrál v kolech: '+p.gaps.map(g=>g[1]==null?`od ${g[0]}.`:g[0]===g[1]?`${g[0]}.`:`${g[0]}.–${g[1]}.`).join(', '):'')));L.push('');}
+ if(internal){L.push('HRÁČI');L.push('-'.repeat(64));L.push(pad('ID',6)+pad('Jméno',30)+pad('Třída',8)+pad('Nasaz.',8)+'Stav');
+  T.players.forEach(p=>L.push(pad(p.id,6)+pad(p.name,30)+pad(p.cls,8)+pad(p.seed?'ANO':'ne',8)+(isOut(p)?'odstoupení':p.join>1?`hraje od ${p.join}. kola`:'aktivní')+(p.gaps&&p.gaps.length?' · nehrál v kolech: '+p.gaps.map(g=>g[1]==null?`od ${g[0]}.`:g[0]===g[1]?`${g[0]}.`:`${g[0]}.–${g[1]}.`).join(', '):'')));L.push('');}
  if(cl){const st=standings(T);L.push(T.phase==='finished'?'KONEČNÉ POŘADÍ':`POŘADÍ PO ${cl}. KOLE`);L.push('-'.repeat(64));
   L.push(pad('Poř.',8)+pad('Hráč',34)+lpad('Body',6)+lpad('BH',7)+lpad('BH-1',7)+lpad('V',4)+lpad('R',4)+lpad('P',4));
   st.forEach(r=>L.push(pad(r.place,8)+pad(nm(r.id)+(isOut(r.p)?' *':''),34)+lpad(fmtNum(r.pts),6)+lpad(fmtNum(r.bh),7)+lpad(fmtNum(r.cut),7)+lpad(r.wins,4)+lpad(r.draws,4)+lpad(r.loss,4)));
@@ -759,12 +758,22 @@ function parseBackup(text){
  const js=m[3].replace(/\r?\n/g,'');if(crc32s(js)!==m[2])throw new Error('Datový blok v TXT je poškozený nebo upravený (nesouhlasí kontrolní součet).');
  let d;try{d=JSON.parse(js);}catch(e){throw new Error('Datový blok v TXT nejde přečíst.');}return checkData(d);}
 /* ---------- import seznamu hráčů ---------- */
+const isCls=s=>/^\d{1,2}\s*\.?\s*[A-Za-zÁ-Žá-ž]{0,2}$/.test(String(s||'').trim());
+const isSeed=s=>/^(ano|a|x|1|y|yes|true|nasazen[ýyá]?)$/i.test(String(s||'').trim());
 function parsePlayers(text){const out=[];
- for(let line of String(text||'').split(/\r?\n/)){if(!line.trim())continue;let c=line.includes('\t')?line.split('\t'):line.includes(';')?line.split(';'):line.split(',');c=c.map(s=>s.trim().replace(/^"|"$/g,''));
-  if(/jm[eé]no|p[rř][ií]jmen|t[rř][ií]da/i.test(line)&&!out.length)continue;
-  if(c.length===1){const w=c[0].split(/\s+/);if(w.length<2)continue;c=[w.slice(0,-1).join(' '),w[w.length-1]];}
-  const seed=/^(ano|a|x|1|y|yes|true|nasazen[ýy]?)$/i.test(c[3]||'');
-  if(!c[0]&&!c[1])continue;out.push({first:c[0]||'',last:c[1]||'',cls:c[2]||'',seed});}
+ for(let line of String(text||'').split(/\r?\n/)){if(!line.trim())continue;
+  if(/^\s*(jm[eé]no|p[rř][ií]jmen[ií]|hr[aá][cč]|n[aá]zev)\s*([\t;,]|$)/i.test(line))continue;
+  let c=line.includes('\t')?line.split('\t'):line.includes(';')?line.split(';'):line.includes(',')?line.split(','):null;
+  let name='',cls='',seed=false;
+  if(c){c=c.map(s=>s.trim().replace(/^"|"$/g,''));while(c.length&&!c[0])c.shift();while(c.length&&!c[c.length-1])c.pop();if(!c.length)continue;
+   // starší formát jméno | příjmení | třída
+   if(c.length>=3&&!isCls(c[1])&&isCls(c[2])){name=c[0]+' '+c[1];cls=c[2];seed=isSeed(c[3]);}
+   else if(c.length>=2&&isCls(c[1])){name=c[0];cls=c[1];seed=isSeed(c[2]);}
+   else if(c.length>=2&&isSeed(c[c.length-1])&&c.length===2){name=c[0];seed=true;}
+   else{name=c[0];cls=c[1]||'';seed=isSeed(c[2]);}}
+  else{const w=line.trim().split(/\s+/);if(w.length>1&&isSeed(w[w.length-1])&&/nasazen|ano/i.test(w[w.length-1])){seed=true;w.pop();}
+   if(w.length>1&&isCls(w[w.length-1])){cls=w.pop();}name=w.join(' ');}
+  name=name.replace(/\s+/g,' ').trim();if(!name)continue;out.push({name,cls:cls.replace(/\s+/g,''),seed});}
  return out;}
 return{DATA_VER,RES,RES_TXT,fmtPts,fmtNum,maxWeightMatching,newTournament,pname,history,standings,pairRound,assignBoards,validateRound,maxRounds,checkData,txtReport,parseBackup,parsePlayers,activeIn,isOut,closedRounds,curRound,colorState,crc32s,rng};
 })();
@@ -773,7 +782,7 @@ return{DATA_VER,RES,RES_TXT,fmtPts,fmtNum,maxWeightMatching,newTournament,pname,
 </script>
 <script>
 {
-const APP={id:'chess',name:'SestaChess',ver:'1.0',year:2026};
+const APP={id:'chess',name:'SestaChess',ver:'1.1',year:2026};
 /* ================= společné: ikony ================= */
 const FILE='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>';
 const IC={check:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="m8 12.5 3 3 5.5-6"/>',chart:'<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/>',
@@ -941,7 +950,7 @@ Object.assign(IC,{
 });
 const KEY='sestachess:turnaj',PKEY='sestachess:projekce',PRES=location.hash==='#promitani';
 const nowIso=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;};
-const fullName=p=>p?`${p.first} ${p.last}`.trim():'?';
+const fullName=p=>p?(p.name||'?'):'?';
 const pad2=n=>String(n).padStart(2,'0');
 const cz=v=>C.fmtNum(v);
 let bc=null;try{bc=new BroadcastChannel('sestachess');}catch(e){}
@@ -955,6 +964,7 @@ function startPresentation(){
  document.title='SestaChess – projekce';document.body.className='pr';
  [...document.body.children].forEach(e=>{if(e.tagName!=='SCRIPT')e.style.display='none';});
  const w=document.createElement('div');w.className='prw';document.body.appendChild(w);
+ const LOGO='../shared/logo-skoly-bez-pozadi.png';
  let S=null,page=0,pages=1,timer=null;
  const get=()=>{try{const s=localStorage.getItem(PKEY);if(s)return JSON.parse(s);}catch(e){}return null;};
  const set=s=>{if(!s||s.v!==1)return;if(S&&s.ts<S.ts)return;const modeCh=!S||S.mode!==s.mode||S.round!==s.round;S=s;if(modeCh)page=0;draw();};
@@ -963,37 +973,47 @@ function startPresentation(){
  addEventListener('storage',e=>{if(e.key===PKEY&&e.newValue){try{set(JSON.parse(e.newValue));}catch(_){}}});
  addEventListener('message',e=>{if(e.data&&e.data.sestachess)set(e.data.sestachess);});
  try{if(window.opener)window.opener.postMessage({sestachessHello:1},'*');}catch(e){}
- addEventListener('resize',()=>draw());
- const fs=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(e){}};
- addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F'||e.key==='F11'){e.preventDefault();fs();}if(e.key==='ArrowRight'||e.key===' '){page=(page+1)%pages;draw(true);}if(e.key==='ArrowLeft'){page=(page-1+pages)%pages;draw(true);}});
- w.addEventListener('dblclick',fs);
+ let rz=null;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>draw(),80);});
+ addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){page=(page+1)%pages;draw();}if(e.key==='ArrowLeft'){page=(page-1+pages)%pages;draw();}});
+ w.addEventListener('dblclick',()=>{if(window.moduloFs)window.moduloFs();});
  const hint=document.createElement('div');hint.className='phint';hint.textContent='F nebo dvojklik – celá obrazovka';document.body.appendChild(hint);setTimeout(()=>hint.style.opacity=0,6000);
  const E=s=>esc(s==null?'':s);
  const dateTxt=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return`${+dd}. ${+m}. ${y}`;};
- function head(right){return`<div class="ys"></div><div class="prh"><img src="../shared/logo-skoly.png" alt="" onerror="this.remove()"><div class="tt1"><b>${E(S?S.title:'Šachový turnaj')}</b><span>${E(S?dateTxt(S.date):'')}</span></div>${right?`<div class="rnd">${right}</div>`:''}</div>`;}
- function rows(list,mk,title){const body=w.querySelector('.prb'),h1=title?body.querySelector('h1'):null;
-  const H=body.clientHeight-(h1?h1.offsetHeight+innerHeight*.016:0)-innerHeight*.06,g=innerHeight*.012,minR=innerHeight*.056;
-  const fit=Math.max(1,Math.floor((H+g)/(minR+g)));let cols=list.length>fit&&innerWidth>innerHeight*1.2?2:1;const per=fit*cols;pages=Math.max(1,Math.ceil(list.length/per));if(page>=pages)page=0;
-  const part=list.slice(page*per,page*per+per),rowsN=Math.max(1,Math.ceil(part.length/cols));let rh=Math.min(innerHeight*.11,(H+g)/rowsN-g);rh=Math.max(rh,minR*.8);
-  const grid=body.querySelector('.pcols');grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;grid.style.setProperty('--rh',rh+'px');grid.style.gridAutoFlow=cols>1?'column':'row';grid.style.gridTemplateRows=cols>1?`repeat(${rowsN},auto)`:'';
-  grid.innerHTML=part.map(mk).join('');
-  w.querySelector('.pdots').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<i class="${i===page?'on':''}"></i>`).join(''):'';}
- function draw(keep){clearInterval(timer);
-  if(!S){w.innerHTML=head()+`<div class="ptitle"><div class="kn">${ic('knight')}</div><h1>Šachový turnaj</h1><p>Čekám na data z organizačního počítače…</p></div>`;return;}
+ const head=right=>`<div class="ys"></div><div class="prh"><img src="${LOGO}" alt="" onerror="this.remove()"><div class="tt1"><b>${E(S?S.title:'Šachový turnaj')}</b><span>${E(S?dateTxt(S.date):'')}</span></div>${right?`<div class="rnd">${right}</div>`:''}</div>`;
+ /* rozvržení: zkusí 1–3 sloupce a vybere ten, kde je písmo největší; vše se vejde na jednu obrazovku */
+ function fit(list,kind){const box=w.querySelector('.pcols'),H=box.clientHeight,W=box.clientWidth,gx=innerWidth*.014,n=Math.max(1,list.length),gap=rows=>Math.max(2,Math.min(innerHeight*.009,H/rows*.12));
+  const maxCh=Math.min(24,Math.max(6,...list.map(x=>kind==='p'?Math.max(x.w.n.length,x.k.n.length):x.n.length))),clsCh=Math.max(0,...list.map(x=>kind==='p'?Math.max(x.w.c.length,x.k.c.length):x.c.length));
+  const cw1=.6; // šířka znaku vůči velikosti písma
+  const need=rh=>kind==='p'?rh*(1.05+.5+.25*3+.42)+2*(rh*.3+rh*.18+maxCh*cw1*rh*.44+(clsCh?rh*.18+clsCh*cw1*rh*.28:0)):rh*(1.5+1.25+.25*3+.42)+maxCh*cw1*rh*.44+(clsCh?rh*.18+clsCh*cw1*rh*.28:0)+rh*1.9;
+  let best=null;
+  for(let cols=1;cols<=(kind==='p'?3:4);cols++){const rows=Math.ceil(n/cols),g=gap(rows);let rh=(H-(rows-1)*g)/rows;const cw=(W-(cols-1)*gx)/cols;const nd=need(rh);if(nd>cw)rh*=cw/nd;rh=Math.min(rh,innerHeight*.105);
+   if(!best||rh>best.rh*1.04)best={cols,rows,rh,g};}
+  const MIN=innerHeight*.02;
+  if(best.rh>=MIN){pages=1;page=0;return{...best,part:list};}
+  // nouzově stránky (víc než se dá přečíst na jednu obrazovku)
+  const cols=kind==='p'?3:4,rh=MIN,g=gap(H/MIN),rows=Math.max(1,Math.floor((H+g)/(rh+g))),per=rows*cols;pages=Math.ceil(n/per);if(page>=pages)page=0;
+  return{cols,g,rows:Math.ceil(Math.min(per,n-page*per)/cols),rh,part:list.slice(page*per,page*per+per)};}
+ function rows(list,kind,mk){const L=fit(list,kind),box=w.querySelector('.pcols');
+  box.style.gridTemplateColumns=`repeat(${L.cols},minmax(0,1fr))`;box.style.gridTemplateRows=`repeat(${L.rows},var(--rh))`;box.style.columnGap=innerWidth*.014+'px';box.style.rowGap=L.g+'px';
+  box.style.setProperty('--rh',L.rh+'px');box.innerHTML=L.part.map(mk).join('');
+  const dots=w.querySelector('.pdots');if(dots)dots.innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<i class="${i===page?'on':''}"></i>`).join(''):'';}
+ const pl=(p,col)=>`<div class="p">${col?`<i class="${col}"></i>`:''}<b>${E(p.n)}</b>${p.c?`<small>${E(p.c)}</small>`:''}</div>`;
+ function draw(){clearInterval(timer);
+  if(!S){w.innerHTML=head()+`<div class="ptitle"><img src="${LOGO}" alt="" onerror="this.remove()"><h1>Šachový turnaj</h1><p>Čekám na data z organizačního počítače…</p></div>`;return;}
   const m=S.mode;
   if(m==='pairings'&&S.games){
-   w.innerHTML=head(`${S.round}. kolo z ${S.rounds}`)+`<div class="prb"><h1>Rozlosování ${S.round}. kola</h1><div class="pcols"></div>${S.bye?`<div class="pbye">Volné kolo (1 bod): <b>${E(S.bye.n)}</b> ${S.bye.c?`(${E(S.bye.c)})`:''}</div>`:''}</div><div class="pfoot"><span>Bílý vlevo, černý vpravo</span><span class="pdots"></span></div>`;
-   rows(S.games,g=>`<div class="prr"><div class="bn">${g.b??'–'}</div><div class="p"><i class="w"></i><span style="min-width:0;display:flex;flex-direction:column"><b>${E(g.w.n)}</b><small>${E(g.w.c)}</small></span></div><div class="vs">–</div><div class="p"><i class="b"></i><span style="min-width:0;display:flex;flex-direction:column"><b>${E(g.k.n)}</b><small>${E(g.k.c)}</small></span></div></div>`,true);}
+   w.innerHTML=head(`Rozlosování ${S.round}. kola z ${S.rounds}`)+`<div class="prb"><div class="pcols"></div></div><div class="pfoot"><span>${S.bye?`Volné kolo (1 bod): <b>${E(S.bye.n)}</b>${S.bye.c?' '+E(S.bye.c):''}`:'Bílý vlevo, černý vpravo'}</span><span class="pdots"></span></div>`;
+   rows(S.games,'p',g=>`<div class="prr"><div class="bn">${g.b??'–'}</div>${pl(g.w,'w')}<div class="vs">–</div>${pl(g.k,'b')}</div>`);}
   else if(m==='standings'&&S.stand){
-   w.innerHTML=head(`po ${S.after}. kole z ${S.rounds}`)+`<div class="prb"><h1>Průběžné pořadí</h1><div class="pcols"></div></div><div class="pfoot"><span>Body · Buchholz (součet bodů soupeřů)</span><span class="pdots"></span></div>`;
-   rows(S.stand,r=>`<div class="prr st${r.rank<=3?' top':''}"><div class="pl2">${E(r.pl)}</div><div class="p"><span style="min-width:0;display:flex;flex-direction:column"><b>${E(r.n)}</b><small>${E(r.c)}${r.out?' · odstoupení':''}</small></span></div><div class="bh">BH ${cz(r.bh)}</div><div class="pts">${C.fmtPts(r.pts)}</div></div>`,true);}
+   w.innerHTML=head(`Pořadí po ${S.after}. kole z ${S.rounds}`)+`<div class="prb"><div class="pcols"></div></div><div class="pfoot"><span>Body · BH = Buchholz (součet bodů soupeřů)</span><span class="pdots"></span></div>`;
+   rows(S.stand,'s',r=>`<div class="prr st${r.rank<=3?' top':''}"><div class="pl2">${E(r.pl)}</div>${pl({n:r.n,c:r.c+(r.out?' · odst.':'')})}<div class="bh">BH ${cz(r.bh)}</div><div class="pts">${C.fmtPts(r.pts)}</div></div>`);}
   else if(m==='final'&&S.stand){
    const ranks=[...new Set(S.stand.filter(r=>r.rank<=3).map(r=>r.rank))].sort((a,b)=>a-b).slice(0,3);
    const step=(rk,cls)=>{if(rk==null)return`<div class="st ${cls}" style="visibility:hidden"></div>`;const L=S.stand.filter(r=>r.rank===rk);
     return`<div class="st ${cls}"><div class="nms">${L.map(r=>`<div>${E(r.n)}</div><small>${E(r.c)} · ${C.fmtPts(r.pts)} b.</small>`).join('')}</div><div class="blk"><b>${rk}.</b><span>${L.length>1?'dělené místo':'místo'}</span></div></div>`;};
-   w.innerHTML=head('Konečné výsledky')+`<div class="prb"><h1>Vyhlášení výsledků</h1><div class="pod">${step(ranks[1],'p2')}${step(ranks[0],'p1')}${step(ranks[2],'p3')}</div></div><div class="pfoot"><span>Gratulujeme všem hráčům!</span><span></span></div>`;pages=1;}
-  else{w.innerHTML=head()+`<div class="ptitle"><div class="kn">${ic('knight')}</div><h1>${E(S.title)}</h1><p>${E(dateTxt(S.date))}${S.rounds?` · ${S.rounds} kol švýcarským systémem`:''}</p></div>`;pages=1;}
-  if(pages>1)timer=setInterval(()=>{page=(page+1)%pages;draw(true);},12000);}
+   w.innerHTML=head('Konečné výsledky')+`<div class="prb"><div class="pod">${step(ranks[1],'p2')}${step(ranks[0],'p1')}${step(ranks[2],'p3')}</div></div><div class="pfoot"><span>Gratulujeme všem hráčům!</span><span></span></div>`;pages=1;}
+  else{w.innerHTML=head()+`<div class="ptitle"><img src="${LOGO}" alt="" onerror="this.remove()"><h1>${E(S.title)}</h1><p>${E(dateTxt(S.date))}${S.rounds?` · ${S.rounds} kol švýcarským systémem`:''}</p></div>`;pages=1;}
+  if(pages>1)timer=setInterval(()=>{page=(page+1)%pages;draw();},12000);}
  draw();
 }
 
@@ -1060,12 +1080,12 @@ addEventListener('dragleave',()=>{dragN=Math.max(0,dragN-1);});
 addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();dragN=0;const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)f.text().then(loadBackup);});
 /* ---------- hráči ---------- */
-function addPlayer(first,last,cls,seed,quiet){
- first=(first||'').trim();last=(last||'').trim();cls=(cls||'').trim();
- if(!first&&!last){if(!quiet)toast('Zadejte jméno nebo příjmení',{err:1});return null;}
+function addPlayer(name,cls,seed,quiet){
+ name=(name||'').replace(/\s+/g,' ').trim();cls=(cls||'').trim();
+ if(!name){if(!quiet)toast('Zadejte jméno hráče',{err:1});return null;}
  if(T.players.length>=100){if(!quiet)toast('Turnaj může mít nejvýš 100 hráčů',{err:1});return null;}
- const dup=T.players.some(p=>p.first.toLowerCase()===first.toLowerCase()&&p.last.toLowerCase()===last.toLowerCase()&&p.cls.toLowerCase()===cls.toLowerCase());
- const p={id:'p'+T.nextId++,first,last,cls,seed:setup()?!!seed:false,join:1,gaps:[]};
+ const dup=T.players.some(p=>p.name.toLowerCase()===name.toLowerCase()&&p.cls.toLowerCase()===cls.toLowerCase());
+ const p={id:'p'+T.nextId++,name,cls,seed:setup()?!!seed:false,join:1,gaps:[]};
  if(!setup())p.join=joinRoundForNew();
  T.players.push(p);
  if(!setup())logEv(`Pozdní příchod: ${fullName(p)} (${cls||'bez třídy'}) hraje od ${p.join}. kola`);
@@ -1082,22 +1102,23 @@ function withdraw(p){const c=cur();let from=nextRoundN();if(c&&c.state==='publis
 function comeback(p){const from=joinRoundForNew();const g=(p.gaps||[]).find(x=>x[1]==null);if(!g)return;
  if(from<=g[0])p.gaps=p.gaps.filter(x=>x!==g);else g[1]=from-1;logEv(`Návrat do turnaje: ${fullName(p)} od ${from}. kola`);afterAttendance(fullName(p)+` hraje znovu od ${from}. kola`);}
 function editPlayer(p){
- dialog('Upravit hráče',`<div class="row"><div style="flex:1"><div class="lbl" style="margin-bottom:8px">Jméno</div><input class="fld" id="eF" maxlength="40"></div><div style="flex:1"><div class="lbl" style="margin-bottom:8px">Příjmení</div><input class="fld" id="eL" maxlength="40"></div></div>
-  <div class="row" style="margin-top:12px"><div style="width:120px"><div class="lbl" style="margin-bottom:8px">Třída</div><input class="fld" id="eC" maxlength="12"></div><label class="chk" style="margin-top:22px"><input type="checkbox" id="eS"${setup()?'':' disabled'}>Nasazený hráč${setup()?'':' (uzamčeno)'}</label></div>`,
-  [{l:'Zrušit'},{l:'Uložit',pri:1,fn:()=>{const f=$('#eF').value.trim(),l=$('#eL').value.trim();if(!f&&!l){toast('Jméno nesmí být prázdné',{err:1});return;}
-   const old=fullName(p);p.first=f;p.last=l;p.cls=$('#eC').value.trim();if(setup())p.seed=$('#eS').checked;if(!setup())logEv(`Úprava hráče: ${old} → ${fullName(p)} (${p.cls})`);change();}}]);
- $('#eF').value=p.first;$('#eL').value=p.last;$('#eC').value=p.cls;$('#eS').checked=!!p.seed;$('#eF').focus();}
+ dialog('Upravit hráče',`<div style="display:grid;grid-template-columns:1fr 120px;gap:8px"><div><div class="lbl" style="margin-bottom:8px">Jméno</div><input class="fld" id="eF" maxlength="60"></div><div><div class="lbl" style="margin-bottom:8px">Třída</div><input class="fld" id="eC" maxlength="12"></div></div>
+  <label class="chk" style="margin-top:14px"><input type="checkbox" id="eS"${setup()?'':' disabled'}>Nasazený hráč${setup()?'':' (uzamčeno)'}</label>`,
+  [{l:'Zrušit'},{l:'Uložit',pri:1,fn:()=>{const f=$('#eF').value.replace(/\s+/g,' ').trim();if(!f){toast('Jméno nesmí být prázdné',{err:1});return;}
+   const old=fullName(p);p.name=f;p.cls=$('#eC').value.trim();if(setup())p.seed=$('#eS').checked;if(!setup())logEv(`Úprava hráče: ${old} → ${fullName(p)} (${p.cls})`);change();}}]);
+ $('#eF').value=p.name;$('#eC').value=p.cls;$('#eS').checked=!!p.seed;$('#eF').focus();$('#eF').select();
+ ['#eF','#eC'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#dlgF .btn.pri').click();}}));}
 function delPlayer(p){dialog('Smazat hráče?',`<p style="margin-top:0">${esc(fullName(p))} (${esc(p.cls||'bez třídy')}) bude odebrán ze seznamu.</p>`,[{l:'Zrušit'},{l:'Smazat',pri:1,fn:()=>{T.players=T.players.filter(x=>x!==p);change();toast('Hráč smazán');}}]);}
 function importDialog(){if(finished()){toast('Turnaj je ukončený – hráče už nejde přidat',{err:1});return;}
- dialog('Vložit seznam hráčů',`<p style="margin-top:0">Zkopírujte sloupce z Excelu a vložte je sem: <b>jméno, příjmení, třída</b> a volitelně <b>nasazený</b> (ano / x / 1). Funguje i oddělení středníkem nebo čárkou.</p>
-  <textarea class="ta" id="impTa" placeholder="Jan&#9;Novák&#9;7.A&#10;Eva&#9;Svobodová&#9;8.B&#9;ano"></textarea><div class="hint" id="impInfo" style="margin-top:8px"></div><div class="prev" id="impPrev" hidden></div>`,
+ dialog('Vložit seznam hráčů',`<p style="margin-top:0">Vložte seznam – na každý řádek jeden hráč: <b>jméno</b> (stačí jedno slovo, třeba příjmení), <b>třída</b> a volitelně <b>nasazený</b> (ano / x / 1). Sloupce z Excelu, středník, čárka i mezera (<i>Novák 9.A</i>) fungují.</p>
+  <textarea class="ta" id="impTa" placeholder="Novák&#9;7.A&#10;Svobodová&#9;8.B&#9;ano&#10;Dvořák 6.A"></textarea><div class="hint" id="impInfo" style="margin-top:8px"></div><div class="prev" id="impPrev" hidden></div>`,
   [{l:'Zrušit'},{l:'Přidat hráče',pri:1,keep:1,fn:()=>{const L=C.parsePlayers($('#impTa').value);if(!L.length){toast('Nenašla jsem žádné hráče',{err:1});return;}
    const room=100-T.players.length;if(L.length>room){toast(`Vejde se už jen ${room} hráčů (limit 100)`,{err:1});return;}
-   L.forEach(x=>addPlayer(x.first,x.last,x.cls,x.seed,true));closeDlg();change();toast(`Přidáno: ${L.length} ${plural(L.length,'hráč','hráči','hráčů')}`);}}],620);
- const upd=()=>{const L=C.parsePlayers($('#impTa').value),key=x=>(x.first+'|'+x.last+'|'+x.cls).toLowerCase(),ex=new Set(T.players.map(key)),cnt={};L.forEach(x=>cnt[key(x)]=(cnt[key(x)]||0)+1);
+   L.forEach(x=>addPlayer(x.name,x.cls,x.seed,true));closeDlg();change();toast(`Přidáno: ${L.length} ${plural(L.length,'hráč','hráči','hráčů')}`);}}],620);
+ const upd=()=>{const L=C.parsePlayers($('#impTa').value),key=x=>(x.name+'|'+x.cls).toLowerCase(),ex=new Set(T.players.map(key)),cnt={};L.forEach(x=>cnt[key(x)]=(cnt[key(x)]||0)+1);
   const dups=L.filter(x=>ex.has(key(x))||cnt[key(x)]>1);
   $('#impInfo').innerHTML=L.length?`Rozpoznáno <b>${L.length}</b> ${plural(L.length,'hráč','hráči','hráčů')}${L.some(x=>x.seed)?`, z toho ${L.filter(x=>x.seed).length} nasazených`:''}.${dups.length?` <span style="color:var(--warn)">Stejná jména (${dups.length}) – přidají se jako samostatní hráči, nic se neslučuje.</span>`:''}${!setup()?' Hráči se zapojí od dalšího kola.':''}`:'';
-  const pv=$('#impPrev');pv.hidden=!L.length;pv.innerHTML=L.slice(0,200).map(x=>`<div class="${ex.has(key(x))||cnt[key(x)]>1?'dup':''}"><b>${esc(x.last)}</b> ${esc(x.first)} <span style="color:var(--muted)">${esc(x.cls)}</span>${x.seed?' <span class="seedm">N</span>':''}</div>`).join('');};
+  const pv=$('#impPrev');pv.hidden=!L.length;pv.innerHTML=L.slice(0,200).map(x=>`<div class="${ex.has(key(x))||cnt[key(x)]>1?'dup':''}"><b>${esc(x.name)}</b> <span style="color:var(--muted)">${esc(x.cls)}</span>${x.seed?' <span class="seedm">N</span>':''}</div>`).join('');};
  $('#impTa').addEventListener('input',upd);$('#impTa').focus();}
 /* ---------- průběh turnaje ---------- */
 function checkStart(){const n=T.players.length,errs=[];
@@ -1106,7 +1127,7 @@ function checkStart(){const n=T.players.length,errs=[];
  if(Math.floor(n/2)>T.boards.length)errs.push(`Pro ${n} hráčů je potřeba ${Math.floor(n/2)} šachovnic, zapnutých je ${T.boards.length}.`);
  return errs;}
 function startTournament(){const errs=checkStart();if(errs.length){dialog('Turnaj zatím nejde zahájit',`<ul style="margin:0;padding-left:18px">${errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`,[{l:'Rozumím',pri:1}]);return;}
- const key=p=>(p.first+'|'+p.last+'|'+p.cls).toLowerCase(),cnt={};T.players.forEach(p=>cnt[key(p)]=(cnt[key(p)]||0)+1);const dups=T.players.filter(p=>cnt[key(p)]>1);
+ const key=p=>(p.name+'|'+p.cls).toLowerCase(),cnt={};T.players.forEach(p=>cnt[key(p)]=(cnt[key(p)]||0)+1);const dups=T.players.filter(p=>cnt[key(p)]>1);
  const seeds=T.players.filter(p=>p.seed).length;
  dialog('Zahájit turnaj?',`<div class="kv"><span>Hráčů</span><b>${T.players.length}</b><span>Nasazených</span><b>${seeds}</b><span>Kol</span><b>${T.rounds}</b><span>Šachovnic</span><b>${T.boards.length} (využije se ${Math.floor(T.players.length/2)})</b></div>
   <p>Po zahájení se <b>uzamkne nasazení</b>. Vylosuje se návrh 1. kola – před zveřejněním ho můžete upravit.</p>${dups.length?`<div class="notice"><span>${ic('alert','s')}</span><span>Stejné jméno a třídu má ${dups.length} hráčů: ${esc(dups.map(fullName).join(', '))}. Pokud jde o jednoho žáka, nejdřív duplicitu smažte.</span></div>`:''}`,
@@ -1195,7 +1216,7 @@ function renderPanel(){const act=document.activeElement;const sv=(id,v)=>{const 
  $('#bNeed').innerHTML=`Zapnuto <b>${T.boards.length}</b> · potřeba <b>${need}</b> pro ${actFor(nextRoundN()).length} aktivních hráčů.${need>T.boards.length?' <span style="color:var(--danger)">Šachovnic je málo.</span>':''} Podtržené právě používá kolo.`;
  $('#sum2').textContent=`${T.boards.length} zapnuto`;$('#sum3').textContent=`${T.players.length} / 100`;
  $('#pSeed').disabled=!setup();$('#pSeedL').style.opacity=setup()?1:.5;$('#pSeedL').dataset.tip=setup()?'':'Po zahájení turnaje je nasazení uzamčené';
- $('#addHint').textContent=setup()?'Enter v posledním poli hráče rovnou přidá. Nasazení vidí jen organizátor.':`Turnaj běží – nový hráč se zapojí od ${joinRoundForNew()}. kola s 0 body za zameškaná kola.`;
+ $('#addHint').textContent=setup()?'Stačí jedno slovo, třeba příjmení. Enter hráče rovnou přidá. Nasazení vidí jen organizátor.':`Turnaj běží – nový hráč se zapojí od ${joinRoundForNew()}. kola s 0 body za zameškaná kola.`;
  $('#saveInfo').textContent=(lsOk?'Každá změna se hned ukládá v tomto prohlížeči.':'Ukládání v prohlížeči nefunguje!')+(T.log.length?` Záznamů v historii změn: ${T.log.length}.`:'');
  $('#sum4').textContent=backupDirty&&T.players.length?'stáhnout':'';}
 function renderTb(){const c=cur(),tabs=$$('#tabs .tab');
@@ -1224,16 +1245,16 @@ const E=esc;
 function nameCell(p,opts={}){if(!p)return'?';return`<span class="nm">${E(fullName(p))}${p.seed&&opts.seed!==false?'<span class="seedm" data-tip="Nasazený (vidí jen organizátor)">N</span>':''}</span>${opts.cls!==false&&p.cls?`<span class="sub2">${E(p.cls)}${opts.pts!=null?` · ${C.fmtPts(opts.pts)} b.`:''}</span>`:opts.pts!=null?`<span class="sub2">${C.fmtPts(opts.pts)} b.</span>`:''}`;}
 function viewPlayers(){
  if(!T.players.length)return`<div class="box empty2"><span class="logo">${ic('knight')}</span><p>Přidejte hráče do turnaje</p><span>Hráče přidáte v kartě Přidat hráče vlevo, nebo vložte celý seznam zkopírovaný z Excelu.</span><div class="row"><button class="btn pri" data-a="focusAdd">${ic('userPlus')}<span>Přidat hráče</span></button><button class="btn" data-a="import">${ic('clip')}<span>Vložit seznam z Excelu</span></button><button class="btn" data-a="load">${ic('upload')}<span>Načíst zálohu</span></button></div></div>`;
- const H=C.history(T),q=U.q.trim().toLowerCase();let L=T.players.slice().sort((a,b)=>a.last.localeCompare(b.last,'cs')||a.first.localeCompare(b.first,'cs'));
- if(q)L=L.filter(p=>(fullName(p)+' '+p.last+' '+p.cls).toLowerCase().includes(q));
+ const H=C.history(T),q=U.q.trim().toLowerCase();let L=T.players.slice().sort((a,b)=>a.name.localeCompare(b.name,'cs'));
+ if(q)L=L.filter(p=>(p.name+' '+p.cls).toLowerCase().includes(q));
  if(U.flt==='seed')L=L.filter(p=>p.seed);else if(U.flt==='out')L=L.filter(C.isOut);else if(U.flt==='act')L=L.filter(p=>!C.isOut(p));
  const seeds=T.players.filter(p=>p.seed).length,outs=T.players.filter(C.isOut).length;
- const key=p=>(p.first+'|'+p.last+'|'+p.cls).toLowerCase(),cnt={};T.players.forEach(p=>cnt[key(p)]=(cnt[key(p)]||0)+1);
+ const key=p=>(p.name+'|'+p.cls).toLowerCase(),cnt={};T.players.forEach(p=>cnt[key(p)]=(cnt[key(p)]||0)+1);
  return`<div class="printhead">${E(T.name)} – seznam hráčů</div><div class="vh"><h2>Hráči</h2><span class="pill">${T.players.length} ${plural(T.players.length,'hráč','hráči','hráčů')}</span>${seeds?`<span class="pill y">${seeds} nasazených</span>`:''}${outs?`<span class="pill w">odstoupení: ${outs}</span>`:''}<span class="grow"></span>${setup()?`<button class="btn noprint" data-a="import">${ic('clip')}<span>Vložit seznam</span></button>`:''}</div>
  ${setup()&&T.players.length>=2?`<div class="notice info noprint"><span>${ic('info','s')}</span><span>Zkontrolujte seznam a nasazení (hvězdička). Až budete připraveni, klikněte na <b>Zahájit turnaj</b> vpravo nahoře – nasazení se tím uzamkne.</span></div>`:''}
  <div class="filt noprint"><div class="srch">${ic('search')}<input id="q" placeholder="Hledat jméno nebo třídu" value="${E(U.q)}"></div><div class="chips" id="flt">${[['all','Všichni'],['act','Aktivní'],['seed','Nasazení'],['out','Odstoupení']].map(([k,l])=>`<button class="chip${U.flt===k?' on':''}" data-f="${k}">${l}</button>`).join('')}</div></div>
- <div class="box" style="overflow:auto"><table class="tt"><thead><tr><th class="ra">#</th><th>Příjmení a jméno</th><th>Třída</th><th class="c">Nasazený</th><th>Stav</th><th class="ra">Body</th><th class="noprint"></th></tr></thead><tbody>
- ${L.map((p,i)=>`<tr class="${C.isOut(p)?'off':''}"><td class="ra" style="color:var(--muted)">${i+1}</td><td><span class="nm" style="cursor:pointer" data-card="${p.id}">${E(p.last)} ${E(p.first)}</span>${cnt[key(p)]>1?' <span class="pill w" style="height:20px" data-tip="Stejné jméno a třída jako jiný hráč">stejné jméno</span>':''}</td><td>${E(p.cls)}</td>
+ <div class="box" style="overflow:auto"><table class="tt"><thead><tr><th class="ra">#</th><th>Jméno</th><th>Třída</th><th class="c">Nasazený</th><th>Stav</th><th class="ra">Body</th><th class="noprint"></th></tr></thead><tbody>
+ ${L.map((p,i)=>`<tr class="${C.isOut(p)?'off':''}"><td class="ra" style="color:var(--muted)">${i+1}</td><td><span class="nm" style="cursor:pointer" data-card="${p.id}">${E(p.name)}</span>${cnt[key(p)]>1?' <span class="pill w" style="height:20px" data-tip="Stejné jméno a třída jako jiný hráč">stejné jméno</span>':''}</td><td>${E(p.cls)}</td>
   <td class="c">${setup()?`<button class="ib" data-seed="${p.id}" data-tip="${p.seed?'Zrušit nasazení':'Označit jako nasazeného'}" style="width:34px;height:34px;margin:-6px auto;color:${p.seed?'var(--warn)':'var(--border-strong)'}">${p.seed?`<svg class="i s" viewBox="0 0 24 24" style="fill:currentColor">${IC.star}</svg>`:ic('star','s')}</button>`:p.seed?`<span class="seedm" style="margin:0">N</span>`:''}</td>
   <td>${C.isOut(p)?'odstoupení':p.join>1?`od ${p.join}. kola`:setup()?'přihláška':'hraje'}</td><td class="ra">${setup()?'':C.fmtPts(H[p.id].pts)}</td><td class="ra noprint"><button class="ib" data-pm="${p.id}" aria-label="Akce" style="width:34px;height:34px;margin:-6px 0">${ic('more','s')}</button></td></tr>`).join('')}
  ${L.length?'':`<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Nic nenalezeno</td></tr>`}</tbody></table></div>`;}
@@ -1273,7 +1294,7 @@ function viewStand(){const cl=closedN();
  <div class="hint">Pořadí: body → Buchholz → Buchholz bez nejnižší hodnoty → počet výher; při úplné shodě dělené místo. U volného kola, kontumace a zameškaného kola se do Buchholze počítá vlastní počet bodů hráče. Výhry, remízy a prohry jsou jen ze skutečně odehraných partií.</div>`;}
 /* =================== události =================== */
 $('#view').addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-pick],[data-sw],[data-res],[data-gm],[data-pm],[data-seed],[data-card],[data-f]');if(!t)return;const c=cur(),r=T.R.find(x=>x.n===(U.rv??(c&&c.n)))||c;
- if(t.dataset.a){const a=t.dataset.a;if(a==='import')importDialog();else if(a==='load')openFile();else if(a==='focusAdd')openCard(3),setTimeout(()=>$('#pFirst').focus(),50);else if(a==='toCur'){U.rv=null;render();}else if(a==='sortB')sortBoards();else if(a==='pub')dlPub();return;}
+ if(t.dataset.a){const a=t.dataset.a;if(a==='import')importDialog();else if(a==='load')openFile();else if(a==='focusAdd')openCard(3),setTimeout(()=>$('#pName').focus(),50);else if(a==='toCur'){U.rv=null;render();}else if(a==='sortB')sortBoards();else if(a==='pub')dlPub();return;}
  if(t.dataset.pick){pickPlayer(t.dataset.pick);return;}
  if(t.dataset.sw!=null){swapColors(r.games[+t.dataset.sw]);return;}
  if(t.dataset.res!=null){setRes(r,r.games[+t.dataset.res],t.dataset.v);return;}
@@ -1301,10 +1322,10 @@ $('#bgrid').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const 
  T.boards.sort((a,b)=>a-b);if(c&&c.state==='draft')C.assignBoards(T,c.games);change();};
 $('#bUpGo').onclick=()=>{const n=Math.max(1,Math.min(50,Math.round(+$('#bUpTo').value||0)));const c=cur();const keep=c&&c.state==='published'?c.games.map(g=>g.board):[];T.boards=[...new Set(Array.from({length:n},(_,i)=>i+1).concat(keep))].sort((a,b)=>a-b);if(c&&c.state==='draft')C.assignBoards(T,c.games);change();toast(`Zapnuto ${T.boards.length} šachovnic`);};
 $('#bUpTo').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bUpGo').click();});
-const doAdd=()=>{if(finished()){toast('Turnaj je ukončený – hráče už nejde přidat',{err:1});return;}const p=addPlayer($('#pFirst').value,$('#pLast').value,$('#pCls').value,$('#pSeed').checked);if(!p)return;const cls=$('#pCls').value;$('#pFirst').value='';$('#pLast').value='';$('#pSeed').checked=false;$('#pCls').value=cls;
- if(!setup()){afterAttendance(`${fullName(p)} se zapojí od ${p.join}. kola`);}else{change();toast('Přidán: '+fullName(p));}U.view='players';renderTb();renderView();$('#pFirst').focus();};
+const doAdd=()=>{if(finished()){toast('Turnaj je ukončený – hráče už nejde přidat',{err:1});return;}const p=addPlayer($('#pName').value,$('#pCls').value,$('#pSeed').checked);if(!p)return;const cls=$('#pCls').value;$('#pName').value='';$('#pSeed').checked=false;$('#pCls').value=cls;
+ if(!setup()){afterAttendance(`${fullName(p)} se zapojí od ${p.join}. kola`);}else{change();toast('Přidán: '+fullName(p));}U.view='players';renderTb();renderView();$('#pName').focus();};
 setIc('#pAdd','userPlus','Přidat hráče');setIc('#pImport','clip','Vložit seznam');$('#pAdd').onclick=doAdd;$('#pImport').onclick=importDialog;
-['#pFirst','#pLast','#pCls'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(id==='#pFirst'&&!$('#pLast').value)$('#pLast').focus();else doAdd();}}));
+['#pName','#pCls'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doAdd();}}));
 setIc('#zJson','save','Záloha JSON');setIc('#zTxt','fileText','Interní TXT');setIc('#zPub','fileDown','Veřejný TXT');setIc('#zLoad','upload','Načíst zálohu');
 $('#zJson').onclick=()=>dlJson();$('#zTxt').onclick=()=>dlTxt();$('#zPub').onclick=dlPub;$('#zLoad').onclick=openFile;
 setIc('#bEnd','flag','Ukončit turnaj předčasně');$('#bEnd').onclick=endTournament;
@@ -1323,9 +1344,9 @@ setIc('#rulesCopy','copy','Kopírovat pravidla');$('#rulesCopy').onclick=async()
 function newTournament(){const go=()=>{T=C.newTournament();U.view='players';U.rv=null;U.pick=null;U.q='';save();backupDirty=false;render();cardsDefault();toast('Nový turnaj – přidejte hráče');};
  if(!T.players.length&&!T.R.length){go();return;}
  dialog('Založit nový turnaj?',`<p style="margin-top:0">Nový turnaj nahradí „${E(T.name)}“ uložený v tomto prohlížeči. Nejdřív si stáhněte zálohu.</p>`,[{l:'Zrušit'},{l:'Zahodit a založit nový',fn:go},{l:'Stáhnout zálohu a založit',pri:1,fn:async()=>{await dlJson();go();}}]);}
-function whatsNew(){dialog('Co je nového',`<p><b>1.0 · 10. 12. 2026</b></p><ul><li>Nová aplikace SestaChess pro školní šachový turnaj: registrace hráčů a import z Excelu, upravený švýcarský systém s váženým párováním, nasazení hráči, volné kolo, zadávání výsledků třemi tlačítky, kontumace, opravy s historií změn.</li><li>Pořadí s Buchholzem, kartou hráče a vyhlášením prvních tří míst.</li><li>Samostatné okno projekce pro žáky – bez interních údajů.</li><li>Automatické ukládání po každé změně, zálohy JSON a TXT po každém kole a obnova z nich.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>1.1 · 18. 12. 2026</b></p><ul><li>Hráč má jen jedno pole <b>Jméno</b> – stačí jedno slovo, třeba příjmení. Import přijme i řádky jako „Novák 9.A“.</li><li>Projekce se vždy vejde na jednu obrazovku (1–3 sloupce podle počtu řádků), logo školy bez pozadí.</li><li>Celá obrazovka i pro organizační okno: klávesa F nebo tlačítko vpravo nahoře.</li></ul><p><b>1.0 · 10. 12. 2026</b></p><ul><li>Nová aplikace SestaChess pro školní šachový turnaj: registrace hráčů a import z Excelu, upravený švýcarský systém s váženým párováním, nasazení hráči, volné kolo, zadávání výsledků třemi tlačítky, kontumace, opravy s historií změn.</li><li>Pořadí s Buchholzem, kartou hráče a vyhlášením prvních tří míst.</li><li>Samostatné okno projekce pro žáky – bez interních údajů.</li><li>Automatické ukládání po každé změně, zálohy JSON a TXT po každém kole a obnova z nich.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 function help(){helpDialog([
- ['Příprava','Vlevo nastavte název, datum, počet kol a zapněte šachovnice. Přidejte hráče ručně nebo vložte seznam z Excelu (jméno, příjmení, třída, případně nasazený).'],
+ ['Příprava','Vlevo nastavte název, datum, počet kol a zapněte šachovnice. Přidejte hráče ručně nebo vložte seznam z Excelu (jméno – stačí jedno slovo, třída, případně nasazený).'],
  ['Zahájení','Tlačítko Zahájit turnaj uzamkne nasazení a vylosuje návrh 1. kola.'],
  ['Návrh kola','Dokud není kolo zveřejněné, můžete vyměnit hráče (klik na jednoho a pak na druhého), prohodit barvy nebo změnit šachovnici. Aplikace hlídá povinná pravidla a upozorní na doporučení.'],
  ['Výsledky','U každé šachovnice tři tlačítka BÍLÝ / REMÍZA / ČERNÝ, kontumace a přesun šachovnice v nabídce ⋯. Každá změna se hned ukládá.'],
@@ -1356,6 +1377,20 @@ setInterval(()=>{if(lastSaved)renderHeader();},30000);
 }
 
 }
+</script>
+<script>/* Modulo 3.1 – celá obrazovka: tlačítko vpravo nahoře a klávesa F */
+(()=>{const d=document,de=d.documentElement,b=d.getElementById('bFs');
+const sv=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const ON=sv('<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'),OFF=sv('<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>');
+const req=de.requestFullscreen||de.webkitRequestFullscreen,ext=d.exitFullscreen||d.webkitExitFullscreen,isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+function tog(){try{if(isFs())ext.call(d);else{const p=req.call(de);if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
+function upd(){if(!b)return;const f=isFs(),t=f?'Ukončit celou obrazovku · F':'Celá obrazovka · F';b.innerHTML=f?OFF:ON;b.dataset.tip=t;b.setAttribute('aria-label',t);b.classList.toggle('on',f);}
+if(b){if(!req)b.style.display='none';b.addEventListener('click',tog);upd();}
+d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+addEventListener('keydown',e=>{if(e.code!=='KeyF'&&e.key!=='f'&&e.key!=='F')return;if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||!req)return;
+ const a=d.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;if(d.querySelector('.dlgw.on'))return;if(window.moduloFsTyping&&window.moduloFsTyping())return;
+ e.preventDefault();e.stopImmediatePropagation();tog();},true);
+window.moduloFs=tog;})();
 </script>
 </body>
 </html>

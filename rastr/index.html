@@ -236,7 +236,7 @@ body.board .bdbar{display:flex}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Rastr <span class="badge" id="verBadge">2.5</span></b>
+    <b>Modulo <span class="sl">/</span> Rastr <span class="badge" id="verBadge">2.6</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -249,6 +249,7 @@ body.board .bdbar{display:flex}
     <span class="sep"></span>
     <button class="ib" id="bSet" data-tip="Nastavení" aria-label="Nastavení"></button>
     <button class="ib hide-m" id="bTheme" data-tip="Noční režim" aria-label="Noční režim"></button>
+    <button class="ib" id="bFs" data-tip="Celá obrazovka · F" aria-label="Celá obrazovka"></button>
   </div>
 </header>
 <div class="trial" id="trial"><span id="trialI"></span><span>Zkušební režim – pracujete s ukázkovými daty, nic se neukládá.</span><button class="btn" id="trialEnd">Ukončit zkušební režim</button></div>
@@ -350,7 +351,7 @@ body.board .bdbar{display:flex}
   </section>
 </div>
 <div class="bdbar" id="bdbar"></div>
-<footer class="ftr"><span><b>Rastr</b> · 2026 · verze 2.5 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span><b>Rastr</b> · 2026 · verze 2.6 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -419,10 +420,10 @@ setIc('#logo','palette');setIc('#bNew','filePlus');setIc('#bOpen','folder');setI
 $('#exGo').innerHTML=ic('download')+'<span>Stáhnout</span>';$('#exCopy').innerHTML=ic('clip')+'<span>Kopírovat PNG</span>';
 
 /* ================= stav ================= */
-const APP={id:'paint',name:'Rastr',ver:'2.5',year:2026}; // id zůstává kvůli dříve uloženým souborům
+const APP={id:'paint',name:'Rastr',ver:'2.6',year:2026}; // id zůstává kvůli dříve uloženým souborům
 const PALETTE=['#000000','#0C2143','#9AA3B2','#FFFFFF','#E5333B','#F28C28','#FECE1A','#1D7A4D','#2B8FD6','#8E5BD0','#E86BA8'];
 const SIZES=[[1080,1080,'Čtverec 1080'],[1080,1350,'Příspěvek 4:5'],[1080,1920,'9:16'],[1920,1080,'16:9'],[559,794,'A5',1],[794,1123,'A4',1],[1123,1587,'A3',1]];
-const TOOLS=[['select','marquee','Výběr','V'],['hand','hand','Posun plochy','H'],['brush','brush','Štětec','B'],['pencil','pencil','Tužka – ostré pixely','N'],['eraser','eraser','Guma','E'],['bucket','bucket','Kbelík – vylít barvu','F'],['picker','pipette','Kapátko – vzít barvu','I']];
+const TOOLS=[['select','marquee','Výběr','V'],['hand','hand','Posun plochy','H'],['brush','brush','Štětec','B'],['pencil','pencil','Tužka – ostré pixely','N'],['eraser','eraser','Guma','E'],['bucket','bucket','Kbelík – vylít barvu','K'],['picker','pipette','Kapátko – vzít barvu','I']];
 const PAINT_T=['brush','pencil','eraser','bucket'];
 const DEF_C1='#0C2143',DEF_C2='#FFFFFF';
 const newArt=()=>({w:1080,h:1080,bg:'#FFFFFF',name:'Bez názvu',under:null});
@@ -998,13 +999,13 @@ const HELP=[['Výběr (V)','Táhněte obdélník. Tažením uvnitř výběr pře
  ['Kapátko (I)','Klik vezme barvu do levého tlačítka, pravý klik do pravého. Při malování stačí podržet Alt.'],
  ['Vrstvy','Každá vrstva se maluje zvlášť. Nová vrstva se vloží nad aktivní, dvojklik na název ji přejmenuje.'],
  ['Obrázky','Ctrl+V nebo přetažení vloží obrázek do aktivní vrstvy jako plovoucí výběr. Podklad k obkreslení vložíte v kartě Plátno a podklad.']];
-function shortcuts(){const C=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit',MOD+'+S'],['Tisk',MOD+'+P'],['PDF',MOD+'+Shift+P'],['Zpět / Znovu',MOD+'+Z / '+MOD+'+Y'],['Smazat vybrané','Delete'],['Zavřít nabídku, zrušit výběr','Esc'],['Přehled zkratek','?']];
+function shortcuts(){const C=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit',MOD+'+S'],['Tisk',MOD+'+P'],['PDF',MOD+'+Shift+P'],['Zpět / Znovu',MOD+'+Z / '+MOD+'+Y'],['Smazat vybrané','Delete'],['Zavřít nabídku, zrušit výběr','Esc'],['Celá obrazovka','F'],['Přehled zkratek','?']];
  const A=[['Výběr / Posun plochy','V / H'],['Otočit výběr','šipka u rohu výběru (Shift = po 15°)'],['Štětec / Tužka / Guma','B / N / E'],['Kbelík / Kapátko','F / I'],['Menší / větší štětec','[ / ]'],['Kapátko při malování','Alt + klik'],['Malovat barvou pravého tlačítka','pravé tlačítko'],['Rovná čára štětcem','Shift + klik'],['Prohodit barvy / výchozí barvy','X / D'],['Vybrat vše',MOD+'+A'],['Umístit výběr','Enter'],['Kopírovat / Vyjmout / Vložit',MOD+'+C / X / V'],['Kopie výběru',MOD+'+D'],['Posunout výběr o 1 px (10 px)','šipky (+Shift)'],['Zrcadlit vodorovně / svisle','Shift+H / Shift+V'],['Zrcadlová kopie vpravo / dole','Alt+Shift+H / Alt+Shift+V'],['Otočit o 90° doprava / doleva','Shift+R / Alt+Shift+R'],['Nová vrstva','Shift+N'],['Vrstva výš / níž',MOD+'+] / '+MOD+'+['],['Magnet zapnout / vypnout','M'],['Schovat / otevřít panel',MOD+'+\\'],['Posun plochy','mezerník + tažení, kolečko'],['Zoom',MOD+'+kolečko, + / −'],['Celé plátno / 100 %',MOD+'+0 / '+MOD+'+1']];
  const t=r=>`<table class="kt">${r.map(x=>`<tr><td>${x[0]}</td><td><span class="kb">${x[1]}</span></td></tr>`).join('')}</table>`;
  const hp=`<table class="kt">${HELP.map(x=>`<tr><td style="width:34%;vertical-align:top;font-weight:600;color:var(--text)">${x[0]}</td><td style="text-align:left">${x[1]}</td></tr>`).join('')}</table>`;
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Nástroje</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(C)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(A)}`,[{l:'Zavřít',pri:1}]);
  const d=document.querySelector('.dlg');if(d)d.style.width='min(640px,calc(100vw - 32px))';}
-function whatsNew(){dialog('Co je nového',`<p><b>2.5 · 7. 12. 2026</b></p><ul><li>Režim Tabule – tlačítko Tabule v liště otevře zelenou nebo černou tabuli přes celou obrazovku s křídou v šesti barvách, houbou a velkými ovládacími prvky pro interaktivní tabuli. Esc tabuli ukončí a kresba zůstane k uložení.</li><li>Kostým pro Scratch – v kartě Plátno zvolte 16 × 16, 32 × 32 nebo 64 × 64. Plátno je průhledné, tužka kreslí po pixelu a při přiblížení se ukáže mřížka. Tlačítko Stáhnout kostým uloží PNG zvětšené bez rozmazání.</li><li>Stabilita: aplikace se načte i bez přístupu na Google Fonts, ukládání do prohlížeče neruší kreslení a příliš mnoho velkých vrstev aplikace odmítne dřív, než by prohlížeč spadl.</li></ul><p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li></ul><p><b>1.5.1 · 3. 12. 2026</b></p><ul><li>Oprava vzhledu nabídky velikosti v liště (tmavé rohy).</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se maluje. Ukázky a zkušební režim jsou pryč.</li><li>Barvy se jmenují Levé tlačítko a Pravé tlačítko a jsou širší, s kódem barvy.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Lišta nástrojů má stejnou výšku jako ostatní volby.</li><li>Magnet je odebraný, rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Rastr je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Nový název: Rastr (dříve Paint).</li><li>Nový dokument má bílé pozadí; průhledné zapnete v kartě Plátno a podklad.</li><li>Mřížka je pryč, magnet přichytává výběr jen k rohům a středu plátna.</li><li>Nástroje Čára, Obdélník a Elipsa jsou odebrané – na tvary je Vector.</li></ul><p><b>1.0 · 27. 11. 2026</b></p><ul><li>První verze jako Paint – štětec, tužka, guma, kbelík, kapátko, čára, obdélník a elipsa.</li><li>Vrstvy s krytím, skrýváním, duplikováním a slučováním.</li><li>Výběr s přesunem, změnou velikosti, zrcadlením, otočením a ořezem plátna.</li><li>Vkládání obrázků přes Ctrl+V nebo přetažením, podklad k obkreslení.</li><li>Export do PNG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>2.6 · 18. 12. 2026</b></p><ul><li>Celá obrazovka: klávesa F nebo tlačítko vpravo nahoře.</li><li>Kbelík má nově klávesu K (F je celá obrazovka).</li></ul><p><b>2.5 · 7. 12. 2026</b></p><ul><li>Režim Tabule – tlačítko Tabule v liště otevře zelenou nebo černou tabuli přes celou obrazovku s křídou v šesti barvách, houbou a velkými ovládacími prvky pro interaktivní tabuli. Esc tabuli ukončí a kresba zůstane k uložení.</li><li>Kostým pro Scratch – v kartě Plátno zvolte 16 × 16, 32 × 32 nebo 64 × 64. Plátno je průhledné, tužka kreslí po pixelu a při přiblížení se ukáže mřížka. Tlačítko Stáhnout kostým uloží PNG zvětšené bez rozmazání.</li><li>Stabilita: aplikace se načte i bez přístupu na Google Fonts, ukládání do prohlížeče neruší kreslení a příliš mnoho velkých vrstev aplikace odmítne dřív, než by prohlížeč spadl.</li></ul><p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li></ul><p><b>1.5.1 · 3. 12. 2026</b></p><ul><li>Oprava vzhledu nabídky velikosti v liště (tmavé rohy).</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Bez úvodního okna – rovnou se maluje. Ukázky a zkušební režim jsou pryč.</li><li>Barvy se jmenují Levé tlačítko a Pravé tlačítko a jsou širší, s kódem barvy.</li><li>Výběr jde otáčet: chyťte zatočenou šipku u pravého horního rohu výběru. Úhel ukazuje bublina vlevo dole, Shift otáčí po 15°.</li><li>Lišta nástrojů má stejnou výšku jako ostatní volby.</li><li>Magnet je odebraný, rozměr 9:16 je bez slova Story.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Rastr je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 2.0 · 27. 11. 2026</b></p><ul><li>Nový název: Rastr (dříve Paint).</li><li>Nový dokument má bílé pozadí; průhledné zapnete v kartě Plátno a podklad.</li><li>Mřížka je pryč, magnet přichytává výběr jen k rohům a středu plátna.</li><li>Nástroje Čára, Obdélník a Elipsa jsou odebrané – na tvary je Vector.</li></ul><p><b>1.0 · 27. 11. 2026</b></p><ul><li>První verze jako Paint – štětec, tužka, guma, kbelík, kapátko, čára, obdélník a elipsa.</li><li>Vrstvy s krytím, skrýváním, duplikováním a slučováním.</li><li>Výběr s přesunem, změnou velikosti, zrcadlením, otočením a ořezem plátna.</li><li>Vkládání obrázků přes Ctrl+V nebo přetažením, podklad k obkreslení.</li><li>Export do PNG, PDF, JPG a WebP s průhledným pozadím pro Canvu.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 $('#logo').addEventListener('click',e=>{e.preventDefault();try{stash();}catch(x){}window.__mNav=1;location.href='../';});$('#verBadge').style.cursor='pointer';$('#verBadge').onclick=whatsNew;
 
 /* ================= tlačítka ================= */
@@ -1142,7 +1143,7 @@ window.addEventListener('keydown',e=>{
  if(e.shiftKey&&k==='r'){xform(e.altKey?'rotL':'rot');return;}
  if(k==='x'){swapCols();return;}
  if(k==='d'){S.c1=DEF_C1;S.c2=DEF_C2;renderPanel();return;}
- const tk={v:'select',h:'hand',b:'brush',n:'pencil',e:'eraser',f:'bucket',i:'picker'}[k];if(tk&&!e.shiftKey&&!e.altKey){setTool(tk);return;}
+ const tk={v:'select',h:'hand',b:'brush',n:'pencil',e:'eraser',k:'bucket',i:'picker'}[k];if(tk&&!e.shiftKey&&!e.altKey){setTool(tk);return;}
 });
 window.addEventListener('keyup',e=>{if(e.key===' '){spaceDown=false;setCursor();reqOv();}});
 new ResizeObserver(()=>{sizeCanvases();reqScene();}).observe(area);
@@ -1162,6 +1163,20 @@ if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prot
 /* 2.5 – lišta se vždy vejde */
 {const tb=document.querySelector('.work .tb');if(tb){const fit=()=>{tb.classList.remove('cmp','cmp2');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp2');};try{new ResizeObserver(fit).observe(tb);}catch(_){addEventListener('resize',fit);}document.addEventListener('click',()=>requestAnimationFrame(fit));setTimeout(fit,300);}}
 }
+</script>
+<script>/* Modulo 3.1 – celá obrazovka: tlačítko vpravo nahoře a klávesa F */
+(()=>{const d=document,de=d.documentElement,b=d.getElementById('bFs');
+const sv=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const ON=sv('<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'),OFF=sv('<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>');
+const req=de.requestFullscreen||de.webkitRequestFullscreen,ext=d.exitFullscreen||d.webkitExitFullscreen,isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+function tog(){try{if(isFs())ext.call(d);else{const p=req.call(de);if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
+function upd(){if(!b)return;const f=isFs(),t=f?'Ukončit celou obrazovku · F':'Celá obrazovka · F';b.innerHTML=f?OFF:ON;b.dataset.tip=t;b.setAttribute('aria-label',t);b.classList.toggle('on',f);}
+if(b){if(!req)b.style.display='none';b.addEventListener('click',tog);upd();}
+d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+addEventListener('keydown',e=>{if(e.code!=='KeyF'&&e.key!=='f'&&e.key!=='F')return;if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||!req)return;
+ const a=d.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;if(d.querySelector('.dlgw.on'))return;if(window.moduloFsTyping&&window.moduloFsTyping())return;
+ e.preventDefault();e.stopImmediatePropagation();tog();},true);
+window.moduloFs=tog;})();
 </script>
 </body>
 </html>

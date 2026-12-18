@@ -299,7 +299,7 @@ body.nopanel #panelBtn{display:grid!important}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Cells <span class="badge" id="verBadge">1.5</span></b>
+    <b>Modulo <span class="sl">/</span> Cells <span class="badge" id="verBadge">1.6</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -312,6 +312,7 @@ body.nopanel #panelBtn{display:grid!important}
     <span class="sep"></span>
     <button class="ib" id="bSet" data-tip="Nastavení" aria-label="Nastavení"></button>
     <button class="ib hide-m" id="bTheme" data-tip="Noční režim" aria-label="Noční režim"></button>
+    <button class="ib" id="bFs" data-tip="Celá obrazovka · F" aria-label="Celá obrazovka"></button>
   </div>
 </header>
 <div class="main">
@@ -394,7 +395,7 @@ body.nopanel #panelBtn{display:grid!important}
     <div class="status" id="status"></div>
   </section>
 </div>
-<footer class="ftr"><span><b>Cells</b> · 2026 · verze 1.5 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span><b>Cells</b> · 2026 · verze 1.6 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -404,7 +405,7 @@ body.nopanel #panelBtn{display:grid!important}
 <div id="print"></div>
 <script>
 {
-const APP={id:'cells',name:'Cells',ver:'1.5',year:2026};
+const APP={id:'cells',name:'Cells',ver:'1.6',year:2026};
 
 /* ================= společné: ikony ================= */
 const FILE='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>';
@@ -572,7 +573,7 @@ function openCard(n){const c=$(`.card[data-card="${n}"]`);if(!c)return;c.classLi
 function helpDialog(help,common,app){const t=r=>`<table class="kt">${r.map(x=>`<tr><td>${x[0]}</td><td><span class="kb">${x[1]}</span></td></tr>`).join('')}</table>`;
  const hp=`<table class="kt">${help.map(x=>`<tr><td style="width:32%;vertical-align:top;font-weight:600;color:var(--text)">${x[0]}</td><td style="text-align:left">${x[1]}</td></tr>`).join('')}</table>`;
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Funkce</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(common)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(app)}`,[{l:'Zavřít',pri:1}],660);}
-const COMMONKEYS=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit',MOD+'+S'],['Tisk',MOD+'+P'],['PDF',MOD+'+Shift+P'],['Zpět / Znovu',MOD+'+Z / '+MOD+'+Y'],['Smazat vybrané','Delete'],['Zavřít nabídku','Esc'],['Přehled zkratek','?']];
+const COMMONKEYS=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit',MOD+'+S'],['Tisk',MOD+'+P'],['PDF',MOD+'+Shift+P'],['Zpět / Znovu',MOD+'+Z / '+MOD+'+Y'],['Smazat vybrané','Delete'],['Zavřít nabídku','Esc'],['Celá obrazovka','tlačítko vpravo nahoře'],['Přehled zkratek','?']];
 
 /* 2.5 – pojistky stability */
 if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]||0:+r||0,Math.abs(w)/2,Math.abs(h)/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};
@@ -818,6 +819,7 @@ function toggleMerge(){if(edit)commitEdit(0);const s=S.sel,m=mergeOf(S.act.r,S.a
 function decStep(d){styleSel(s=>{const cur=s.d==null?1:+s.d;return{d:clamp(cur+d,0,6)};});}
 
 /* ================= editace ================= */
+window.moduloFsTyping=()=>!!S.act; /* psaní do vybrané buňky má přednost před F */
 function startEdit(init,fromFin){if(edit)return;const r=S.act.r,c=S.act.c;const el=fromFin?fin:cedit;const orig=raw(r,c);edit={r,c,el,orig};
  if(!fromFin){const m=mergeOf(r,c)||{r1:r,c1:c,r2:r,c2:c};const R=rectOf(m);const s=sty(r,c);cedit.style.left=R.x+'px';cedit.style.top=R.y+'px';cedit.style.minWidth=R.w+'px';cedit.style.width=Math.max(R.w,80)+'px';cedit.style.height=R.h+'px';
   cedit.style.fontWeight=s.b?'700':'500';cedit.style.fontStyle=s.i?'italic':'normal';cedit.style.fontSize=(s.fs||13.5)+'px';cedit.style.textAlign=s.al||'left';
@@ -1086,7 +1088,7 @@ const HELP=[['Psaní','Klikněte do buňky a pište. Enter potvrdí a posune dol
  ['Šířka a výška','Táhněte okraj v záhlaví sloupce nebo řádku. Dvojklik na okraj sloupce nastaví šířku podle obsahu.'],
  ['Soubory','Uložit = .json. Otevřít jde i .xlsx z Excelu a .csv. Export do PDF, Excelu a CSV.']];
 function help(){helpDialog(HELP,COMMONKEYS,[['Upravit buňku','F2 / dvojklik'],['Potvrdit a dolů / doprava','Enter / Tab'],['Pohyb','šipky'],['Rozšířit výběr','Shift+šipky'],['Vybrat vše',MOD+'+A'],['Tučné / Kurzíva',MOD+'+B / '+MOD+'+I'],['Kopírovat / Vyjmout / Vložit',MOD+'+C / X / V'],['Součet',`Alt+=`],['Zobrazit vzorce',MOD+'+`'],['Vymazat obsah','Delete']]);}
-function whatsNew(){dialog('Co je nového',`<p><b>1.5 · 7. 12. 2026</b></p><ul><li>Graf jedním klikem – sloupcový, koláčový nebo spojnicový z vybraných buněk, stažení PNG nebo kopie do schránky.</li><li>Zaškrtávátko v buňce – zaškrtnuté má hodnotu 1, takže =SUMA() spočítá zaškrtnuté. Přepíná se klikem nebo mezerníkem.</li><li>Šablona Kalkulačka akce – náklady, cena na osobu, zisk a bod zvratu (karta Tabulka). Nová funkce ZAOKR.NAHORU.</li><li>Stabilita: velká tabulka se překresluje jen tam, kde se něco změnilo, velký CSV nebo Excel se načte nejvýš do 1000 řádků místo zamrznutí, aplikace se načte i bez Google Fonts.</li></ul><p><b>1.0 · 7. 12. 2026</b></p><ul><li>Nová aplikace Cells – jednoduché tabulky v Modulu.</li><li>Vzorce SUMA, PRŮMĚR, MIN, MAX, POČET, KDYŽ a počítání + − * /, výchozí zaokrouhlení na jedno desetinné místo.</li><li>Vysvětlení vzorce slovy a barevné orámování použitých buněk, přepínač Zobrazit vzorce.</li><li>Ohraničení, výplň, zarovnání, sloučení buněk, automatické vyplnění řady a řazení.</li><li>Otevření a uložení .xlsx a .csv, tisk a PDF s mřížkou nebo bez a s přizpůsobením na šířku.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>1.6 · 18. 12. 2026</b></p><ul><li>Celá obrazovka tlačítkem vpravo nahoře (písmeno F v tabulce píše do buňky).</li></ul><p><b>1.5 · 7. 12. 2026</b></p><ul><li>Graf jedním klikem – sloupcový, koláčový nebo spojnicový z vybraných buněk, stažení PNG nebo kopie do schránky.</li><li>Zaškrtávátko v buňce – zaškrtnuté má hodnotu 1, takže =SUMA() spočítá zaškrtnuté. Přepíná se klikem nebo mezerníkem.</li><li>Šablona Kalkulačka akce – náklady, cena na osobu, zisk a bod zvratu (karta Tabulka). Nová funkce ZAOKR.NAHORU.</li><li>Stabilita: velká tabulka se překresluje jen tam, kde se něco změnilo, velký CSV nebo Excel se načte nejvýš do 1000 řádků místo zamrznutí, aplikace se načte i bez Google Fonts.</li></ul><p><b>1.0 · 7. 12. 2026</b></p><ul><li>Nová aplikace Cells – jednoduché tabulky v Modulu.</li><li>Vzorce SUMA, PRŮMĚR, MIN, MAX, POČET, KDYŽ a počítání + − * /, výchozí zaokrouhlení na jedno desetinné místo.</li><li>Vysvětlení vzorce slovy a barevné orámování použitých buněk, přepínač Zobrazit vzorce.</li><li>Ohraničení, výplň, zarovnání, sloučení buněk, automatické vyplnění řady a řazení.</li><li>Otevření a uložení .xlsx a .csv, tisk a PDF s mřížkou nebo bez a s přizpůsobením na šířku.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 
 /* ================= klávesnice ================= */
 window.addEventListener('keydown',e=>{
@@ -1192,6 +1194,20 @@ resetHist();cardsDefault();renderGrid();renderHeader();syncChecks();gw.focus({pr
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>renderSel());
 
 }
+</script>
+<script>/* Modulo 3.1 – celá obrazovka: tlačítko vpravo nahoře a klávesa F */
+(()=>{const d=document,de=d.documentElement,b=d.getElementById('bFs');
+const sv=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const ON=sv('<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'),OFF=sv('<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>');
+const req=de.requestFullscreen||de.webkitRequestFullscreen,ext=d.exitFullscreen||d.webkitExitFullscreen,isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+function tog(){try{if(isFs())ext.call(d);else{const p=req.call(de);if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
+function upd(){if(!b)return;const f=isFs(),t=f?'Ukončit celou obrazovku · F':'Celá obrazovka · F';b.innerHTML=f?OFF:ON;b.dataset.tip=t;b.setAttribute('aria-label',t);b.classList.toggle('on',f);}
+if(b){if(!req)b.style.display='none';b.addEventListener('click',tog);upd();}
+d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+addEventListener('keydown',e=>{if(e.code!=='KeyF'&&e.key!=='f'&&e.key!=='F')return;if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||!req)return;
+ const a=d.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;if(d.querySelector('.dlgw.on'))return;if(window.moduloFsTyping&&window.moduloFsTyping())return;
+ e.preventDefault();e.stopImmediatePropagation();tog();},true);
+window.moduloFs=tog;})();
 </script>
 </body>
 </html>

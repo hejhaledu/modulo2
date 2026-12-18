@@ -272,7 +272,7 @@ body.slidesm .tip{display:none}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Text <span class="badge" id="verBadge">2.5</span></b>
+    <b>Modulo <span class="sl">/</span> Text <span class="badge" id="verBadge">2.6</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -285,6 +285,7 @@ body.slidesm .tip{display:none}
     <span class="sep"></span>
     <button class="ib" id="bSet" data-tip="Nastavení" aria-label="Nastavení"></button>
     <button class="ib hide-m" id="bTheme" data-tip="Noční režim" aria-label="Noční režim"></button>
+    <button class="ib" id="bFs" data-tip="Celá obrazovka · F" aria-label="Celá obrazovka"></button>
   </div>
 </header>
 <div class="trial" id="trial"><span id="trialI"></span><span>Zkušební režim – pracujete s ukázkovým textem, nic se neukládá.</span><button class="btn" id="trialEnd">Ukončit zkušební režim</button></div>
@@ -369,7 +370,7 @@ body.slidesm .tip{display:none}
     </div>
   </section>
 </div>
-<footer class="ftr"><span><b>Text</b> · 2026 · verze 2.5 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span><b>Text</b> · 2026 · verze 2.6 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -431,7 +432,7 @@ const ALIGNS=[['left','alignL','Doleva','Ctrl+L','justifyLeft'],['center','align
 $('#tAlign').innerHTML=ALIGNS.map(a=>`<button class="tool" data-al="${a[0]}" data-tip="${a[2]} · ${a[3]}" aria-label="${a[2]}">${ic(a[1])}</button>`).join('');
 
 /* ================= stav ================= */
-const APP={id:'text',name:'Text',ver:'2.5'};
+const APP={id:'text',name:'Text',ver:'2.6'};
 const FONTS=['Inter','Roboto','Open Sans','Montserrat','Source Sans 3','Lato','Noto Sans','Nunito'];
 const STEPS=[6,7,8,9,10,11,12,14,16,18,20,24,28,32,36,48,60,72,96];
 const PALETTE=['#000000','#0C2143','#6B7587','#E5333B','#F28C28','#B07A00','#1D7A4D','#2B8FD6','#8E5BD0','#E86BA8'];
@@ -910,13 +911,13 @@ const HELP=[['Písmo','Osm bezpatkových fontů s plnou češtinou. Velikost nas
  ['Záhlaví a zápatí','Výška záhlaví a zápatí, čára jen v náhledu a číslování stran se zarovnáním, formátem a písmem.'],
  ['Pravé tlačítko','Nabídka úprav: vyjmout, kopírovat, vložit, formát, zarovnání a odrážky.'],
  ['Export','PDF, Word (.docx), HTML a TXT. Uložit (.json) zachová dokument k další úpravě.']];
-function shortcuts(){const C=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit',MOD+'+S'],['Tisk',MOD+'+P'],['PDF',MOD+'+Shift+P'],['Zpět / Znovu',MOD+'+Z / '+MOD+'+Y'],['Zavřít nabídku','Esc'],['Přehled zkratek','? (mimo text)']];
+function shortcuts(){const C=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit',MOD+'+S'],['Tisk',MOD+'+P'],['PDF',MOD+'+Shift+P'],['Zpět / Znovu',MOD+'+Z / '+MOD+'+Y'],['Celá obrazovka (mimo text)','F'],['Zavřít nabídku','Esc'],['Přehled zkratek','? (mimo text)']];
  const A=[['Tučné / Kurzíva',MOD+'+B / '+MOD+'+I'],['Zmenšit / zvětšit písmo',MOD+'+[ / '+MOD+'+]'],['Doleva / Na střed',MOD+'+L / '+MOD+'+E'],['Doprava / Do bloku',MOD+'+R / '+MOD+'+J'],['Odrážky',MOD+'+Shift+L'],['Vymazat formátování',MOD+'+Mezerník'],['Celá obrazovka',MOD+'+Shift+F'],['Schovat / otevřít panel',MOD+'+\\'],['Na šířku okna / 100 %',MOD+'+0 / '+MOD+'+1'],['Zoom',MOD+'+kolečko'],['Vybrat vše',MOD+'+A'],['Vložit jako prostý text',MOD+'+Shift+V'],['Nabídka úprav','pravé tlačítko']];
  const t=r=>`<table class="kt">${r.map(x=>`<tr><td>${x[0]}</td><td><span class="kb">${x[1]}</span></td></tr>`).join('')}</table>`;
  const hp=`<table class="kt">${HELP.map(x=>`<tr><td style="width:30%;vertical-align:top;font-weight:600;color:var(--text)">${x[0]}</td><td style="text-align:left">${x[1]}</td></tr>`).join('')}</table>`;
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Funkce</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(C)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(A)}`,[{l:'Zavřít',pri:1}]);
  const d=document.querySelector('.dlg');if(d)d.style.width='min(640px,calc(100vw - 32px))';}
-function whatsNew(){dialog('Co je nového',`<p><b>2.5 · 7. 12. 2026</b></p><ul><li>Nabídka Režimy v liště.</li><li>Cvičení z češtiny – z libovolného textu vytvoří doplňovačku (i/y, ú/ů, mě/mně, ě/je, s/z/vz, čárky) a pod ni řešení se zvýrazněnými písmeny.</li><li>Článek pro web – šablona školního článku a průběžná kontrola délky, nadpisu, úvodu, dlouhých vět, odrážek a opakovaných slov. Export čistého HTML pro web.</li><li>Soustředění – ostrý je jen odstavec, který píšete, dole počítadlo nových slov, cíl a časovač.</li><li>Promítání – dokument se podle nadpisů rozdělí na snímky přes celou obrazovku.</li><li>Stabilita: aplikace se načte i bez přístupu na Google Fonts a lišta se vždy vejde.</li></ul><p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li><li>Tlačítko IT v kartě Stránka se jmenuje Režim IT a vejde se vedle tlačítka Celá obrazovka.</li><li>Mind umí exportovat osnovu, kterou Text otevře jako dokument s odrážkami.</li></ul><p><b>1.6 · 3. 12. 2026</b></p><ul><li>Formáty A5 a A6. V tisku a PDF je jde rozložit na A4 – A5 dvě na list (A4 na šířku), A6 čtyři na list, buď strany za sebou, nebo kopie k rozstřižení.</li><li>Velikost písma má rozbalovací nabídku hodnot.</li><li>Karta Písmo vlevo je pryč – vše je v horní liště.</li><li>Nabídka Kód se otevře najetím myší, písmo pro kód a čísla řádků jsou u sebe.</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Výchozí velikost písma je 12, rychlá tlačítka 11 a 12 jsou pryč.</li><li>Tři nová písma: Lato, Noto Sans a Nunito.</li><li>Tlačítko Kód: písmo pro kód, obarvení Pythonu, čísla řádků, odstranění prázdných řádků a mezer na koncích řádků.</li><li>Nová karta Záhlaví a zápatí: výška zvlášť, čára v náhledu, číslování stran se zarovnáním, formátem a písmem.</li><li>Režim IT – celá obrazovka s černým pozadím a zeleným písmem.</li><li>Barva stránky v kartě Stránka, platí i pro celou obrazovku a export.</li><li>Karta Odstavec je pryč – zarovnání a odrážky jsou v horní liště. Ukázky a zkušební režim jsou pryč.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Text je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 1.0 beta · 27. 11. 2026</b></p><ul><li>Textový editor: pět bezpatkových fontů s češtinou, velikost s rychlými tlačítky 11 a 12, tučné, kurzíva a barva písma.</li><li>Zarovnání doleva, na střed, doprava a do bloku, odrážky s malou černou kuličkou.</li><li>Stránky A4 a A3 na výšku i na šířku, nebo psaní na čisté pozadí.</li><li>Celá obrazovka jen s textem a kurzorem.</li><li>Nabídka úprav na pravém tlačítku.</li><li>Export do PDF, Wordu (.docx), HTML a TXT, tisk, uložení do .json.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function whatsNew(){dialog('Co je nového',`<p><b>2.6 · 18. 12. 2026</b></p><ul><li>Celá obrazovka okna: klávesa F (když se zrovna nepíše) nebo tlačítko vpravo nahoře. Režim bez rušení zůstává na Ctrl+Shift+F.</li></ul><p><b>2.5 · 7. 12. 2026</b></p><ul><li>Nabídka Režimy v liště.</li><li>Cvičení z češtiny – z libovolného textu vytvoří doplňovačku (i/y, ú/ů, mě/mně, ě/je, s/z/vz, čárky) a pod ni řešení se zvýrazněnými písmeny.</li><li>Článek pro web – šablona školního článku a průběžná kontrola délky, nadpisu, úvodu, dlouhých vět, odrážek a opakovaných slov. Export čistého HTML pro web.</li><li>Soustředění – ostrý je jen odstavec, který píšete, dole počítadlo nových slov, cíl a časovač.</li><li>Promítání – dokument se podle nadpisů rozdělí na snímky přes celou obrazovku.</li><li>Stabilita: aplikace se načte i bez přístupu na Google Fonts a lišta se vždy vejde.</li></ul><p><b>2.0 · 7. 12. 2026</b></p><ul><li>Modulo 2.0 – nové aplikace Cells (tabulky) a Mind (myšlenkové mapy).</li><li>Tlačítka v levém panelu už nikdy nepřetékají – při úzkém panelu se zalomí na další řádek.</li><li>Tlačítko IT v kartě Stránka se jmenuje Režim IT a vejde se vedle tlačítka Celá obrazovka.</li><li>Mind umí exportovat osnovu, kterou Text otevře jako dokument s odrážkami.</li></ul><p><b>1.6 · 3. 12. 2026</b></p><ul><li>Formáty A5 a A6. V tisku a PDF je jde rozložit na A4 – A5 dvě na list (A4 na šířku), A6 čtyři na list, buď strany za sebou, nebo kopie k rozstřižení.</li><li>Velikost písma má rozbalovací nabídku hodnot.</li><li>Karta Písmo vlevo je pryč – vše je v horní liště.</li><li>Nabídka Kód se otevře najetím myší, písmo pro kód a čísla řádků jsou u sebe.</li></ul><p><b>1.5 · 3. 12. 2026</b></p><ul><li>Výchozí velikost písma je 12, rychlá tlačítka 11 a 12 jsou pryč.</li><li>Tři nová písma: Lato, Noto Sans a Nunito.</li><li>Tlačítko Kód: písmo pro kód, obarvení Pythonu, čísla řádků, odstranění prázdných řádků a mezer na koncích řádků.</li><li>Nová karta Záhlaví a zápatí: výška zvlášť, čára v náhledu, číslování stran se zarovnáním, formátem a písmem.</li><li>Režim IT – celá obrazovka s černým pozadím a zeleným písmem.</li><li>Barva stránky v kartě Stránka, platí i pro celou obrazovku a export.</li><li>Karta Odstavec je pryč – zarovnání a odrážky jsou v horní liště. Ukázky a zkušební režim jsou pryč.</li></ul><p><b>1.0 · 30. 11. 2026</b></p><ul><li>Text je nově součástí sady Modulo – školní aplikace.</li><li>Klik na logo vrátí na rozcestník Modula, rozpracovaná práce zůstane zachovaná.</li><li>Soubory .json uložené v CabiNetu jdou dál otevřít.</li></ul><p style="margin-top:16px;color:var(--muted)"><b>Dřívější verze v CabiNetu</b></p><p><b>CabiNet 1.0 beta · 27. 11. 2026</b></p><ul><li>Textový editor: pět bezpatkových fontů s češtinou, velikost s rychlými tlačítky 11 a 12, tučné, kurzíva a barva písma.</li><li>Zarovnání doleva, na střed, doprava a do bloku, odrážky s malou černou kuličkou.</li><li>Stránky A4 a A3 na výšku i na šířku, nebo psaní na čisté pozadí.</li><li>Celá obrazovka jen s textem a kurzorem.</li><li>Nabídka úprav na pravém tlačítku.</li><li>Export do PDF, Wordu (.docx), HTML a TXT, tisk, uložení do .json.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 $('#logo').addEventListener('click',e=>{e.preventDefault();try{stash();}catch(x){}window.__mNav=1;location.href='../';});$('#verBadge').style.cursor='pointer';$('#verBadge').onclick=whatsNew;
 function ctxMenu(x,y){const s=getSelection(),has=s.rangeCount&&!s.isCollapsed&&ed.contains(s.anchorNode),c=S.cur;
  showMenu(null,[{l:'Vyjmout',ic:'cut',k:MOD+'+X',dis:!has,fn:()=>{focusEd();document.execCommand('cut');onEdit();}},{l:'Kopírovat',ic:'copy',k:MOD+'+C',dis:!has,fn:()=>{focusEd();document.execCommand('copy');}},{l:'Vložit',ic:'clip',k:MOD+'+V',fn:()=>pasteFromMenu(false)},{l:'Vložit jako prostý text',ic:'clip',k:MOD+'+Shift+V',fn:()=>pasteFromMenu(true)},'-',
@@ -1170,6 +1171,20 @@ if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prot
 /* 2.5 – lišta se vždy vejde */
 {const tb=document.querySelector('.work .tb');if(tb){const fit=()=>{tb.classList.remove('cmp','cmp2');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp');if(tb.scrollWidth>tb.clientWidth+1)tb.classList.add('cmp2');};try{new ResizeObserver(fit).observe(tb);}catch(_){addEventListener('resize',fit);}document.addEventListener('click',()=>requestAnimationFrame(fit));setTimeout(fit,300);}}
 }
+</script>
+<script>/* Modulo 3.1 – celá obrazovka: tlačítko vpravo nahoře a klávesa F */
+(()=>{const d=document,de=d.documentElement,b=d.getElementById('bFs');
+const sv=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const ON=sv('<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'),OFF=sv('<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>');
+const req=de.requestFullscreen||de.webkitRequestFullscreen,ext=d.exitFullscreen||d.webkitExitFullscreen,isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+function tog(){try{if(isFs())ext.call(d);else{const p=req.call(de);if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
+function upd(){if(!b)return;const f=isFs(),t=f?'Ukončit celou obrazovku · F':'Celá obrazovka · F';b.innerHTML=f?OFF:ON;b.dataset.tip=t;b.setAttribute('aria-label',t);b.classList.toggle('on',f);}
+if(b){if(!req)b.style.display='none';b.addEventListener('click',tog);upd();}
+d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+addEventListener('keydown',e=>{if(e.code!=='KeyF'&&e.key!=='f'&&e.key!=='F')return;if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||!req)return;
+ const a=d.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;if(d.querySelector('.dlgw.on'))return;if(window.moduloFsTyping&&window.moduloFsTyping())return;
+ e.preventDefault();e.stopImmediatePropagation();tog();},true);
+window.moduloFs=tog;})();
 </script>
 </body>
 </html>

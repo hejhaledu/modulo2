@@ -274,7 +274,7 @@ body.pres .preshint{display:block}
 <header class="hdr">
   <a class="logo" href="../" data-tip="Rozcestník Modulo" aria-label="Rozcestník Modulo" id="logo"></a>
   <div class="ttl">
-    <b>Modulo <span class="sl">/</span> Mind <span class="badge" id="verBadge">1.5</span></b>
+    <b>Modulo <span class="sl">/</span> Mind <span class="badge" id="verBadge">1.6</span></b>
     <div class="sub" id="sub"></div>
   </div>
   <div class="acts">
@@ -287,6 +287,7 @@ body.pres .preshint{display:block}
     <span class="sep"></span>
     <button class="ib" id="bSet" data-tip="Nastavení" aria-label="Nastavení"></button>
     <button class="ib hide-m" id="bTheme" data-tip="Noční režim" aria-label="Noční režim"></button>
+    <button class="ib" id="bFs" data-tip="Celá obrazovka · F" aria-label="Celá obrazovka"></button>
   </div>
 </header>
 <div class="main">
@@ -362,7 +363,7 @@ body.pres .preshint{display:block}
       <button class="tbtn" id="tChild" data-tip="Podřízená buňka · Tab"></button>
       <button class="tbtn" id="tLink" data-tip="Propojit vybrané buňky · L"></button>
       <button class="tbtn" id="tArr" data-tip="Uspořádat a zarovnat"></button>
-      <button class="tbtn" id="tMap" data-tip="Náhled celé mapy a hledání · F"></button>
+      <button class="tbtn" id="tMap" data-tip="Náhled celé mapy a hledání · O"></button>
       <button class="tbtn" id="tPres" data-tip="Prezentace – postupné odkrývání"></button>
       <span class="grow"></span>
       <button class="ib" id="bUndo" data-tip="Zpět · Ctrl+Z" aria-label="Zpět"></button>
@@ -382,7 +383,7 @@ body.pres .preshint{display:block}
     </div>
   </section>
 </div>
-<footer class="ftr"><span><b>Mind</b> · 2026 · verze 1.5 · Created by Martin Hejhal.</span></footer>
+<footer class="ftr"><span><b>Mind</b> · 2026 · verze 1.6 · Created by Martin Hejhal.</span></footer>
 
 <div class="menu" id="menu"></div>
 <div class="tip" id="tip"></div>
@@ -392,7 +393,7 @@ body.pres .preshint{display:block}
 <div id="print"></div>
 <script>
 {
-const APP={id:'mind',name:'Mind',ver:'1.5',year:2026};
+const APP={id:'mind',name:'Mind',ver:'1.6',year:2026};
 
 /* ================= společné: ikony ================= */
 const FILE='<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>';
@@ -560,7 +561,7 @@ function openCard(n){const c=$(`.card[data-card="${n}"]`);if(!c)return;c.classLi
 function helpDialog(help,common,app){const t=r=>`<table class="kt">${r.map(x=>`<tr><td>${x[0]}</td><td><span class="kb">${x[1]}</span></td></tr>`).join('')}</table>`;
  const hp=`<table class="kt">${help.map(x=>`<tr><td style="width:32%;vertical-align:top;font-weight:600;color:var(--text)">${x[0]}</td><td style="text-align:left">${x[1]}</td></tr>`).join('')}</table>`;
  dialog('Nápověda a klávesové zkratky',`<h4 style="margin:4px 0">Funkce</h4>${hp}<h4 style="margin:16px 0 4px">Společné zkratky</h4>${t(common)}<h4 style="margin:16px 0 4px">Zkratky v této aplikaci</h4>${t(app)}`,[{l:'Zavřít',pri:1}],660);}
-const COMMONKEYS=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit',MOD+'+S'],['Tisk',MOD+'+P'],['PDF',MOD+'+Shift+P'],['Zpět / Znovu',MOD+'+Z / '+MOD+'+Y'],['Smazat vybrané','Delete'],['Zavřít nabídku','Esc'],['Přehled zkratek','?']];
+const COMMONKEYS=[['Nový','Alt+N'],['Otevřít',MOD+'+O'],['Uložit',MOD+'+S'],['Tisk',MOD+'+P'],['PDF',MOD+'+Shift+P'],['Zpět / Znovu',MOD+'+Z / '+MOD+'+Y'],['Smazat vybrané','Delete'],['Zavřít nabídku','Esc'],['Celá obrazovka (bez výběru)','F'],['Přehled zkratek','?']];
 
 /* 2.5 – pojistky stability */
 if(typeof CanvasRenderingContext2D!=='undefined'&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]||0:+r||0,Math.abs(w)/2,Math.abs(h)/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};
@@ -709,6 +710,7 @@ function delSel(){if(edit)return;const n=S.sel.size,m=S.selE.size;if(!n&&!m)retu
 function placeEditor(){const n=N(edit.id);if(!n)return;measure(n);const a=w2s([n.x-n.w/2,n.y-n.h/2]),z=S.zoom,fs=(n.fs||15)*z;
  ted.style.left=a[0]+n._pl*z+'px';ted.style.top=a[1]+(n.h-n._l.length*n._lh)/2*z+'px';ted.style.width=(n.w-n._pl-PADX)*z+4+'px';ted.style.height=n._l.length*n._lh*z+4+'px';
  ted.style.fontSize=fs+'px';ted.style.lineHeight=n._lh*z+'px';ted.style.fontWeight=n.b?700:500;ted.style.textAlign=n.al||'center';ted.style.color=tcol(n);ted.style.caretColor=tcol(n);}
+window.moduloFsTyping=()=>S.sel.size===1; /* s vybranou buňkou píše F do buňky */
 function startEdit(n,isNew,replace){if(edit)endEdit(true);edit={id:n.id,orig:n.text,isNew};ted.value=replace!=null?replace:n.text;n.text=ted.value;renderScene();ted.style.display='block';placeEditor();
  const tx=$(`.nd[data-id="${n.id}"] text`);if(tx)tx.style.visibility='hidden';ted.focus();if(replace==null&&!isNew)ted.select();else{const L=ted.value.length;ted.setSelectionRange(L,L);}renderOverlay();}
 function endEdit(keep){if(!edit)return;const e=edit;edit=null;ted.style.display='none';const n=N(e.id);if(n){if(!keep)n.text=e.orig;n.text=n.text.replace(/\s+$/,'');
@@ -951,8 +953,8 @@ const HELP=[['Rychlé psaní','Vyberte buňku: Tab vytvoří podřízenou buňku
  ['Náhled','Zmenšená celá mapa s hledáním buněk podle textu.'],
  ['Prezentace','Celá obrazovka, větve se odkrývají postupně kliknutím nebo mezerníkem.'],
  ['Export','PNG, SVG, PDF a osnova do aplikace Text.']];
-function help(){helpDialog(HELP,COMMONKEYS,[['Podřízená / sousední buňka','Tab / Enter'],['Upravit text','F2 / dvojklik / psaní'],['Nový řádek v textu','Shift+Enter'],['Nová buňka','N'],['Pohyb mezi buňkami','šipky'],['Posunout buňku','Shift+šipky'],['Propojit vybrané','L'],['Výběr / Posun plochy','V / H'],['Magnet','M'],['Náhled a hledání','F'],['Tučné',MOD+'+B'],['Kopírovat / Vložit / Duplikovat',MOD+'+C / V / D'],['Vybrat vše',MOD+'+A'],['Celá mapa / 100 %',MOD+'+0 / '+MOD+'+1'],['Posun plochy','mezerník + tažení, kolečko'],['Zoom',MOD+'+kolečko, + / −']]);}
-function whatsNew(){dialog('Co je nového',`<p><b>1.5 · 7. 12. 2026</b></p><ul><li>Mapa z osnovy – vložte osnovu s odsazením (karta Šablony nebo Ctrl+V víceřádkového textu do plochy) a vznikne mapa se všemi větvemi. Otevře i soubor TEXT_….json exportovaný z Mindu, takže mapa jde do Textu a zase zpátky.</li><li>Osnova zachovává pořadí větví i na levé straně mapy.</li><li>Stabilita: poškozený soubor neshodí aplikaci, načtení i bez Google Fonts, export funguje i ve starších prohlížečích.</li></ul><p><b>1.0 · 7. 12. 2026</b></p><ul><li>Nová aplikace Mind – myšlenkové mapy v Modulu.</li><li>Buňky se zvětšují podle textu, mají barvu, ikonu a volitelný stín.</li><li>Magnetické spojnice: plné, čárkované nebo tečkované, rovné, zakřivené nebo pravoúhlé, se šipkou a jejím směrem.</li><li>Rychlé psaní: Tab = podřízená buňka, Enter = sousední, automatické rozmístění.</li><li>Šablony, prezentace s postupným odkrýváním, náhled s hledáním, export do PNG, SVG, PDF a osnovy pro Text.</li></ul>`,[{l:'Zavřít',pri:1}]);}
+function help(){helpDialog(HELP,COMMONKEYS,[['Podřízená / sousední buňka','Tab / Enter'],['Upravit text','F2 / dvojklik / psaní'],['Nový řádek v textu','Shift+Enter'],['Nová buňka','N'],['Pohyb mezi buňkami','šipky'],['Posunout buňku','Shift+šipky'],['Propojit vybrané','L'],['Výběr / Posun plochy','V / H'],['Magnet','M'],['Náhled a hledání','O'],['Tučné',MOD+'+B'],['Kopírovat / Vložit / Duplikovat',MOD+'+C / V / D'],['Vybrat vše',MOD+'+A'],['Celá mapa / 100 %',MOD+'+0 / '+MOD+'+1'],['Posun plochy','mezerník + tažení, kolečko'],['Zoom',MOD+'+kolečko, + / −']]);}
+function whatsNew(){dialog('Co je nového',`<p><b>1.6 · 18. 12. 2026</b></p><ul><li>Celá obrazovka: klávesa F (když není vybraná buňka) nebo tlačítko vpravo nahoře.</li><li>Náhled celé mapy a hledání má nově klávesu O.</li></ul><p><b>1.5 · 7. 12. 2026</b></p><ul><li>Mapa z osnovy – vložte osnovu s odsazením (karta Šablony nebo Ctrl+V víceřádkového textu do plochy) a vznikne mapa se všemi větvemi. Otevře i soubor TEXT_….json exportovaný z Mindu, takže mapa jde do Textu a zase zpátky.</li><li>Osnova zachovává pořadí větví i na levé straně mapy.</li><li>Stabilita: poškozený soubor neshodí aplikaci, načtení i bez Google Fonts, export funguje i ve starších prohlížečích.</li></ul><p><b>1.0 · 7. 12. 2026</b></p><ul><li>Nová aplikace Mind – myšlenkové mapy v Modulu.</li><li>Buňky se zvětšují podle textu, mají barvu, ikonu a volitelný stín.</li><li>Magnetické spojnice: plné, čárkované nebo tečkované, rovné, zakřivené nebo pravoúhlé, se šipkou a jejím směrem.</li><li>Rychlé psaní: Tab = podřízená buňka, Enter = sousední, automatické rozmístění.</li><li>Šablony, prezentace s postupným odkrýváním, náhled s hledáním, export do PNG, SVG, PDF a osnovy pro Text.</li></ul>`,[{l:'Zavřít',pri:1}]);}
 
 /* ================= klávesnice ================= */
 area.tabIndex=0;
@@ -981,7 +983,7 @@ window.addEventListener('keydown',e=>{const a=document.activeElement,inField=a&&
  if(S.sel.size===1&&e.key.length===1&&!e.altKey&&e.key!==' '){e.preventDefault();startEdit(selNodes()[0],false,e.key);return;}
  if(e.key==='Dead'&&S.sel.size===1){startEdit(selNodes()[0],false,'');return;}
  if(k==='v'){S.tool='select';renderPanel();return;}if(k==='h'){S.tool='hand';renderPanel();return;}if(k==='n'){$('#tAdd').click();return;}if(k==='l'){linkSelected();return;}
- if(k==='m'){S.m.magnet=!S.m.magnet;renderPanel();toast(S.m.magnet?'Magnet zapnutý':'Magnet vypnutý');return;}if(k==='f'){overview();return;}
+ if(k==='m'){S.m.magnet=!S.m.magnet;renderPanel();toast(S.m.magnet?'Magnet zapnutý':'Magnet vypnutý');return;}if(k==='o'){overview();return;}
 });
 window.addEventListener('keyup',e=>{if(e.key===' '){spaceDown=false;renderPanel();}});
 window.addEventListener('resize',()=>renderView());
@@ -1019,6 +1021,20 @@ requestAnimationFrame(()=>{if(view&&restored){S.zoom=view.z;S.panX=view.x;S.panY
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>renderScene());
 
 }
+</script>
+<script>/* Modulo 3.1 – celá obrazovka: tlačítko vpravo nahoře a klávesa F */
+(()=>{const d=document,de=d.documentElement,b=d.getElementById('bFs');
+const sv=p=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const ON=sv('<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'),OFF=sv('<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>');
+const req=de.requestFullscreen||de.webkitRequestFullscreen,ext=d.exitFullscreen||d.webkitExitFullscreen,isFs=()=>!!(d.fullscreenElement||d.webkitFullscreenElement);
+function tog(){try{if(isFs())ext.call(d);else{const p=req.call(de);if(p&&p.catch)p.catch(()=>{});}}catch(e){}}
+function upd(){if(!b)return;const f=isFs(),t=f?'Ukončit celou obrazovku · F':'Celá obrazovka · F';b.innerHTML=f?OFF:ON;b.dataset.tip=t;b.setAttribute('aria-label',t);b.classList.toggle('on',f);}
+if(b){if(!req)b.style.display='none';b.addEventListener('click',tog);upd();}
+d.addEventListener('fullscreenchange',upd);d.addEventListener('webkitfullscreenchange',upd);
+addEventListener('keydown',e=>{if(e.code!=='KeyF'&&e.key!=='f'&&e.key!=='F')return;if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||!req)return;
+ const a=d.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return;if(d.querySelector('.dlgw.on'))return;if(window.moduloFsTyping&&window.moduloFsTyping())return;
+ e.preventDefault();e.stopImmediatePropagation();tog();},true);
+window.moduloFs=tog;})();
 </script>
 </body>
 </html>

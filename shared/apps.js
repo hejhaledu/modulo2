@@ -10,7 +10,7 @@ window.SESTA = window.SESTA || {};
 SESTA.brand = {
   name: 'Modulo',
   tag: 'Školní aplikace',
-  version: '3.0',
+  version: '3.1',
   year: 2026,
   school: 'Základní škola Šestajovice, okres Praha-východ',
   author: 'Martin Hejhal'
@@ -32,8 +32,11 @@ SESTA.apps = [
     id: 'paint', name: 'Rastr', path: 'rastr/', icon: 'brush', section: 'grafika',
     desc: 'Malování a úpravy obrázků',
     long: 'Štětec, vrstvy, Tabule s křídou a kostýmy pro Scratch. Export do PNG, PDF, JPG a WebP.',
-    version: '2.5', year: 2026,
+    version: '2.6', year: 2026,
     changes: [
+      { version: '2.6', date: '2026-12-18', items: [
+        'Celá obrazovka klávesou F nebo tlačítkem vpravo nahoře; kbelík je nově na klávese K.'
+      ]},
       { version: '2.5', date: '2026-12-07', items: [
         'Režim Tabule s křídou přes celou obrazovku.',
         'Kostým pro Scratch 16, 32 a 64 px.'
@@ -59,8 +62,11 @@ SESTA.apps = [
     id: 'vector', name: 'Vector', path: 'vector/', icon: 'pen', section: 'grafika',
     desc: 'Vektorová grafika',
     long: 'Tvary, čáry, souřadnicová plocha a schémata zapojení Arduina. Export do SVG, PNG a PDF.',
-    version: '3.0', year: 2026,
+    version: '3.1', year: 2026,
     changes: [
+      { version: '3.1', date: '2026-12-18', items: [
+        'Celá obrazovka klávesou F nebo tlačítkem vpravo nahoře; kbelík je nově na klávese K.'
+      ]},
       { version: '3.0', date: '2026-12-10', items: [
         'Kbelík počítá plochu přímo z čar – ostré rohy i v úzkých úhlech, přesné díry.'
       ]},
@@ -86,8 +92,11 @@ SESTA.apps = [
     id: 'text', name: 'Text', path: 'text/', icon: 'type', section: 'kancelar',
     desc: 'Textový editor',
     long: 'Dokumenty A3–A6, cvičení z češtiny, článek pro web, soustředění a promítání.',
-    version: '2.5', year: 2026,
+    version: '2.6', year: 2026,
     changes: [
+      { version: '2.6', date: '2026-12-18', items: [
+        'Celá obrazovka klávesou F nebo tlačítkem vpravo nahoře.'
+      ]},
       { version: '2.5', date: '2026-12-07', items: [
         'Cvičení z češtiny, Článek pro web, Soustředění a Promítání.'
       ]},
@@ -115,8 +124,11 @@ SESTA.apps = [
     id: 'cells', name: 'Cells', path: 'cells/', icon: 'table', section: 'kancelar',
     desc: 'Tabulky',
     long: 'Tabulky se vzorci a jejich vysvětlením, grafy, zaškrtávátky a exportem do Excelu.',
-    version: '1.5', year: 2026,
+    version: '1.6', year: 2026,
     changes: [
+      { version: '1.6', date: '2026-12-18', items: [
+        'Celá obrazovka tlačítkem vpravo nahoře.'
+      ]},
       { version: '1.5', date: '2026-12-07', items: [
         'Graf jedním klikem, zaškrtávátko v buňce, Kalkulačka akce.'
       ]},
@@ -130,8 +142,11 @@ SESTA.apps = [
     id: 'mind', name: 'Mind', path: 'mind/', icon: 'mind', section: 'kancelar',
     desc: 'Myšlenkové mapy',
     long: 'Myšlenkové mapy s magnetickými spojnicemi, šablonami, prezentací a převodem z osnovy.',
-    version: '1.5', year: 2026,
+    version: '1.6', year: 2026,
     changes: [
+      { version: '1.6', date: '2026-12-18', items: [
+        'Celá obrazovka klávesou F nebo tlačítkem vpravo nahoře; náhled mapy je nově na klávese O.'
+      ]},
       { version: '1.5', date: '2026-12-07', items: [
         'Mapa z osnovy – i zpátky z Textu.'
       ]},
@@ -145,8 +160,12 @@ SESTA.apps = [
     id: 'chess', name: 'SestaChess', path: 'chess/', icon: 'knight', section: 'souteze',
     desc: 'Školní šachový turnaj',
     long: 'Švýcarský systém s automatickým párováním, výsledky, pořadím, projekcí pro žáky a zálohami po každém kole.',
-    version: '1.0', year: 2026,
+    version: '1.1', year: 2026,
     changes: [
+      { version: '1.1', date: '2026-12-18', items: [
+        'Jedno pole Jméno – stačí jedno slovo, třeba příjmení.',
+        'Projekce se vejde na jednu obrazovku (až 3 sloupce), logo školy bez pozadí, celá obrazovka klávesou F.'
+      ]},
       { version: '1.0', date: '2026-12-10', items: [
         'Nová aplikace pro školní šachový turnaj – až 100 hráčů a 50 šachovnic.',
         'Párování švýcarským systémem, nasazení hráči, projekce na tabuli, zálohy JSON a TXT.'

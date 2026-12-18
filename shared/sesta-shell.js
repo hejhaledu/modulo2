@@ -30,6 +30,8 @@ const P = {
   pdf:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M12 18v-6M9 15l3 3 3-3"/>',
   print:'<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
   gear:'<path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  maximize:'<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>',
+  minimize:'<path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>',
   moon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',
   chev:'<path d="m6 9 6 6 6-6"/>',
@@ -376,9 +378,10 @@ function header(){
       <span class="s-sep"></span>
       <button type="button" class="s-ib" id="sSet" data-menu data-tip="Nastavení" aria-label="Nastavení">${icon('gear')}</button>
       <div class="s-menu" id="sSetMenu" role="menu"></div>
-      <button type="button" class="s-ib s-phone-hide" id="sTheme"></button>`;
+      <button type="button" class="s-ib s-phone-hide" id="sTheme"></button>
+      <button type="button" class="s-ib" id="sFs"></button>`;
   } else {
-    act.innerHTML = `<button type="button" class="s-ib" id="sTheme"></button>`;
+    act.innerHTML = `<button type="button" class="s-ib" id="sTheme"></button><button type="button" class="s-ib" id="sFs"></button>`;
   }
   doc.body.prepend(el('<div class="s-stripe"></div>'));
   doc.querySelector('.s-stripe').after(h);
@@ -413,6 +416,25 @@ function header(){
   /* motiv */
   h.querySelector('#sTheme').onclick = () => setTheme(theme() === 'dark' ? 'light' : 'dark');
   setTheme(theme());
+
+  /* celá obrazovka – tlačítko a klávesa F (Modulo 3.1) */
+  {
+    const de = doc.documentElement, fb = h.querySelector('#sFs');
+    const req = de.requestFullscreen || de.webkitRequestFullscreen, ext = doc.exitFullscreen || doc.webkitExitFullscreen;
+    const isFs = () => !!(doc.fullscreenElement || doc.webkitFullscreenElement);
+    const tog = () => { try { if (isFs()) ext.call(doc); else { const p = req.call(de); if (p && p.catch) p.catch(() => {}); } } catch(e){} };
+    const upd = () => { const f = isFs(), t = f ? 'Ukončit celou obrazovku' : 'Celá obrazovka'; fb.innerHTML = icon(f ? 'minimize' : 'maximize'); fb.dataset.tip = t; fb.dataset.key = 'F'; fb.setAttribute('aria-label', t); };
+    if (!req) fb.style.display = 'none';
+    fb.onclick = tog; upd();
+    doc.addEventListener('fullscreenchange', upd); doc.addEventListener('webkitfullscreenchange', upd);
+    window.addEventListener('keydown', e => {
+      if (e.code !== 'KeyF' && e.key !== 'f' && e.key !== 'F') return;
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || !req) return;
+      const a = doc.activeElement; if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return;
+      e.preventDefault(); e.stopImmediatePropagation(); tog();
+    }, true);
+    S.fullscreen = tog;
+  }
   if (isHub) return;
 
   const A_ = C.actions || {};
